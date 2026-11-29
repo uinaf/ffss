@@ -86,7 +86,7 @@ jobs:
           test "$SKILLS_RESULT" = "$SKILLS_EXPECTED"
 
       - name: Check out for the scan
-        if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        if: ${{ !cancelled() }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
