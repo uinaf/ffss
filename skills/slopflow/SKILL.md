@@ -61,7 +61,9 @@ A brief carries, in order:
 5. **Delivery**: `slopcourier` for every change request. Before a merge,
    fix each AI review bot finding on the final head or reject it with
    evidence on its thread.
-6. **Ledger**: keep the epic's lane checklist current.
+6. **Ledger**: assign each issue to yourself when you start it, and keep
+   the epic's lane checklist current. The board shows an open issue with no
+   assignee, branch, or change request as queued.
 7. **Report**: a [board](#board), on completion or on a blocker only the user
    can clear.
 8. **Decisions**: a design choice the brief doesn't settle gets the
