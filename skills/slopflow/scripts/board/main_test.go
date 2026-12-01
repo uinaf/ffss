@@ -310,4 +310,10 @@ func TestCardLabelsTellSiblingsApart(t *testing.T) {
 	if got := cardLabels(nodes); !maps.Equal(got, want) {
 		t.Fatalf("want %v, got %v", want, got)
 	}
+	if got := sharedLead([]string{"Played — web", "Played — tv"}); got != "Played —" {
+		t.Errorf("a multi-byte separator lost its bytes: %q", got)
+	}
+	if got := sharedLead([]string{"Ölçek: a", "Ölçüm: b"}); got != "" {
+		t.Errorf("a prefix split mid-rune, got %q", got)
+	}
 }

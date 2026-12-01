@@ -656,23 +656,29 @@ func sharedLead(titles []string) string {
 	if len(titles) < 2 {
 		return ""
 	}
-	lead := titles[0]
+	lead := []rune(titles[0])
 	for _, t := range titles[1:] {
-		for !strings.HasPrefix(t, lead) {
-			lead = lead[:len(lead)-1]
+		r := []rune(t)
+		n := 0
+		for n < len(lead) && n < len(r) && lead[n] == r[n] {
+			n++
 		}
+		lead = lead[:n]
 	}
-	end := strings.LastIndexAny(lead, ":/·—-")
-	if end < 0 {
+	end := len(lead)
+	for end > 0 && !strings.ContainsRune(":/·—-", lead[end-1]) {
+		end--
+	}
+	if end == 0 {
 		return ""
 	}
-	lead = lead[:end+1]
+	lead = lead[:end]
 	for _, t := range titles {
-		if strings.TrimSpace(strings.TrimPrefix(t, lead)) == "" {
+		if strings.TrimSpace(strings.TrimPrefix(t, string(lead))) == "" {
 			return ""
 		}
 	}
-	return lead
+	return string(lead)
 }
 
 func nodeRef(n Node) string {
