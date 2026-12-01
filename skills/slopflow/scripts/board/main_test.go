@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -113,6 +114,9 @@ func TestRenderDrawsEveryNodeAsALink(t *testing.T) {
 	if strings.Contains(page, "<script") {
 		t.Fatal("a node title reached the page unescaped")
 	}
+	if strings.Contains(page, "<link") || strings.Contains(page, "@import") {
+		t.Fatal("the board loads a stylesheet from the network")
+	}
 	if got := strings.Count(page, `<a class="card `); got != len(board.Nodes) {
 		t.Fatalf("want %d cards, got %d", len(board.Nodes), got)
 	}
@@ -162,8 +166,8 @@ func TestDecidePutsEveryQuestionOnOnePage(t *testing.T) {
 		t.Fatal(err)
 	}
 	page := string(html)
-	if strings.Contains(page, "<script") {
-		t.Fatal("the decision page carries a script")
+	if strings.Contains(page, "<script") || strings.Contains(page, "<link") || strings.Contains(page, "@import") {
+		t.Fatal("the decision page carries a script or a network stylesheet")
 	}
 	if got := strings.Count(page, `<section class="card">`); got != 2 {
 		t.Fatalf("want a card for each of the 2 questions, got %d", got)
@@ -264,8 +268,8 @@ func TestGitHubBoardKeepsNestedIssuesReviewsAndCrossEpicStacks(t *testing.T) {
 				t.Errorf("a closed issue the ledger has at landed should stay in flight since it landed, got %s %+v", n.State, n.Delivery)
 			}
 		case "acme/app#16":
-			if n.State != "running" {
-				t.Errorf("an issue blocked only by a waived issue should run, got %s", n.State)
+			if n.State != "queued" {
+				t.Errorf("an untouched issue blocked only by a waived issue should be queued, got %s", n.State)
 			}
 		case "acme/app#12":
 			if n.Need == nil || n.Need.Question != "Which store holds drafts?" || !slices.Equal(n.Need.Options, []string{"SQLite", "IndexedDB"}) || n.Need.Recommend != "SQLite" {
@@ -292,5 +296,24 @@ func TestGitHubBoardKeepsNestedIssuesReviewsAndCrossEpicStacks(t *testing.T) {
 	}
 	if !strings.Contains(page, `app #32 · on app #30`) {
 		t.Error("the cross-epic stack left no trace on its card")
+	}
+}
+
+func TestCardLabelsTellSiblingsApart(t *testing.T) {
+	nodes := []Node{
+		{ID: "a", Title: "Played state: setting", Repo: "acme/web"},
+		{ID: "b", Title: "Played state: setting", Repo: "acme/tv"},
+		{ID: "c", Title: "Search: index attachments"},
+		{ID: "d", Title: "Search: rank results"},
+	}
+	want := map[string]string{"a": "web", "b": "tv", "c": "index attachments", "d": "rank results"}
+	if got := cardLabels(nodes); !maps.Equal(got, want) {
+		t.Fatalf("want %v, got %v", want, got)
+	}
+	if got := sharedLead([]string{"Played — web", "Played — tv"}); got != "Played —" {
+		t.Errorf("a multi-byte separator lost its bytes: %q", got)
+	}
+	if got := sharedLead([]string{"Ölçek: a", "Ölçüm: b"}); got != "" {
+		t.Errorf("a prefix split mid-rune, got %q", got)
 	}
 }

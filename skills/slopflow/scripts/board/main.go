@@ -42,15 +42,16 @@
 //	  "edges": [{"kind": "blocked-by", "from": "app#11", "to": "app#12"}]
 //	}
 //
-// kind is issue or pr. state is running, needs-you, blocked, review, or done.
+// kind is issue or pr. state is running, needs-you, blocked, review, queued,
+// or done; queued is open work nobody has picked up yet.
 // A needs-you node carries need, and only it: need.kind is blocked (work is
 // stopped on it), approval (a merge, deploy, or destructive step waits on a
 // yes), or decision (a design or scope question); need.since is an RFC 3339
 // time. The needs-you strip ranks by that kind, then oldest first. options
 // answer the question, and recommend is one of them. delivery.stage is
 // landed, deployed, proven, or waived; an issue with a delivery is done
-// exactly when it is proven or waived. An epic with a node not done is in
-// flight; one in flight and inactive for stall (default 2h) is stalled. cap,
+// exactly when it is proven or waived. An epic with a node neither done nor
+// queued is in flight; one in flight and inactive for stall (default 2h) is stalled. cap,
 // stall, an epic's url and active, a node's repo, need.question and its
 // options, an issue's merged refs and delivery, and a pull request's issue
 // are optional. A blocked-by edge points from the blocker to the node it
@@ -128,7 +129,7 @@ type Edge struct {
 }
 
 var (
-	states = []string{"needs-you", "blocked", "running", "review", "done"}
+	states = []string{"needs-you", "blocked", "running", "review", "queued", "done"}
 	kinds  = []string{"issue", "pr"}
 	links  = []string{"blocked-by", "stacked"}
 	needs  = []string{"blocked", "approval", "decision"}
@@ -429,6 +430,7 @@ const (
 type card struct {
 	Node
 	X, Y  int
+	Label string
 	Word  string
 	Dot   string
 	Class string
@@ -490,13 +492,14 @@ func layout(b Board, epic Epic, idx int) section {
 	for _, n := range b.Nodes {
 		byID[n.ID] = n
 	}
+	label := cardLabels(members)
 	s := section{Epic: epic, Count: len(members)}
 	var graph []Node
 	for _, n := range members {
 		if linked[n.ID] {
 			graph = append(graph, n)
 		} else {
-			s.Loose = append(s.Loose, newCard(b, n, byID, in, 0, 0))
+			s.Loose = append(s.Loose, newCard(b, n, label[n.ID], byID, in, 0, 0))
 		}
 	}
 	members = graph
@@ -563,7 +566,7 @@ func layout(b Board, epic Epic, idx int) section {
 		for r, n := range col {
 			x, y := c*(cardW+colGap), r*(cardH+rowGap)
 			pos[n.ID] = [2]int{x, y}
-			s.Cards = append(s.Cards, newCard(b, n, byID, in, x, y))
+			s.Cards = append(s.Cards, newCard(b, n, label[n.ID], byID, in, x, y))
 		}
 	}
 	var svg strings.Builder
@@ -589,8 +592,11 @@ func layout(b Board, epic Epic, idx int) section {
 	return s
 }
 
-func newCard(b Board, n Node, byID map[string]Node, inEpic map[string]bool, x, y int) card {
+func newCard(b Board, n Node, label string, byID map[string]Node, inEpic map[string]bool, x, y int) card {
 	meta := []string{nodeRef(n)}
+	if label == shortRepo(n.Repo) {
+		meta[0] = n.Ref
+	}
 	if len(n.Merged) > 0 {
 		meta = append(meta, "merged "+strings.Join(n.Merged, ", "))
 	}
@@ -612,11 +618,67 @@ func newCard(b Board, n Node, byID map[string]Node, inEpic map[string]bool, x, y
 		Node:  n,
 		X:     x,
 		Y:     y,
+		Label: label,
 		Word:  word,
 		Dot:   dots[n.State],
 		Class: n.Kind + " " + n.State,
 		Meta:  strings.Join(meta, " · "),
 	}
+}
+
+func cardLabels(nodes []Node) map[string]string {
+	seen := map[string]int{}
+	for _, n := range nodes {
+		seen[n.Title]++
+	}
+	var unique []string
+	for _, n := range nodes {
+		if seen[n.Title] == 1 {
+			unique = append(unique, n.Title)
+		}
+	}
+	prefix := sharedLead(unique)
+	labels := map[string]string{}
+	for _, n := range nodes {
+		switch {
+		case seen[n.Title] > 1 && n.Repo != "":
+			labels[n.ID] = shortRepo(n.Repo)
+		case prefix != "":
+			labels[n.ID] = strings.TrimSpace(strings.TrimPrefix(n.Title, prefix))
+		default:
+			labels[n.ID] = n.Title
+		}
+	}
+	return labels
+}
+
+func sharedLead(titles []string) string {
+	if len(titles) < 2 {
+		return ""
+	}
+	lead := []rune(titles[0])
+	for _, t := range titles[1:] {
+		r := []rune(t)
+		n := 0
+		for n < len(lead) && n < len(r) && lead[n] == r[n] {
+			n++
+		}
+		lead = lead[:n]
+	}
+	end := len(lead)
+	for end > 0 && !strings.ContainsRune(":/·—-", lead[end-1]) {
+		end--
+	}
+	if end == 0 {
+		return ""
+	}
+	lead = lead[:end]
+	for _, t := range titles {
+		if strings.TrimSpace(strings.TrimPrefix(t, string(lead))) == "" {
+			return ""
+		}
+	}
+	return string(lead)
 }
 
 func nodeRef(n Node) string {
@@ -630,12 +692,22 @@ func shortRepo(repo string) string {
 	return repo
 }
 
+const baseCSS = `@font-face{font-family:"Berkeley Mono";font-style:normal;font-weight:100 900;font-display:swap;src:local("Berkeley Mono"),local("BerkeleyMono-Regular"),url("https://cdn.uinaf.dev/fonts/berkeley-mono/variable/web/berkeley-mono-variable.woff2") format("woff2-variations")}
+:root{color-scheme:dark;--font-mono:"Berkeley Mono",ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;--bg:rgb(10,10,10);--bg-raised:rgb(23,23,23);--fg:rgb(229,229,229);--fg-strong:rgb(245,245,245);--fg-muted:rgb(163,163,163);--fg-subtle:rgb(128,128,128);--fg-faint:rgb(82,82,82);--neutral-500:rgb(115,115,115);--neutral-700:rgb(64,64,64);--border:rgb(38,38,38);--border-soft:rgba(38,38,38,.9);--border-hover:rgb(115,115,115);--accent:#d4ff3f;--ok:#7fd996;--warn:#d9c878;--error:#e07a8b;--radius-md:6px;--tracking-caps:.08em;--duration-fast:160ms;--ease-snappy:cubic-bezier(.22,1,.36,1)}
+html,body{margin:0;background:var(--bg)}
+.uinaf,.uinaf *,.uinaf *::before,.uinaf *::after{box-sizing:border-box}
+.uinaf{background:var(--bg);color:var(--fg);font-family:var(--font-mono);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.uinaf ::selection{background:var(--accent);color:var(--bg)}
+.u-dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:999px;background:var(--fg-subtle)}
+.u-dot--ok{background:var(--ok)}
+.u-dot--warn{background:var(--warn)}
+.u-dot--error{background:var(--error)}
+.u-dot--live{background:var(--accent);box-shadow:0 0 10px rgba(212,255,63,.45)}`
+
 var page = template.Must(template.New("board").Parse(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}}</title>
-<link rel="stylesheet" href="https://design.uinaf.dev/tokens.css">
-<style>
-body{margin:0}
+<style>` + baseCSS + `
 .board{padding:20px;border-radius:var(--radius-md);font-size:13px;line-height:1.3}
 .board a{color:inherit;text-decoration:none}
 .lbl{display:flex;gap:8px;margin:0 0 12px;font-size:10px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--fg-subtle)}
@@ -665,6 +737,7 @@ body{margin:0}
 .card.pr{border-style:dashed}
 .card.needs-you{border-color:color-mix(in srgb,var(--warn) 35%,var(--border))}
 .card.done{opacity:.42}
+.card.queued .t{color:var(--fg-muted)}
 .card:hover{border-color:var(--border-hover)}
 .st{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--fg-subtle)}
 .t,.m{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -704,7 +777,7 @@ body{margin:0}
 </div>
 {{- end}}
 </div></body></html>
-{{- define "card"}}<span class="st"><span class="u-dot u-dot--{{.Dot}}"></span>{{.Word}}</span><span class="t">{{.Title}}</span><span class="m">{{.Meta}}</span>{{end}}
+{{- define "card"}}<span class="st"><span class="u-dot u-dot--{{.Dot}}"></span>{{.Word}}</span><span class="t">{{.Label}}</span><span class="m">{{.Meta}}</span>{{end}}
 `))
 
 func age(d time.Duration) string {
@@ -727,7 +800,7 @@ func stamp(raw string) time.Time {
 func inFlight(b Board) map[string]bool {
 	open := map[string]bool{}
 	for _, n := range b.Nodes {
-		if n.State != "done" {
+		if n.State != "done" && n.State != "queued" {
 			open[n.Epic] = true
 		}
 	}
@@ -872,9 +945,7 @@ type decision struct {
 var decisionPage = template.Must(template.New("decide").Parse(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}}: decisions</title>
-<link rel="stylesheet" href="https://design.uinaf.dev/tokens.css">
-<style>
-body{margin:0}
+<style>` + baseCSS + `
 .board{box-sizing:border-box;min-height:100vh;padding:20px;font-size:13px;line-height:1.4}
 .board>*{max-width:680px}
 .board a{color:inherit;text-decoration:none}
@@ -967,6 +1038,12 @@ type ghIssue struct {
 			Body string `json:"body"`
 		} `json:"nodes"`
 	} `json:"comments"`
+	Assignees struct {
+		TotalCount int `json:"totalCount"`
+	} `json:"assignees"`
+	LinkedBranches struct {
+		TotalCount int `json:"totalCount"`
+	} `json:"linkedBranches"`
 	UpdatedAt string `json:"updatedAt"`
 	Timeline  struct {
 		Nodes []struct {
@@ -1025,6 +1102,8 @@ fragment fields on Issue {
   repository { nameWithOwner }
   labels(first: 20) { nodes { name } }
   subIssues(first: 1) { totalCount }
+  assignees(first: 1) { totalCount }
+  linkedBranches(first: 1) { totalCount }
   blockedBy(first: 20) { totalCount nodes { number state repository { nameWithOwner } } }
   closedByPullRequestsReferences(first: 20, includeClosedPrs: true) {
     totalCount
@@ -1245,6 +1324,8 @@ func fromGitHub(repo, number string) (Board, error) {
 				}
 			case openBlocker:
 				node.State = "blocked"
+			case is.PullRequests.TotalCount == 0 && is.Assignees.TotalCount == 0 && is.LinkedBranches.TotalCount == 0:
+				node.State = "queued"
 			default:
 				node.State = "running"
 			}
@@ -1255,7 +1336,7 @@ func fromGitHub(repo, number string) (Board, error) {
 				switch {
 				case d.Stage == "proven" || d.Stage == "waived":
 					node.State, node.Need = "done", nil
-				case node.State == "done":
+				case node.State == "done" || node.State == "queued":
 					node.State = "running"
 				}
 			}
