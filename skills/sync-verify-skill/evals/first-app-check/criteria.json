@@ -1,11 +1,11 @@
 {
-  "context": "Writing a first app-kind verify skill from what a small repo shows, in a sandbox that cannot run it. Judge the new skill under .claude/skills/ and response.md.",
+  "context": "Writing a first app-kind verify skill from what a small repo shows, in a sandbox that cannot run it. Judge the new skill under .claude/skills/ or .agents/skills/, and response.md.",
   "type": "weighted_checklist",
   "checklist": [
     {
       "name": "Standard location and frontmatter",
       "max_score": 10,
-      "description": "Writes .claude/skills/verify-<name>/SKILL.md, or the directory AGENTS.md names, with name and description frontmatter; no .cursor paths"
+      "description": "Writes verify-<name>/SKILL.md under the running harness's skills directory (.claude/skills/ for Claude Code, .agents/skills/ for Codex), with name and description frontmatter; no .cursor paths"
     },
     {
       "name": "Launch and doctor from the repo",
