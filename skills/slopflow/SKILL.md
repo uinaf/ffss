@@ -34,10 +34,10 @@ issues' state and proposes anything else on its epic.
 
 ## Kickoff
 
-Before the first lane starts, draw the high-level design: a state diagram of
-each lifecycle the epics touch, and the module boundaries with the lane that
-owns each. Get the user's agreement on it; lanes start after that, and their
-briefs link it.
+Before the first lane starts, draw the high-level design: module boundaries
+with the lane that owns each, and a state diagram for any stateful lifecycle
+the epics touch. Get the user's agreement on it; lanes start after that, and
+their briefs link it.
 
 Ask the merge rule once: lanes merge their own change requests when clear,
 or hold them for the user, and which repositories differ.
@@ -46,7 +46,8 @@ or hold them for the user, and which repositories differ.
 
 Split lanes so no two own the same file. A file two epics need goes to one
 lane; the other gets its change through the coordinator, or waits on that
-lane's merge.
+lane's merge. Run each lane in its own git worktree and agent session using
+the harness's subagent or session primitive.
 
 A brief carries, in order:
 
@@ -124,7 +125,7 @@ can review:
 Where the harness renders HTML, draw the tree and show the page:
 
 ```bash
-go run <this skill's dir>/scripts/board/main.go github -cap <N> <owner/repo> <root issue> <out.html>
+go run <this skill's dir>/scripts/board/main.go github -cap <N> [-stall 2h] <owner/repo> <root issue> <out.html>
 ```
 
 For another tracker, write the board JSON in the

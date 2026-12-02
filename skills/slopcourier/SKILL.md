@@ -9,7 +9,7 @@ Three lanes. Start where the request starts, stop where it stops:
 
 | Request | Lanes |
 |---|---|
-| open, update, or ship a PR | Open (if needed), then Babysit until `ready` |
+| open, update, or ship a PR | Open (if needed), Babysit until `ready`, merge when authorized, then After merge |
 | review or CI feedback on an open PR | Babysit |
 | a merged PR, direct push, or dispatched workflow | After merge |
 
@@ -54,7 +54,8 @@ another skill or the harness asked for the PR.
 7. **Submit the checked file.** `gh pr create --body-file body.md` or
    `gh pr edit --body-file body.md`; on GitLab,
    `glab mr create --description "$(cat body.md)"` or
-   `glab mr update --description "$(cat body.md)"`.
+   `glab mr update --description "$(cat body.md)"`. Remove `body.md` once
+   submitted so later fix commits don't stage it.
 
 Report the PR's URL and head commit, then Babysit.
 
@@ -144,6 +145,13 @@ Update the title and body when the rework changes what the PR does.
 `ready` means the latest head has green required checks, no pending human or
 bot review, and no open threads or blocking reviews. Report it with the head
 commit.
+
+### Merge
+
+Merge only when `ready` on the latest head and the user, repository guide, or
+task authorizes merging (using the repo's merge method, e.g.
+`gh pr merge --match-head-commit <sha>`), then continue to
+[After merge](#after-merge). Otherwise stop at `ready`.
 
 ## After merge
 

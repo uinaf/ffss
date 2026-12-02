@@ -14,6 +14,7 @@ repository.
    monorepo, look at the affected package.
 2. **Select** from the [catalog](references/catalog.md): the supported stack
    for a setup or coverage check, the task's subset for implementation work.
+   Report uncataloged stacks as gaps; search external registries only if asked.
 3. **Check what's there.** Reuse matching repo-local skills. Report name
    collisions and local edits before replacing anything. If the user chose a
    global install of a skill, skip the local copy unless they want the repo
@@ -26,10 +27,11 @@ repository.
    Examples and migration: [installation.md](references/installation.md).
 5. **Point to them.** Add short task-to-skill pointers to the agent guide
    ("SwiftUI views: swiftui-expert-skill"). Leave skill bodies alone.
-6. **Verify** names, source records, paths, and referenced files. Check one
-   task that should load the skill and one that shouldn't, and say which you
-   tested. A lint plugin is verified when the lint gate goes red on a probe
-   violation and green without it.
+6. **Verify** names, source records, paths, and referenced files. Check
+   each skill's `description` triggers against one task that should load it
+   and one that shouldn't (or run `skillcheck` when available), and say which
+   you checked. A lint plugin is verified when the lint gate goes red on a
+   probe violation and green without it.
 
 For advice-only requests, list the source and compose the step 4 commands,
 then stop before installing.

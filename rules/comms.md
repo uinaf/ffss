@@ -8,7 +8,8 @@ Write about 80% of the way to ASD-STE100 Simplified Technical English.
   stacked clauses.
 - One fact per line. Bullets and short labels beat paragraphs.
 - Chat and thread replies: 4 short lines or fewer unless asked for detail.
-  Documents, PR bodies, and reports take the length their content needs.
+  Documents, PR bodies, and change reports with proof take the length their
+  content needs.
 - Lead with the answer: concrete facts, exact commands.
 - Say what is true; cut "X, not Y" contrasts. Cite checkable outcomes with a
   source; drop commit, PR, and line counts.

@@ -21,7 +21,9 @@ finds.
    wins. If that CLI is missing or signed out, report it and offer a
    same-family review (`/code-review` in Claude Code, `/review` in Codex);
    the report calls that one same-family.
-2. **Run it** from the repo root, in the foreground:
+2. **Run it** from the repo root, in the foreground, using another model
+   family's review CLI (or interactive split when the user's rules require it).
+   Common commands:
    - Codex: `codex review "<prompt>"`. The prompt names the target
      (`git diff <base>...HEAD`, a commit, or the uncommitted changes), the
      objective, acceptance criteria, and non-goals. It asks for every
@@ -41,7 +43,8 @@ finds.
    is a failed run.
 3. **Validate.** Accept a finding on evidence of a defect or unmet
    requirement; reject the rest with a short reason. Name each accepted
-   finding's defect class and fix every instance in the change.
+   finding's defect class, fix every instance in the change, and rerun the
+   repo's checks.
 4. **Re-review** after accepted fixes: the fixed target, same reviewer.
    After the third round, reconsider the approach with the user.
 

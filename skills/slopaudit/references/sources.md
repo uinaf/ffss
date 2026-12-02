@@ -11,6 +11,7 @@ describe confidential contexts generically.
 | Claude Code | user messages in full sessions; `~/.claude/history.jsonl` misses desktop-app prompts | `~/.claude/projects/<cwd-slug>/<session>.jsonl`; subagents under `<session>/subagents/` |
 | Codex | `~/.codex/history.jsonl` (`text`, `ts`) | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` (`response_item` messages) |
 | T3 Code | — | `~/.t3/userdata/state.sqlite` (`projection_thread_messages`, `projection_threads`); if absent, Claude Code sessions whose slug names a T3 worktree |
+| Cursor CLI, Grok CLI, other harnesses | inspect the harness's config/data dir under `~` or `$XDG_DATA_HOME` | discover session logs or databases on disk before calling a harness empty |
 
 Before counting:
 

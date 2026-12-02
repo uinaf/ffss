@@ -13,8 +13,8 @@ replay its counterexample on the real code.
   production writes, and shared devices do.
 - A check, gate, or model proves a claim only after you've seen it fail on a
   negative control: the fix reverted, a bad change the gate refuses in
-  scratch, a guard removed from both model and code. Otherwise it's an
-  observation.
+  scratch, a guard removed from the model (and code when checking trace
+  conformance). Otherwise it's an observation.
 - Take expected values from a spec, fixture, captured real I/O, or property.
   Mock at process, network, clock, or randomness boundaries.
 - Add a test only for a regression existing coverage would miss, once, at its

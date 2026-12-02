@@ -17,9 +17,10 @@ Keep notes and lane reports in a scratch directory outside every repo.
 
 ## Lanes
 
-Run independent lanes in parallel. Each writes a report with evidence and
-returns a short summary. Where to look and what to measure:
-[sources.md](references/sources.md).
+Run independent lanes in parallel (or sequentially if the harness lacks
+subagents); sample large 30-day histories before full scans. Each lane writes
+a report with evidence and returns a short summary. Where to look and what to
+measure: [sources.md](references/sources.md).
 
 1. **Inventory.** Always-loaded rules, skills, plugins, MCP servers, hooks,
    and permissions per harness and machine, with a token estimate.
