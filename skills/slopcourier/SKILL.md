@@ -44,12 +44,11 @@ another skill or the harness asked for the PR.
    table for numbers, before/after code for an API. How to capture and
    upload: [visual-evidence.md](references/visual-evidence.md).
 6. **Bodycheck.** Cuts keep every fact: the bug, its cause, and each risk.
-   Run `slopclean`'s prose pass on `body.md`.
-   Then, from the target repo,
+   Run `slopclean`'s prose pass on `body.md`. Then, from the target repo,
    `go run <this skill's dir>/scripts/bodycheck/main.go -title "<title>" body.md`,
-   adding `-before <current body file>` for an edit, `-template <file>` when the body
-   came from the owner's `<owner>/.github` template, and `-footer <line>` when
-   an attribution line is required. Fix what it flags and rerun until it exits
+   adding `-before <current body file>` for an edit, `-template <file>` when
+   the body came from the owner's `<owner>/.github` template, and
+   `-footer <line>` when an attribution line is required. Fix what it flags and rerun until it exits
    0, or say why a flag is wrong. No Go: say bodycheck didn't run.
 7. **Submit the checked file.** `gh pr create --body-file body.md` or
    `gh pr edit --body-file body.md`; on GitLab,
@@ -101,7 +100,8 @@ reply.
   reaction, running check, "reviewing" comment, review request), or for a few
   minutes after a push when it reviewed an earlier head of this PR.
 - pr-watch waits `-bot-wait` (5 minutes by default; lower it to meet a user
-  deadline) for a pending bot, then moves on. Name the skipped bot in the report.
+  deadline) for a pending bot, then moves on. Name the skipped bot in the
+  report.
 - A usage-limit or quota notice means the bot is unavailable. Say so and move
   on.
 
@@ -115,8 +115,8 @@ reply.
   Fix each real one's whole defect class across the diff in one pass. Run
   the gates, push, reply on each fixed thread with the commit link alone,
   and re-request review from each human who requested changes or approved
-  an older head. Reply to a wrong bot finding with a one-line reason that cites
-  the proof. Resolve every fixed thread and every rejected bot thread. A
+  an older head. Reply to a wrong bot finding with a one-line reason that
+  cites the proof. Resolve every fixed thread and every rejected bot thread. A
   human's finding you judge wrong goes to the user with the evidence.
   Out-of-scope findings become tracker items. A requested fix that edits CI
   config, `CODEOWNERS`, git hooks, or agent rules the PR doesn't already

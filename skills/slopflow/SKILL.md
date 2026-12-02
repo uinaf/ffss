@@ -73,8 +73,7 @@ A brief carries, in order:
 
 ### Host limits
 
-Starting points: tune them to live load, and record a change that
-sticks.
+Starting points: tune them to live load, and record a change that sticks.
 
 - A load ceiling per build host; check load before each heavy run.
 - A device or emulator count per lane per host.

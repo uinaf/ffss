@@ -1,6 +1,6 @@
 # Agent Guide
 
-`uinaf/ffss` ships the ffss agent skills and the shared agent rules. 
+`uinaf/ffss` ships the ffss agent skills and the shared agent rules.
 
 ## Boundaries
 
