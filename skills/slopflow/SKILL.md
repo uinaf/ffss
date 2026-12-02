@@ -124,7 +124,7 @@ can review:
 Where the harness renders HTML, draw the tree and show the page:
 
 ```bash
-go run <this skill's dir>/scripts/board/main.go github -cap <N> [-stall 2h] <owner/repo> <root issue> <out.html>
+go run <this skill's dir>/scripts/board/main.go github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <out.html>
 ```
 
 For another tracker, write the board JSON in the

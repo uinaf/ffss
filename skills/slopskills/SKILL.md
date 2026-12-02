@@ -20,8 +20,9 @@ repository.
    global install of a skill, skip the local copy unless they want the repo
    self-contained.
 4. **Install** from the repo root with its existing installer and pin, else
-   the skills CLI. List the source first; names change. Explicit skill names,
-   only the repo's harnesses, project scope (no `--global` or `--all`).
+   the skills CLI. List the source first; names change. Pass explicit skill
+   names and only the repo's harnesses, at project scope (no `--global` or
+   `--all`).
    Package-shipped skills (TanStack) load through Intent instead. Lint
    plugins install as dev dependencies registered in the repo's lint config.
    Examples and migration: [installation.md](references/installation.md).
