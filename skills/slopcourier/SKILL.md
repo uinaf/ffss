@@ -150,8 +150,10 @@ commit.
 
 Merge only when `ready` on the latest head and the user, repository guide, or
 task authorizes merging (using the repo's merge method, e.g.
-`gh pr merge --match-head-commit <sha>`), then continue to
-[After merge](#after-merge). Otherwise stop at `ready`.
+`gh pr merge --match-head-commit <sha>`). A merge queue only queues the PR:
+wait until it shows merged, and treat a PR the queue drops as
+`checks-failed`. Then continue to [After merge](#after-merge). Otherwise
+stop at `ready`.
 
 ## After merge
 
