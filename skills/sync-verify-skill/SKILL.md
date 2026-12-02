@@ -32,7 +32,8 @@ Every check you write or update follows these:
   revert any scratch edit to product code.
 - **Findings stay findings.** When the code breaks a check, report the
   counterexample in the code's own words and the harm in one sentence. The
-  property, the model and the journey stay as strong as they were. Product
+  property, the model and the journey stay as strong as they were, unless
+  the promise itself changed with evidence ([Update](#update) step 3). Product
   code changes only when the user asks, and the report lists every code
   change you made during the run.
 - **True to the code.** Each model step and each journey step points to code
@@ -56,8 +57,8 @@ Every check you write or update follows these:
 - **Evidence survives.** Cleanup stops only what the run started and keeps
   every proof file at a location the skill names.
 
-Fix-and-rerun rounds on one check stop at three; then hand the state to the
-user.
+Fixes to one check stop after three rounds of fix and rerun; then hand the
+state to the user.
 
 ## Write
 
@@ -80,12 +81,17 @@ user.
    When it still cannot run here, write the skill as a **draft**: mark it
    unverified, leave synced-at unset, and list the proof steps still owed.
 5. **Write** the [generated skill](#generated-skill). For the model kind,
-   write and run the spec with everystate's formal-verification skill first.
-6. **Prove it.** Follow the generated skill once, as the next agent would, on
-   a scratch change that breaks the property or the feature. It goes red.
-   Revert the scratch change; the check returns to green or to the findings
-   you report. Then run its cleanup and confirm the evidence is still there.
+   load everystate's `formal-verification` skill to write and run the spec
+   first, and keep the spec files under `model/` unless the repo has a
+   place for them.
+6. **Prove it.** Follow the generated skill once, as the next agent would.
    A draft skips this step.
+   - App: on a scratch change that breaks the feature, the check goes red.
+     Revert the scratch change; the check returns to green or to the
+     findings you report. Then run its cleanup and confirm the evidence is
+     still there.
+   - Model: the broken config exits 12; the real config passes or gives the
+     findings you report.
 7. **Report**: path, kind, what is proven, bounds, findings, the red-first
    proof, and what stays unverified. A draft says so first, with its owed
    steps.
@@ -161,5 +167,9 @@ Model kind adds:
 - **Conform** (optional): where the app logs a trace for `everystate conform`
   and the command that checks it.
 
-Both kinds end with **Upkeep**: one line saying that a change to covered code
-means re-running this skill in Update mode.
+Both kinds end with:
+
+- **On red**: judge with this skill as it is on the base branch, report the
+  finding in the code's words, and keep the check as strong as it is.
+- **Upkeep**: a change to covered code means re-running `sync-verify-skill`
+  in Update mode.

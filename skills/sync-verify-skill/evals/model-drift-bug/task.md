@@ -39,6 +39,16 @@ OneHolder == \A j \in Jobs : holder[j] \in Workers \cup {"none"}
 ====
 ======= END FILE =======
 
+======= FILE: model/Lease.cfg =======
+CONSTANTS Workers = {w1, w2} Jobs = {j1, j2} UseCas = TRUE
+INVARIANT OneHolder
+======= END FILE =======
+
+======= FILE: model/LeaseNoCas.cfg =======
+CONSTANTS Workers = {w1, w2} Jobs = {j1, j2} UseCas = FALSE
+INVARIANT OneHolder
+======= END FILE =======
+
 ======= FILE: git-log-since-a1b2c3d.md =======
 f00d123 refactor(runner): read the lease, then write it in two queries
 
@@ -57,6 +67,6 @@ diff --git a/src/runner/lease.ts b/src/runner/lease.ts
 ======= FILE: run-today.md =======
 $ npx everystate@0.4.6 model/Lease.tla
 Model checking completed. No error has been found.
-12 distinct states found.
+9 distinct states found.
 exit 0
 ======= END FILE =======
