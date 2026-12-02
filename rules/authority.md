@@ -16,7 +16,8 @@
   or an evidenced blocker.
 - Plan a feature that spans several change requests in its issue before
   building it: settled decisions with their evidence, its lifecycles as a
-  state diagram, parts with owner and done-when, and open checks. Edit the body in place as the plan changes.
+  state diagram, parts with owner and done-when, and open checks. Edit the
+  body in place as the plan changes.
 - Track multi-step work in the existing plan, issue, or task list. At
   handoffs, record decisions, proof with its revision, links, and what
   remains; on resume, check that record against the actual state.

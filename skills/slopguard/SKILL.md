@@ -21,7 +21,8 @@ finds.
    wins. If that CLI is missing or signed out, report it and offer a
    same-family review (`/code-review` in Claude Code, `/review` in Codex);
    the report calls that one same-family.
-2. **Run it** from the repo root, in the foreground:
+2. **Run it** from the repo root, in the foreground (or in an interactive
+   split when the user's rules require it). Common commands:
    - Codex: `codex review "<prompt>"`. The prompt names the target
      (`git diff <base>...HEAD`, a commit, or the uncommitted changes), the
      objective, acceptance criteria, and non-goals. It asks for every
@@ -32,8 +33,8 @@ finds.
      persisted data, or a pinned dependency. `--base`, `--commit`, and
      `--uncommitted` refuse a prompt; they suit an unsteered pass.
    - Claude: `claude -p "/code-review <PR number, branch, or path>"`. It
-     takes a target. From Codex, request escalated
-     permissions: inside the sandbox it fails with a 401.
+     takes a target. From Codex, request escalated permissions: inside the
+     sandbox it fails with a 401.
 
    Both send the diff and every file they read to their provider under the
    user's login. Both exit 0 with findings, and `claude -p` also exits 0 on
@@ -41,7 +42,8 @@ finds.
    is a failed run.
 3. **Validate.** Accept a finding on evidence of a defect or unmet
    requirement; reject the rest with a short reason. Name each accepted
-   finding's defect class and fix every instance in the change.
+   finding's defect class, fix every instance in the change, and rerun the
+   repo's checks.
 4. **Re-review** after accepted fixes: the fixed target, same reviewer.
    After the third round, reconsider the approach with the user.
 
@@ -52,11 +54,10 @@ review that had findings with each one's outcome; "clean" is for a review
 with none. A failed run is a blocker to report; rerun once when the tree
 changed during the review.
 
-**Convergence:** rerun on changed inputs. A repeated finding reopens on new
-evidence. A disagreement that needs judgment goes to the user while the
-rest proceeds.
+**Convergence:** a repeated finding reopens on new evidence. A disagreement
+that needs judgment goes to the user while the rest proceeds.
 
 ## Report
 
-To the user: the command and target, the reviewer, accepted
-and rejected findings, and the verdict or blocker.
+To the user: the command and target, the reviewer, accepted and rejected
+findings, and the verdict or blocker.

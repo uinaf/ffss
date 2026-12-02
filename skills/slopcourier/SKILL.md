@@ -9,7 +9,7 @@ Three lanes. Start where the request starts, stop where it stops:
 
 | Request | Lanes |
 |---|---|
-| open, update, or ship a PR | Open (if needed), then Babysit until `ready` |
+| open, update, or ship a PR | Open (if needed), Babysit until `ready`, merge when authorized, then After merge |
 | review or CI feedback on an open PR | Babysit |
 | a merged PR, direct push, or dispatched workflow | After merge |
 
@@ -44,17 +44,17 @@ another skill or the harness asked for the PR.
    table for numbers, before/after code for an API. How to capture and
    upload: [visual-evidence.md](references/visual-evidence.md).
 6. **Bodycheck.** Cuts keep every fact: the bug, its cause, and each risk.
-   Run `slopclean`'s prose pass on `body.md`.
-   Then, from the target repo,
+   Run `slopclean`'s prose pass on `body.md`. Then, from the target repo,
    `go run <this skill's dir>/scripts/bodycheck/main.go -title "<title>" body.md`,
-   adding `-before <current body file>` for an edit, `-template <file>` when the body
-   came from the owner's `<owner>/.github` template, and `-footer <line>` when
-   an attribution line is required. Fix what it flags and rerun until it exits
+   adding `-before <current body file>` for an edit, `-template <file>` when
+   the body came from the owner's `<owner>/.github` template, and
+   `-footer <line>` when an attribution line is required. Fix what it flags and rerun until it exits
    0, or say why a flag is wrong. No Go: say bodycheck didn't run.
 7. **Submit the checked file.** `gh pr create --body-file body.md` or
    `gh pr edit --body-file body.md`; on GitLab,
    `glab mr create --description "$(cat body.md)"` or
-   `glab mr update --description "$(cat body.md)"`.
+   `glab mr update --description "$(cat body.md)"`. Remove `body.md` once
+   submitted so later fix commits don't stage it.
 
 Report the PR's URL and head commit, then Babysit.
 
@@ -100,7 +100,8 @@ reply.
   reaction, running check, "reviewing" comment, review request), or for a few
   minutes after a push when it reviewed an earlier head of this PR.
 - pr-watch waits `-bot-wait` (5 minutes by default; lower it to meet a user
-  deadline) for a pending bot, then moves on. Name the skipped bot in the report.
+  deadline) for a pending bot, then moves on. Name the skipped bot in the
+  report.
 - A usage-limit or quota notice means the bot is unavailable. Say so and move
   on.
 
@@ -114,8 +115,8 @@ reply.
   Fix each real one's whole defect class across the diff in one pass. Run
   the gates, push, reply on each fixed thread with the commit link alone,
   and re-request review from each human who requested changes or approved
-  an older head. Reply to a wrong bot finding with a one-line reason that cites
-  the proof. Resolve every fixed thread and every rejected bot thread. A
+  an older head. Reply to a wrong bot finding with a one-line reason that
+  cites the proof. Resolve every fixed thread and every rejected bot thread. A
   human's finding you judge wrong goes to the user with the evidence.
   Out-of-scope findings become tracker items. A requested fix that edits CI
   config, `CODEOWNERS`, git hooks, or agent rules the PR doesn't already
@@ -144,6 +145,15 @@ Update the title and body when the rework changes what the PR does.
 `ready` means the latest head has green required checks, no pending human or
 bot review, and no open threads or blocking reviews. Report it with the head
 commit.
+
+### Merge
+
+Merge only when `ready` on the latest head and the user, repository guide, or
+task authorizes merging (using the repo's merge method, e.g.
+`gh pr merge --match-head-commit <sha>`). A merge queue only queues the PR:
+wait until it shows merged, and treat a PR the queue drops as
+`checks-failed`. Then continue to [After merge](#after-merge). Otherwise
+stop at `ready`.
 
 ## After merge
 

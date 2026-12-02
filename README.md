@@ -16,7 +16,7 @@ Ships slop; checks receipts.
 | [`sync-howdy-skill`](skills/sync-howdy-skill/) | Building and maintaining a private attention brief from the sources on this machine |
 | [`sync-fleet-skill`](skills/sync-fleet-skill/) | Building and maintaining a private skill that routes builds, tests, and devices across your machines |
 | [`sync-verify-skill`](skills/sync-verify-skill/) | Writing and updating a repo's own verify skill: app checks that drive the real app, model checks with everystate |
-| [`slopclean`](skills/slopclean/) | Removing AI tells from prose, code, and tests; cleaning drifted docs and agent guides |
+| [`slopclean`](skills/slopclean/) | Removing AI tells from prose, code, and tests; pruning low-value tests; cleaning drifted docs and agent guides |
 | [`slopaudit`](skills/slopaudit/) | Auditing an agentic setup, its recent use, and shipped work to decide what to prune, fix, or add |
 | [`slopskills`](skills/slopskills/) | Selecting and installing repo-local skills for the stack and task |
 

@@ -13,8 +13,8 @@ coordinates.
 | `react-router` | `@tanstack/react-router` via [TanStack Intent](https://tanstack.com/intent) | A TanStack Router dependency; routes, params, search params, loaders, or navigation. |
 | `react-start` | `@tanstack/react-start` via [TanStack Intent](https://tanstack.com/intent) | A TanStack Start dependency or configuration; server functions, server routes, middleware, SSR, or deployment. Router alone does not imply Start. |
 
-Match the actual TanStack package. A TanStack package that ships
-no skill is a gap; report it.
+Match the actual TanStack package. A TanStack package that ships no skill is
+a gap; report it.
 
 ## Swift
 
@@ -61,7 +61,7 @@ Each plugin's README has the setup.
 
 | Plugin | Install source | Evidence and use |
 | --- | --- | --- |
-| `@uinaf/oxlint-plugin-no-comments` | [uinaf/oxlint-plugin-no-comments](https://github.com/uinaf/oxlint-plugin-no-comments#install) | JS or TS linted by Oxlint or Vite+; enforces the comment rule. With anti-slop vendored, set `safetyMarkers` to its `markers`. |
+| `@uinaf/oxlint-plugin-no-comments` | [uinaf/oxlint-plugin-no-comments](https://github.com/uinaf/oxlint-plugin-no-comments#install) | JS or TS linted by Oxlint or Vite+; enforces the comment rule. With another comment-marker plugin enabled, set `safetyMarkers` to match its markers. |
 
 Run the rule once before enabling it. Existing comments fail the gate: clean
 them with slopclean in the same change, or report the count when it is too

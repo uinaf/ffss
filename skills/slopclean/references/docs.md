@@ -14,7 +14,8 @@ decisions.
   per-screen or per-feature walkthroughs, testing guides, and test or lane
   catalogs are mirrors too: a rule a test pins is documented by that test.
   Exception: README and `AGENTS.md` carry the exact install, setup, run, and
-  verify commands.
+  verify commands, and executable runbooks under project skills directories
+  stay.
 - **Diagrams over walls of text:** a doc that grows with every feature change
   is a mirror. Cut it to what changes only with the architecture: module
   boundaries, main flows, lifecycles, and state machines. Draw each as
