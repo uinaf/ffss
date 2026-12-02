@@ -14,6 +14,7 @@ repository.
    monorepo, look at the affected package.
 2. **Select** from the [catalog](references/catalog.md): the supported stack
    for a setup or coverage check, the task's subset for implementation work.
+   A stack the catalog lacks is reported as a gap, with nothing installed.
 3. **Check what's there.** Reuse matching repo-local skills. Report name
    collisions and local edits before replacing anything. If the user chose a
    global install of a skill, skip the local copy unless they want the repo

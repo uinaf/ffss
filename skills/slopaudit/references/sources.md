@@ -12,6 +12,9 @@ describe confidential contexts generically.
 | Codex | `~/.codex/history.jsonl` (`text`, `ts`) | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` (`response_item` messages) |
 | T3 Code | — | `~/.t3/userdata/state.sqlite` (`projection_thread_messages`, `projection_threads`); if absent, Claude Code sessions whose slug names a T3 worktree |
 
+Another harness: find its session log directory first, or report it as a
+source gap.
+
 Before counting:
 
 - Keep only what the user typed: drop tool results, reminders, hook output,

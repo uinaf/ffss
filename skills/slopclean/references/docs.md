@@ -13,8 +13,9 @@ decisions.
   what a job touches. Delete it and link the file and key. Behaviour specs,
   per-screen or per-feature walkthroughs, testing guides, and test or lane
   catalogs are mirrors too: a rule a test pins is documented by that test.
-  Exception: README and `AGENTS.md` carry the exact install, setup, run, and
-  verify commands.
+  Exceptions: README and `AGENTS.md` carry the exact install, setup, run, and
+  verify commands; a project skill's runbooks, such as a verify skill's
+  `features/`, stay.
 - **Diagrams over walls of text:** a doc that grows with every feature change
   is a mirror. Cut it to what changes only with the architecture: module
   boundaries, main flows, lifecycles, and state machines. Draw each as

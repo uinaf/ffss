@@ -9,7 +9,7 @@ Three lanes. Start where the request starts, stop where it stops:
 
 | Request | Lanes |
 |---|---|
-| open, update, or ship a PR | Open (if needed), then Babysit until `ready` |
+| open, update, or ship a PR | Open (if needed), then Babysit until `ready`; Merge when asked |
 | review or CI feedback on an open PR | Babysit |
 | a merged PR, direct push, or dispatched workflow | After merge |
 
@@ -29,7 +29,7 @@ another skill or the harness asked for the PR.
    ready for review unless asked for a draft.
 3. **Title.** One user-visible outcome, 72 characters at most, in the shape
    of recent merged titles.
-4. **Body.** Write it to `body.md`. Repo template first, then the owner's
+4. **Body.** Write it to `body.md` in a temp directory outside the checkout. Repo template first, then the owner's
    `<owner>/.github` default template, else: outcome sentence, one visual aid,
    up to 5 one-line bullets for what the aid doesn't show. Describe the change
    as it stands. A closing keyword (`fix:`, `fixes`, `closes`, `resolves`)
@@ -144,6 +144,14 @@ Update the title and body when the rework changes what the PR does.
 `ready` means the latest head has green required checks, no pending human or
 bot review, and no open threads or blocking reviews. Report it with the head
 commit.
+
+### Merge
+
+Merge only when the user, the brief, or the repository guide asked for it,
+and only at `ready`. Use a merge method the repository allows, pinned to the
+head you watched: `gh pr merge <number> --squash --match-head-commit <sha>`
+(GitLab: `glab mr merge <number> --sha <sha>`). Then go to
+[After merge](#after-merge).
 
 ## After merge
 

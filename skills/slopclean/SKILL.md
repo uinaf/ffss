@@ -15,4 +15,5 @@ Read the matching reference (source-and-test diffs need both):
 
 Every contract keeps at least one automated proof the gate runs, which fails
 when the contract breaks: a test at its strongest boundary, or a type,
-schema, or lint check. Report real defects and contract changes separately.
+schema, or lint check. Run the repo's gates after editing code or tests.
+Report real defects and contract changes separately.

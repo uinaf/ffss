@@ -3,8 +3,9 @@
 Clean only what the diff added, unless asked for more.
 
 - **Comments:** delete them; move a needed why into the commit message. Keep
-  tool directives, license headers, published API docs, and comments a lint
-  rule requires.
+  tool directives, license headers, published API docs, comments a lint
+  rule requires, and `SAFETY:` comments for invariants no code or test
+  enforces.
 - **Tombstones:** names, user-facing copy, logs, and messages that mention
   removed or rejected behavior. Delete them.
 - **TODO without an owner or ticket:** delete it and list it in the report
