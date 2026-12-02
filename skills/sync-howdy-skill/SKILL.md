@@ -1,6 +1,6 @@
 ---
 name: sync-howdy-skill
-description: "Build or maintain a private `howdy` skill: a workspace-local attention brief over this machine's trackers, mail, chat, and calendars. Use when asked to set up howdy, a morning brief, or \"what needs me\" on a machine, or when an existing howdy brief shows errors, empty sections, dead sources, renamed tools, or missing repos."
+description: "Write or update a private `howdy` skill: a workspace-local attention brief over this machine's trackers, mail, chat, and calendars. Use when asked to set up howdy, a morning brief, or \"what needs me\" on a machine, or when an existing howdy brief shows errors, empty sections, dead sources, renamed tools, or missing repos."
 ---
 
 # Sync howdy skill
@@ -12,10 +12,10 @@ write outside that workspace.
 
 | Ask | Mode |
 | --- | --- |
-| no howdy skill yet, or "start over" | [Build](#build) |
-| a howdy skill exists | [Maintain](#maintain) |
+| no howdy skill yet, or "start over" | [Write](#write) |
+| a howdy skill exists | [Update](#update) |
 
-## Build
+## Write
 
 1. **Locate.** Find the workspace and its skills directory from its agent
    guide, else the harness's project skills directory. Target
@@ -46,7 +46,7 @@ write outside that workspace.
 6. **Report**: the path, each source with its probe result, and what stays
    unverified.
 
-## Maintain
+## Update
 
 1. Read the generated skill, then redo Inventory and Probe for every source,
    including the ones nobody complained about.
@@ -57,7 +57,7 @@ write outside that workspace.
    - a new source on the machine the skill doesn't use.
 3. Fix mechanical drift in place (renames, scope changes) and keep the
    user's own edits. Take a dead source or a new one to the user, one
-   [Interview](#build) question each; until answered, mark the row
+   [Interview](#write) question each; until answered, mark the row
    unavailable.
 4. Report one line per drift: what changed and what you did. Done when every
    row in the source table has a fresh probe result or a pending question.
@@ -81,7 +81,7 @@ write outside that workspace.
 - **Done**: every non-empty source lands in exactly one section or is named
   as a failed source.
 - **Upkeep**: one line saying that a failing source, a renamed tool, or a
-  changed repo list means re-running this generator in Maintain mode.
+  changed repo list means re-running this generator in Update mode.
 
 Mail appears as sender and subject; bodies stay unread unless a subject
 can't say what is owed.

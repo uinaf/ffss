@@ -1,6 +1,6 @@
 ---
 name: sync-fleet-skill
-description: "Build or maintain a private `fleet` skill: where builds, tests, untrusted code, and device runs go across one user's machines, plus how to maintain them. Use when asked to set up fleet routing or offload work to other machines, or when an existing fleet skill sends work to a dead host or misses a new one."
+description: "Write or update a private `fleet` skill: where builds, tests, untrusted code, and device runs go across one user's machines, plus how to maintain them. Use when asked to set up fleet routing or offload work to other machines, or when an existing fleet skill sends work to a dead host or misses a new one."
 ---
 
 # Sync fleet skill
@@ -12,10 +12,10 @@ write outside that workspace.
 
 | Ask | Mode |
 | --- | --- |
-| no fleet skill yet, or "start over" | [Build](#build) |
-| a fleet skill exists | [Maintain](#maintain) |
+| no fleet skill yet, or "start over" | [Write](#write) |
+| a fleet skill exists | [Update](#update) |
 
-## Build
+## Write
 
 1. **Locate.** Find the workspace and its skills directory from its agent
    guide, else the harness's project skills directory. Target
@@ -31,7 +31,7 @@ write outside that workspace.
    follows in a line or a small table. Ask the first now and hold the rest
    until it's answered; write no routing on hosts guessed from their names.
    Skip what the inventory already settles and state it instead. In order:
-   1. Hosts: which machines count. [Probe](#build) them before question 2,
+   1. Hosts: which machines count. [Probe](#write) them before question 2,
       so the later options come from what each host shows.
    2. Roles: which jobs each host takes (edit loop, heavy build, full suite,
       another OS, simulators, devices).
@@ -52,7 +52,7 @@ write outside that workspace.
 6. **Report**: the path, each host with its probe result, and what stays
    unverified.
 
-## Maintain
+## Update
 
 1. Read the generated skill, then redo Inventory and Probe for every host
    and device, including the ones nobody complained about.
@@ -67,7 +67,7 @@ write outside that workspace.
      on its new host, new capacity.
    - Route a dead host's jobs to remaining hosts that already hold that
      role.
-   - A new host's role goes to the user as one [Interview](#build) question;
+   - A new host's role goes to the user as one [Interview](#write) question;
      route to it only as pending that answer.
    - A capacity change proposes a limit scaled from the probe.
 4. Report one row per host: state, drift, and what you changed or left for
@@ -94,7 +94,7 @@ write outside that workspace.
   unconfirmed one in the report as open, re-check it a bounded number of
   times, then hand it to the user.
 - **Upkeep**: one line saying that a dead host, a new machine, or a moved
-  device means re-running this generator in Maintain mode.
+  device means re-running this generator in Update mode.
 
 `references/maintain.md` runs `fleet maintain`, one section per step:
 
