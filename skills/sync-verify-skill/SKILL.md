@@ -63,8 +63,8 @@ state to the user.
 ## Write
 
 1. **Locate.** Use the project skills directory the repo's agent guide
-   names; else whichever of `.claude/skills/` and `.agents/skills/` exists;
-   else `.claude/skills/`. Target `<skills>/verify-<area>/`.
+   names; else the active harness's directory: `.claude/skills/` for Claude
+   Code, `.agents/skills/` for Codex. Target `<skills>/verify-<area>/`.
 2. **Pick the kind** from the question table. If the ask fits both, ask the
    user with a recommendation.
 3. **Read the repo.** Answer from code and docs before asking the user:
@@ -90,8 +90,8 @@ state to the user.
      Revert the scratch change; the check returns to green or to the
      findings you report. Then run its cleanup and confirm the evidence is
      still there.
-   - Model: the broken config exits 12; the real config passes or gives the
-     findings you report.
+   - Model: the broken config exits with its property's violation code; the
+     real config passes or gives the findings you report.
 7. **Report**: path, kind, what is proven, bounds, findings, the red-first
    proof, and what stays unverified. A draft says so first, with its owed
    steps.
@@ -162,8 +162,9 @@ Model kind adds:
 
 - **Promise**: the property and the harm, one plain sentence each.
 - **Files**: the spec, its config, and the broken config.
-- **Exit codes**: everystate exits 0 on pass and 12 on a violated invariant.
-  Red means 12; any other code is a broken run.
+- **Exit codes**: everystate exits 0 on pass, 12 on a violated invariant,
+  and 13 on a violated liveness property. Red means the code for the
+  property under test; any other code is a broken run.
 - **Conform** (optional): where the app logs a trace for `everystate conform`
   and the command that checks it.
 
