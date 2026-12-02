@@ -1,6 +1,6 @@
 ---
 name: sync-howdy-skill
-description: "Write or update a private `howdy` skill: a workspace-local attention brief over this machine's trackers, mail, chat, and calendars. Use when asked to set up howdy, a morning brief, or \"what needs me\" on a machine, or when an existing howdy brief shows errors, empty sections, dead sources, renamed tools, or missing repos."
+description: "Write or update a private `howdy` skill: a workspace-local attention brief over this machine's trackers, mail, chat, and calendars. Use when asked to set up or fix the howdy skill itself, or when its brief shows errors, empty sections, dead sources, renamed tools, or missing repos. Running the brief belongs to the generated `howdy` skill."
 ---
 
 # Sync howdy skill
@@ -81,7 +81,7 @@ write outside that workspace.
 - **Done**: every non-empty source lands in exactly one section or is named
   as a failed source.
 - **Upkeep**: one line saying that a failing source, a renamed tool, or a
-  changed repo list means re-running this generator in Update mode.
+  changed repo list means re-running `sync-howdy-skill` in Update mode.
 
 Mail appears as sender and subject; bodies stay unread unless a subject
 can't say what is owed.

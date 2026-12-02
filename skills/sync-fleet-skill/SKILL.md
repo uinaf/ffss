@@ -1,6 +1,6 @@
 ---
 name: sync-fleet-skill
-description: "Write or update a private `fleet` skill: where builds, tests, untrusted code, and device runs go across one user's machines, plus how to maintain them. Use when asked to set up fleet routing or offload work to other machines, or when an existing fleet skill sends work to a dead host or misses a new one."
+description: "Write or update a private `fleet` skill: where builds, tests, untrusted code, and device runs go across one user's machines, plus how to maintain them. Use when asked to create or fix the fleet skill itself, or when it sends work to a dead host or misses a new one. Routing a job belongs to the generated `fleet` skill."
 ---
 
 # Sync fleet skill
@@ -94,7 +94,7 @@ write outside that workspace.
   unconfirmed one in the report as open, re-check it a bounded number of
   times, then hand it to the user.
 - **Upkeep**: one line saying that a dead host, a new machine, or a moved
-  device means re-running this generator in Update mode.
+  device means re-running `sync-fleet-skill` in Update mode.
 
 `references/maintain.md` runs `fleet maintain`, one section per step:
 
