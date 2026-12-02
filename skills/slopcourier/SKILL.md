@@ -29,7 +29,8 @@ another skill or the harness asked for the PR.
    ready for review unless asked for a draft.
 3. **Title.** One user-visible outcome, 72 characters at most, in the shape
    of recent merged titles.
-4. **Body.** Write it to `body.md` in a temp directory outside the checkout. Repo template first, then the owner's
+4. **Body.** Write it to `$BODY`, an absolute path to `body.md` in a temp
+   directory outside the checkout. Repo template first, then the owner's
    `<owner>/.github` default template, else: outcome sentence, one visual aid,
    up to 5 one-line bullets for what the aid doesn't show. Describe the change
    as it stands. A closing keyword (`fix:`, `fixes`, `closes`, `resolves`)
@@ -44,17 +45,17 @@ another skill or the harness asked for the PR.
    table for numbers, before/after code for an API. How to capture and
    upload: [visual-evidence.md](references/visual-evidence.md).
 6. **Bodycheck.** Cuts keep every fact: the bug, its cause, and each risk.
-   Run `slopclean`'s prose pass on `body.md`.
+   Run `slopclean`'s prose pass on `$BODY`.
    Then, from the target repo,
-   `go run <this skill's dir>/scripts/bodycheck/main.go -title "<title>" body.md`,
+   `go run <this skill's dir>/scripts/bodycheck/main.go -title "<title>" "$BODY"`,
    adding `-before <current body file>` for an edit, `-template <file>` when the body
    came from the owner's `<owner>/.github` template, and `-footer <line>` when
    an attribution line is required. Fix what it flags and rerun until it exits
    0, or say why a flag is wrong. No Go: say bodycheck didn't run.
-7. **Submit the checked file.** `gh pr create --body-file body.md` or
-   `gh pr edit --body-file body.md`; on GitLab,
-   `glab mr create --description "$(cat body.md)"` or
-   `glab mr update --description "$(cat body.md)"`.
+7. **Submit the checked file.** `gh pr create --body-file "$BODY"` or
+   `gh pr edit --body-file "$BODY"`; on GitLab,
+   `glab mr create --description "$(cat "$BODY")"` or
+   `glab mr update --description "$(cat "$BODY")"`.
 
 Report the PR's URL and head commit, then Babysit.
 
@@ -150,8 +151,9 @@ commit.
 Merge only when the user, the brief, or the repository guide asked for it,
 and only at `ready`. Use a merge method the repository allows, pinned to the
 head you watched: `gh pr merge <number> --squash --match-head-commit <sha>`
-(GitLab: `glab mr merge <number> --sha <sha>`). Then go to
-[After merge](#after-merge).
+(GitLab: `glab mr merge <number> --sha <sha>`). A merge queue only queues
+it: wait until the PR shows merged, and treat a PR the queue drops as
+`checks-failed`. Then go to [After merge](#after-merge).
 
 ## After merge
 
