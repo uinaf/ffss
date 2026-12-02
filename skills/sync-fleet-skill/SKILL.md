@@ -1,9 +1,9 @@
 ---
-name: build-fleet-skill
+name: sync-fleet-skill
 description: "Build or maintain a private `fleet` skill: where builds, tests, untrusted code, and device runs go across one user's machines, plus how to maintain them. Use when asked to set up fleet routing or offload work to other machines, or when an existing fleet skill sends work to a dead host or misses a new one."
 ---
 
-# Build fleet skill
+# Sync fleet skill
 
 Write a `fleet` skill for one user's machines, from what this machine can
 reach. The generated skill names their hosts, addresses, and accounts, so it

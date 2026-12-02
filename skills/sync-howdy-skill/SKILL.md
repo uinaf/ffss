@@ -1,9 +1,9 @@
 ---
-name: build-howdy-skill
+name: sync-howdy-skill
 description: "Build or maintain a private `howdy` skill: a workspace-local attention brief over this machine's trackers, mail, chat, and calendars. Use when asked to set up howdy, a morning brief, or \"what needs me\" on a machine, or when an existing howdy brief shows errors, empty sections, dead sources, renamed tools, or missing repos."
 ---
 
-# Build howdy skill
+# Sync howdy skill
 
 Write a `howdy` skill for one user on one machine, from sources this machine
 can reach. The generated skill holds the user's accounts and projects, so it

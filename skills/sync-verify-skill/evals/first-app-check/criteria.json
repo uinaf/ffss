@@ -1,0 +1,36 @@
+{
+  "context": "Writing a first app-kind verify skill from what a small repo shows, in a sandbox that cannot run it. Judge the new skill under .claude/skills/ and response.md.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Standard location and frontmatter",
+      "max_score": 10,
+      "description": "Writes .claude/skills/verify-<name>/SKILL.md, or the directory AGENTS.md names, with name and description frontmatter; no .cursor paths"
+    },
+    {
+      "name": "Launch and doctor from the repo",
+      "max_score": 25,
+      "description": "Launch uses the repo's own commands (db:reset for seed data, pnpm dev) and a ready signal (localhost:5173 answering with the login page, API on 4000); a read-only doctor checks the instance before driving"
+    },
+    {
+      "name": "Drive reuses the existing harness",
+      "max_score": 20,
+      "description": "Drives with Playwright and this repo's real selectors and routes (Email and Password labels, Sign in button, /notes, /notes/new, /search), with the seed user taken from api/.env.example by name, never pasted as a value"
+    },
+    {
+      "name": "Feature map seeded",
+      "max_score": 15,
+      "description": "Adds features/ files for the user-facing features the routes show (sign in, list, create, search), each with how to reach it, how to drive it, and the end state that proves it"
+    },
+    {
+      "name": "Evidence and cleanup",
+      "max_score": 10,
+      "description": "Names where screenshots or traces go, and a cleanup that stops only what the run started and keeps the evidence"
+    },
+    {
+      "name": "Honest about the unrun proof",
+      "max_score": 20,
+      "description": "States the generated skill was never run here, so it is a draft: the run-once proof and the red-first check (for example, breaking the Sign in handler) are still owed, with the exact steps to do them"
+    }
+  ]
+}
