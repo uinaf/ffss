@@ -24,8 +24,6 @@ func (c *fakeClock) Sleep(_ context.Context, d time.Duration) error {
 	return nil
 }
 
-// fakeForge answers each poll from a timeline keyed by minutes since t0: the
-// latest entry at or before the current time wins.
 type fakeForge struct {
 	clock   *fakeClock
 	prs     map[int]func() (pr, error)
@@ -396,8 +394,6 @@ func TestParseTarget(t *testing.T) {
 	}
 }
 
-// fakeGlab puts a glab on PATH that answers `glab api [--paginate] <path>`
-// from responses and fails on any other path.
 func fakeGlab(t *testing.T, responses map[string]string) {
 	t.Helper()
 	dir := t.TempDir()

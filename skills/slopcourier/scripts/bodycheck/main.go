@@ -93,8 +93,6 @@ func readInput(path string, stdin io.Reader) (string, error) {
 	return string(data), err
 }
 
-// templatePaths lists where GitHub and GitLab look for a default template,
-// relative to the repository root.
 var templatePaths = []string{
 	".github/pull_request_template.md",
 	".github/PULL_REQUEST_TEMPLATE.md",
@@ -105,8 +103,6 @@ var templatePaths = []string{
 	".gitlab/merge_request_templates/Default.md",
 }
 
-// findTemplate returns the template of the repository containing dir, or ""
-// when dir is outside a repository or the repository has none.
 func findTemplate(dir string) (string, error) {
 	for {
 		if _, err := os.Stat(filepath.Join(dir, ".git")); err == nil {
@@ -168,8 +164,6 @@ var (
 	optionalName = regexp.MustCompile(`(?i)\boptional\b`)
 )
 
-// classify splits a body into lines tagged as prose, heading, table, code,
-// or collapsed details, each with the heading it sits under.
 func classify(body string) []line {
 	var lines []line
 	var fence, heading string
@@ -224,7 +218,6 @@ func joined(lines []line, kinds ...lineKind) string {
 	return strings.Join(parts, "\n")
 }
 
-// readable drops markup so only the words a reader sees remain.
 func readable(text string) string {
 	text = imageRef.ReplaceAllString(text, " ")
 	text = linkRef.ReplaceAllString(text, "$1")
@@ -257,9 +250,6 @@ func headings(text string) []string {
 	return found
 }
 
-// requiredHeadings lists the template headings a body must keep. A section is
-// optional when its heading says so or one of its own comments says it is
-// optional or may be deleted; its subsections go with it.
 func requiredHeadings(template string) []string {
 	type section struct {
 		heading string

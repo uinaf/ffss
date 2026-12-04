@@ -71,7 +71,6 @@ func main() {
 type deps struct {
 	forge  func(kind, host string) forge
 	origin func(ctx context.Context) (string, error)
-	// forges reads the host-to-forge config and its path; nil reads none.
 	forges func() (map[string]string, string, error)
 	clock  clock
 }
@@ -262,8 +261,6 @@ func loadForges() (map[string]string, string, error) {
 	return forges, path, nil
 }
 
-// parseForges reads the one YAML shape pr-watch.yaml takes, a forges: mapping
-// of host to github or gitlab, so the script stays free of dependencies.
 func parseForges(text string) (map[string]string, error) {
 	forges := map[string]string{}
 	inForges := false
@@ -306,27 +303,20 @@ func unquote(s string) string {
 	return s
 }
 
-// Forge data, as pr-watch needs it.
-
 type pr struct {
 	Viewer, URL, State, MergeState string
-	// MergeDetail is the forge's own reason a merge is blocked, when it says.
-	MergeDetail       string
-	Base, HeadBranch  string
-	Draft             bool
-	Head, MergeCommit string
-	HeadCommitted     time.Time
-	Checks            []check
-	ReviewRequests    []actor
-	// Reviews are review events, for activity; Verdicts are each reviewer's
-	// standing approval or change request.
-	Reviews  []review
-	Verdicts []review
-	Comments []comment
-	// ThreadComments holds every recent comment in every review thread,
-	// resolved or not; Threads only the unresolved ones.
-	ThreadComments []comment
-	Threads        []thread
+	MergeDetail                    string
+	Base, HeadBranch               string
+	Draft                          bool
+	Head, MergeCommit              string
+	HeadCommitted                  time.Time
+	Checks                         []check
+	ReviewRequests                 []actor
+	Reviews                        []review
+	Verdicts                       []review
+	Comments                       []comment
+	ThreadComments                 []comment
+	Threads                        []thread
 }
 
 type actor struct {
@@ -365,8 +355,7 @@ type thread struct {
 type workflowRun struct {
 	ID                                   int64
 	Name, Event, Status, Conclusion, URL string
-	// Workflow stays the same across runs of one workflow; Name may not.
-	Workflow string
+	Workflow                             string
 }
 
 type job struct {
@@ -400,8 +389,6 @@ func (realClock) Sleep(ctx context.Context, d time.Duration) error {
 		return nil
 	}
 }
-
-// Watching.
 
 type watcher struct {
 	f     forge
@@ -464,9 +451,6 @@ func (w *watcher) watch(ctx context.Context) int {
 	}
 }
 
-// failed reports a forge CLI failure and says whether to give up. A rate limit
-// waits for its reset when that comes before the deadline; repeated failures end
-// the watch; nothing is retried silently.
 func (w *watcher) failed(ctx context.Context, err error, inRow *int) (int, bool) {
 	if isRateLimit(err) && !errors.Is(err, context.Canceled) {
 		return w.rateLimited(ctx, err)
@@ -523,7 +507,6 @@ func (w *watcher) note(format string, args ...any) {
 	}
 }
 
-// stable reports whether sig has stayed unchanged for the settle period.
 func (w *watcher) stable(sig string, now time.Time) bool {
 	if sig != w.signature || w.stableSince.IsZero() {
 		w.signature, w.stableSince = sig, now
@@ -536,8 +519,6 @@ var failing = map[string]bool{
 	"ACTION_REQUIRED": true, "STARTUP_FAILURE": true, "STALE": true,
 }
 
-// gating returns the checks merging waits on: the required ones, or every
-// check when the repository requires none.
 func gating(checks []check) []check {
 	var required []check
 	for _, c := range checks {
@@ -555,8 +536,6 @@ func pending(c check) bool {
 	return c.Status != "COMPLETED" && c.Status != ""
 }
 
-// judge returns a verdict once the pull request needs slopcourier, or nil to
-// keep waiting.
 func (w *watcher) judge(ctx context.Context, p pr, now time.Time) (*verdict, error) {
 	if w.head == "" {
 		w.head = p.Head
@@ -630,15 +609,10 @@ func checkSignature(checks []check) string {
 	return strings.Join(parts, ";")
 }
 
-// since counts an event at exactly the since second as new: forges stamp
-// events to the second, and the printed since line is truncated to it.
 func isNew(at, since time.Time) bool { return !at.Before(since) }
 
 func fromOthers(a actor, viewer string) bool { return a.Login != viewer }
 
-// newActivity lists reviews and comments, threaded or not, resolved or not,
-// at or after since, from anyone but the viewer and outsiders: accounts the
-// repository doesn't count as its own.
 func newActivity(p pr, since time.Time) []string {
 	var news []string
 	for _, r := range p.Reviews {
@@ -659,9 +633,6 @@ func newActivity(p pr, since time.Time) []string {
 	return dedupe(news)
 }
 
-// workingBots lists review bots visibly working on the current head: a review
-// request, an eyes reaction, or a review of an earlier head shortly after a
-// push.
 func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]string, error) {
 	var bots []string
 	for _, r := range p.ReviewRequests {
@@ -740,12 +711,6 @@ func pendingReasons(p pr, opts options) []string {
 	return append(reasons, blockers(p)...)
 }
 
-// After merge, or after a push or dispatch.
-
-// startedRuns drops runs the watched event didn't start. A merge starts no
-// scheduled or manual runs. A watched commit may be what a manual run built,
-// and a workflow run again on it counts only by its latest run; forges list
-// runs newest first.
 func (w *watcher) startedRuns(all []workflowRun) []workflowRun {
 	var runs []workflowRun
 	seen := map[string]bool{}
@@ -762,7 +727,6 @@ func (w *watcher) startedRuns(all []workflowRun) []workflowRun {
 	return runs
 }
 
-// startedBy names what started the watched runs.
 func (w *watcher) startedBy(sha string) string {
 	if w.opts.commit != "" {
 		return "commit " + short(sha)
@@ -857,8 +821,6 @@ func (w *watcher) judgeRuns(ctx context.Context, p pr, sha string, runs []workfl
 	w.reportRuns(p, sha, "runs-failed", runs, jobs)
 	return exitAttention, true, nil
 }
-
-// Output.
 
 func (w *watcher) header(state string, p pr, at string) {
 	if w.opts.commit != "" {
@@ -1063,8 +1025,6 @@ func dedupe(items []string) []string {
 	return out
 }
 
-// Forge CLIs.
-
 type cliError struct {
 	name   string
 	args   []string
@@ -1095,8 +1055,6 @@ func isRateLimit(err error) bool {
 	return rateLimitMessage.MatchString(err.Error())
 }
 
-// cliTimeout bounds one forge CLI call so a hung process can't outlive the
-// watch deadline by more than this.
 const cliTimeout = 2 * time.Minute
 
 func cli(ctx context.Context, name string, args ...string) ([]byte, error) {
@@ -1113,8 +1071,6 @@ func cli(ctx context.Context, name string, args ...string) ([]byte, error) {
 	}
 	return stdout.Bytes(), nil
 }
-
-// GitHub.
 
 type ghForge struct{ host string }
 
@@ -1393,8 +1349,6 @@ func (g ghForge) BotEyes(ctx context.Context, repo string, number int) ([]string
 	return eyesBots(string(out)), nil
 }
 
-// eyesBots reads "login type" lines. GitHub types some app accounts, such as
-// chatgpt-codex-connector[bot], as User on reactions, so the login counts too.
 func eyesBots(out string) []string {
 	var bots []string
 	for _, line := range strings.Split(out, "\n") {
@@ -1458,8 +1412,6 @@ func (g ghForge) RateLimitReset(ctx context.Context) (time.Time, error) {
 	return time.Unix(sec, 0), nil
 }
 
-// GitLab.
-
 func (g *glabForge) RateLimitReset(context.Context) (time.Time, error) {
 	return time.Time{}, nil
 }
@@ -1493,8 +1445,6 @@ func (g *glabForge) get(ctx context.Context, path string, out any) error {
 	return nil
 }
 
-// list reads every page of a GitLab list endpoint; --paginate prints one JSON
-// array per page.
 func list[T any](ctx context.Context, g *glabForge, path string) ([]T, error) {
 	args := []string{"api", "--paginate", path}
 	if g.host != "" {
@@ -1545,9 +1495,6 @@ type glNote struct {
 	} `json:"position"`
 }
 
-// glStatus maps a GitLab job or pipeline status onto GitHub check vocabulary.
-// Manual jobs never start on their own: an optional one counts as finished,
-// a blocking one (or a pipeline waiting on one) needs someone to act.
 func glStatus(status string, optional bool) (state, conclusion string) {
 	switch status {
 	case "success":
@@ -1567,7 +1514,6 @@ func glStatus(status string, optional bool) (state, conclusion string) {
 	return "IN_PROGRESS", ""
 }
 
-// Approving or requesting changes without a comment leaves only a system note.
 var glReviewNote = regexp.MustCompile(`(?i)^(approved|unapproved|requested changes)\b`)
 
 var glReviewStates = map[string]string{"approved": "APPROVED", "unapproved": "DISMISSED", "requested changes": "CHANGES_REQUESTED"}
@@ -1599,8 +1545,7 @@ func (g *glabForge) PullRequest(ctx context.Context, repo string, number int) (p
 		SourceBranch        string `json:"source_branch"`
 		TargetBranch        string `json:"target_branch"`
 		DetailedMergeStatus string `json:"detailed_merge_status"`
-		// GitLab only reports a head pipeline that ran for the current head.
-		HeadPipeline *struct {
+		HeadPipeline        *struct {
 			ID        int64  `json:"id"`
 			ProjectID int64  `json:"project_id"`
 			Status    string `json:"status"`
@@ -1643,7 +1588,6 @@ func (g *glabForge) PullRequest(ctx context.Context, repo string, number int) (p
 	}
 
 	if hp := mr.HeadPipeline; hp != nil {
-		// A fork's merge request runs its pipeline in the fork.
 		jobs, err := list[struct {
 			Name         string `json:"name"`
 			Status       string `json:"status"`
@@ -1657,7 +1601,6 @@ func (g *glabForge) PullRequest(ctx context.Context, repo string, number int) (p
 			state, conclusion := glStatus(j.Status, j.AllowFailure)
 			p.Checks = append(p.Checks, check{Name: j.Name, Status: state, Conclusion: conclusion, URL: j.WebURL, Required: !j.AllowFailure})
 		}
-		// The pipeline's own status also covers bridge jobs and child pipelines.
 		state, conclusion := glStatus(hp.Status, false)
 		p.Checks = append(p.Checks, check{Name: fmt.Sprintf("pipeline %d", hp.ID), Status: state, Conclusion: conclusion, URL: hp.WebURL, Required: true})
 	}
@@ -1762,7 +1705,6 @@ func (g *glabForge) Runs(ctx context.Context, repo, sha, branch string) ([]workf
 	if err != nil {
 		return nil, err
 	}
-	// The list omits child pipelines unless asked for them by source.
 	children, err := list[pipeline](ctx, g, query+"&source=parent_pipeline")
 	if err != nil {
 		return nil, err
@@ -1774,8 +1716,6 @@ func (g *glabForge) Runs(ctx context.Context, repo, sha, branch string) ([]workf
 		if event == "web" {
 			event = "workflow_dispatch"
 		}
-		// A newer pipeline on a ref replaces the older ones there; a child
-		// pipeline belongs to its parent and is never replaced.
 		workflow := "ref " + pl.Ref
 		if pl.Source == "parent_pipeline" {
 			workflow = fmt.Sprintf("pipeline %d", pl.ID)

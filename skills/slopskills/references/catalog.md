@@ -48,8 +48,7 @@ effects do not qualify.
 When `node_modules/effect/AGENTS.md` exists, step 5 adds this pointer:
 
 ```md
-Before writing Effect code, read `node_modules/effect/AGENTS.md` completely and
-follow required links. Look up uncovered APIs in `node_modules/effect/src`.
+- Effect code: `node_modules/effect/AGENTS.md`; uncovered APIs in `node_modules/effect/src`.
 ```
 
 Keep the installed `effect` version; no upgrade to a release candidate. Once

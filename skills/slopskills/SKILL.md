@@ -1,6 +1,6 @@
 ---
 name: slopskills
-description: "Pick and install repo-local skills and lint plugins for a repository's stack. Use when setting up a repo, checking its skill coverage, or starting work that lacks stack guidance."
+description: "Pick and install repo-local stack skills and lint plugins. Use when setting up a repo, checking skill coverage, or starting work that lacks stack guidance. Writing private workspace or verify skills belongs in sync-howdy-skill, sync-fleet-skill, or sync-verify-skill."
 ---
 
 # Slopskills

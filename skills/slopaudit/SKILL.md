@@ -1,6 +1,6 @@
 ---
 name: slopaudit
-description: "Audit a person's agent setup (loaded rules, skills, session logs, shipped work, repos, machines, MCP servers, and pipelines) or ablate repo instructions and skills to prove what earns its context. Use for a periodic retro, when asked where agents struggle or what to prune, fix, or add, or to run an instruction ablation. In-place prose, code, test, and doc cleanup belongs in slopclean."
+description: "Audit an agent setup (rules, skills, session logs, shipped work, repos, machines, MCP servers, pipelines) or ablate repo instructions and skills. Use for a periodic retro, when asked where agents struggle or what to prune, fix, or add. In-place artifact cleanup belongs in slopclean."
 ---
 
 # Slopaudit

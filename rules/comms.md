@@ -1,7 +1,5 @@
 ## Communication
 
-Every word justifies its existence, in everything you write.
-
 Write about 80% of the way to ASD-STE100 Simplified Technical English.
 
 - One idea per sentence, under 20 words. Active voice, simple verbs, no
@@ -25,16 +23,8 @@ Write about 80% of the way to ASD-STE100 Simplified Technical English.
 - After a change, end on the delta: status, links, risks, and what's waiting
   on the reader.
 
-### Example (copy its shape)
+### Shape
 
-Bad:
-> I looked into the staging issue and it turns out the transfers page is
-> failing because `/v2/transfers` started returning 500s after yesterday's
-> deploy, which seems to be caused by the new pagination parameter the
-> frontend sends but the API doesn't accept yet, so we either need to roll
-> back the frontend change or ship the API fix that's already in review.
-
-Good:
 > Transfers page is broken on staging.
 >
 > - `/v2/transfers` returns 500 since [deploy #412](link).

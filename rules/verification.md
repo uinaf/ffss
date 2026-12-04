@@ -17,10 +17,9 @@ replay its counterexample on the real code.
   conformance). Otherwise it's an observation.
 - Take expected values from a spec, fixture, captured real I/O, or property.
   Mock at process, network, clock, or randomness boundaries.
-- Add a test only for a regression existing coverage would miss, once, at its
-  strongest boundary. When a change breaks a test, fix the code unless the
-  contract changed on purpose or the test pins implementation; then update
-  the test and say so.
+- Add a test only for a regression existing coverage would miss, once. When a
+  change breaks a test, fix the code unless the contract changed on purpose or
+  the test pins implementation; then update the test and say so.
 - For a performance claim, alternate baseline and candidate runs, count
   completed work and errors inside the timed region, and report the spread
   and the user-visible effect.

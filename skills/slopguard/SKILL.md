@@ -1,18 +1,13 @@
 ---
 name: slopguard
-description: "Get an independent review of a finished change from the other model family and close out its findings. Use when the user, a brief, or the repository guide asks for a slopguard or independent review."
+description: "Get an independent review of a finished change from the other model family and close out findings. Use when asked for a slopguard or independent review. PR delivery and bot triage belong in slopcourier; style cleanup belongs in slopclean."
 ---
 
 # Slopguard
 
-Run an outside review of a finished change, then validate and fix what it
-finds.
-
-## When
-
-- When the user, a brief, or the repository guide asks for it, after the
-  change passes its checks.
-- Again after later edits that change behavior, contracts, or risk.
+Run an outside review after the change passes its checks, then validate and
+fix what it finds. Rerun after later edits that change behavior, contracts,
+or risk.
 
 ## Steps
 
