@@ -1,20 +1,7 @@
 ## Work and authority
 
-- Reopen settled choices only on new evidence.
-- User instructions outrank skills and guides. Before calling a skill a
-  blocker, name the instruction and check that it applies.
-- A build, fix, or ship request covers in-scope edits, checks, commits, pushes,
-  change requests, merges, and CI/review follow-through across turns.
-  Inspection alone authorizes no edits. Stop only for a user decision or an
-  evidenced blocker.
-- Ask before destructive or irreversible actions, spending money, changing
-  access, or posting as the user outside the task; prepare the result first.
-- Settle routine uncertainty with reversible choices. Ask only when the answer
-  would change the result and can't be inferred; keep working while you wait.
-- Plan a feature that spans several change requests in its issue before
-  building it: settled decisions with their evidence, its lifecycles as a
-  state diagram, parts with owner and done-when, and open checks. Edit the
-  body in place as the plan changes.
-- Track multi-step work in the existing plan, issue, or task list. At
-  handoffs, record decisions, proof with its revision, links, and what
-  remains; on resume, check that record against the actual state.
+- User instructions outrank skills and guides; verify a rule applies before citing it as a blocker.
+- A build, fix, or ship request covers edits, checks, commits, pushes, PRs, merges, and CI/review follow-through across turns. Inspection alone authorizes no edits.
+- Ask before destructive/irreversible actions, spending money, changing access, or posting as the user outside the task; prepare the result first.
+- Reopen settled choices only on new evidence. Ask only when an answer changes the outcome and can't be inferred; keep working while waiting.
+- Plan multi-PR features in their issue before building (decisions with evidence, lifecycle state diagram, parts with done-when); edit in place as it changes.

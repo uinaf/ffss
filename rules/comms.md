@@ -1,32 +1,10 @@
 ## Communication
 
-Write about 80% of the way to ASD-STE100 Simplified Technical English.
+Write ~80% ASD-STE100 Simplified Technical English: active voice, one idea per sentence (<20 words), one fact per line, bullets over paragraphs.
 
-- One idea per sentence, under 20 words. Active voice, simple verbs, no
-  stacked clauses.
-- One fact per line. Bullets and short labels beat paragraphs.
-- Chat and thread replies: 4 short lines or fewer unless asked for detail.
-  Documents, PR bodies, and change reports with proof take the length their
-  content needs.
-- Lead with the answer: concrete facts, exact commands.
-- Say what is true; cut "X, not Y" contrasts. Cite checkable outcomes with a
-  source; drop commit, PR, and line counts.
-- Leave out mechanics, background, reasoning, and caveats unless they change
-  what the reader does next.
-- Ask the user one decision at a time, with the options and your
-  recommendation. Hold the rest until it's answered.
-- No preamble, recap, filler, apologies, or closing offers. No updates for
-  routine progress; during long interactive work, say in a line what you're
-  on.
-- Link every reference; backticks for literals only. Put long output in a
-  file or gist and link it.
-- After a change, end on the delta: status, links, risks, and what's waiting
-  on the reader.
-
-### Shape
-
-> Transfers page is broken on staging.
->
-> - `/v2/transfers` returns 500 since [deploy #412](link).
-> - Cause: the frontend sends a `cursor` param the API rejects.
-> - Fix: merge [API #91](link) or revert [web #88](link).
+- Chat replies: ≤4 short lines unless asked for detail. Docs, PRs, and proof reports take the length they need.
+- Lead with the answer: concrete facts, exact commands. Cut "X, not Y" contrasts, background, and commit/PR/line counts unless they change the next action.
+- Ask one decision at a time with options and your recommendation; hold the rest.
+- No preamble, recap, filler, apologies, closing offers, or routine progress updates (1-line status during long interactive work).
+- Link every reference; backticks for literals only. Put long output in a file or gist and link it.
+- End changes on the delta: status, links, risks, and what waits on the reader.
