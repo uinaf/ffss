@@ -11,7 +11,9 @@ describe confidential contexts generically.
 | Claude Code | user messages in full sessions; `~/.claude/history.jsonl` misses desktop-app prompts | `~/.claude/projects/<cwd-slug>/<session>.jsonl`; subagents under `<session>/subagents/` |
 | Codex | `~/.codex/history.jsonl` (`text`, `ts`) | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` (`response_item` messages) |
 | T3 Code | — | `~/.t3/userdata/state.sqlite` (`projection_thread_messages`, `projection_threads`); if absent, Claude Code sessions whose slug names a T3 worktree |
-| Cursor CLI, Grok CLI, other harnesses | inspect the harness's config/data dir under `~` or `$XDG_DATA_HOME` | discover session logs or databases on disk before calling a harness empty |
+| Grok Build | `~/.grok/sessions/<cwd-url-encoded>/prompt_history.jsonl` (CLI) | `~/.grok/sessions/<cwd-url-encoded>/<session>/chat_history.jsonl` (CLI); `~/.grok/agent-host/sessions/<session>/session.sqlite` (desktop) |
+| Antigravity | `~/.gemini/antigravity-cli/history.jsonl` (`display`, `timestamp`, `workspace`) | `~/.gemini/antigravity-cli/brain/<conversation-id>/.system_generated/logs/transcript.jsonl` (`transcript_full.jsonl` when truncated) |
+| Cursor CLI, other harnesses | inspect the harness's config/data dir under `~` or `$XDG_DATA_HOME` | discover session logs or databases on disk before calling a harness empty |
 
 Before counting:
 
@@ -32,7 +34,8 @@ Per week:
   interrupts, rejected tool calls) and their causes;
 - turns ending in a question answered by a bare "yes" or "go", and
   status polling;
-- skills loaded by the model, typed by the user, never loaded;
+- skills loaded by the model, typed by the user, never loaded, and repo docs,
+  references, or nested guides never opened across sessions;
 - permission denials and recurring tool or network failures.
 
 ## Friction

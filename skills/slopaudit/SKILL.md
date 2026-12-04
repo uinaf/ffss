@@ -1,13 +1,14 @@
 ---
 name: slopaudit
-description: "Audit a person's whole agent setup: loaded rules and skills, session logs, shipped work, and the repos, machines, MCP servers, and pipelines agents touch. Use for a periodic retro, or when asked where agents struggle or what to prune, fix, or add."
+description: "Audit a person's agent setup (loaded rules, skills, session logs, shipped work, repos, machines, MCP servers, and pipelines) or ablate repo instructions and skills to prove what earns its context. Use for a periodic retro, when asked where agents struggle or what to prune, fix, or add, or to run an instruction ablation. In-place prose, code, test, and doc cleanup belongs in slopclean."
 ---
 
 # Slopaudit
 
 Find what to prune, fix, or add so the user can tell agents less and trust
 them more. The audit changes nothing in the setup it reads and ends in a
-discussion.
+discussion. Ablation runs execute in isolated worktrees or containers and
+leave the working tree untouched.
 
 ## Scope
 
@@ -32,12 +33,18 @@ measure: [sources.md](references/sources.md).
    including other people's projects.
 5. **Review lessons.** Mistakes reviewers keep catching, clustered by
    mistake, and the cost per merged PR from first commit to production.
-6. **Setup.** Duplicates, contradictions, no-op instructions, stale
+6. **Setup.** Inventory repo docs, rules, and skills with byte size; classify
+   each claim as a mirror of code (delete), mechanically enforceable (push
+   down the owner ladder, then delete), or irreducible judgment (keep if
+   concise). Check duplicates, contradictions, no-op instructions, stale
    references, competing skills, noisy checks, context leaks, and guardrails
    on agents that serve other people. Grade each skill against
    [skills.md](references/skills.md).
 7. **External** (when asked). Popular skill collections: adopt, adapt, or
    skip.
+8. **Ablation** (when asked). Blinded isolated runs testing whether kept
+   instructions, docs, or skills beat a leaner baseline. Protocol:
+   [ablation.md](references/ablation.md).
 
 Done when every claim cites a file and line, a count with its query, or a
 link.
@@ -52,7 +59,7 @@ doesn't hold, and drop what the user set on purpose.
 Lead with a one- or two-sentence diagnosis, then ranked findings: evidence,
 smallest fix, owner. End with the user's decisions as a short numbered list.
 
-**Owner ladder** for a lesson, strongest that fits:
+**Owner ladder** for a rule or lesson, strongest that fits:
 
 1. Remove the wrong way to do it.
 2. A check that fails on that exact mistake (type, lint rule, schema, test,
