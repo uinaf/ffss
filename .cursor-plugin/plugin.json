@@ -9,5 +9,13 @@
   "repository": "https://github.com/uinaf/ffss",
   "license": "MIT",
   "keywords": ["skills", "workflow", "review", "delivery", "orchestration", "fleet", "slopcouncil"],
-  "category": "workflow"
+  "category": "workflow",
+  "rules": [
+    "rules/comms.md",
+    "rules/authority.md",
+    "rules/orchestration.md",
+    "rules/implementation.md",
+    "rules/verification.md",
+    "rules/delivery.md"
+  ]
 }
