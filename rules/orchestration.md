@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Agent delegation and orchestration rules
+---
+
 ## Orchestrating agents
 
 - Keep coupled work in-loop. Delegate only independent research, clean-interface components, or black-box verification.

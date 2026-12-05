@@ -23,14 +23,31 @@ for (const name of mdcNames) {
     continue;
   }
 
-  const md = fs.readFileSync(path.join(rulesDir, `${name}.md`), "utf8").trim();
-  const mdc = fs.readFileSync(path.join(rulesDir, `${name}.mdc`), "utf8");
-  const match = mdc.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const frontmatter = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
+  const mdMatch = fs.readFileSync(path.join(rulesDir, `${name}.md`), "utf8").match(frontmatter);
+  const match = fs.readFileSync(path.join(rulesDir, `${name}.mdc`), "utf8").match(frontmatter);
+
+  if (!mdMatch) {
+    errors.push(`rules/${name}.md is missing YAML frontmatter`);
+    continue;
+  }
 
   if (!match) {
     errors.push(`rules/${name}.mdc is missing YAML frontmatter`);
     continue;
   }
+
+  if (!/^trigger:\s*always_on$/m.test(mdMatch[1])) {
+    errors.push(`rules/${name}.md must set trigger: always_on`);
+  }
+
+  const description = (fields) => fields.match(/^description:\s*(.*)$/m)?.[1].trim();
+
+  if (description(mdMatch[1]) !== description(match[1])) {
+    errors.push(`rules/${name}.md description differs from rules/${name}.mdc`);
+  }
+
+  const md = mdMatch[2].trim();
 
   if (!/^alwaysApply:\s*true$/m.test(match[1])) {
     errors.push(`rules/${name}.mdc must set alwaysApply: true`);

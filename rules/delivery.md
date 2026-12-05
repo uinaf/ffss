@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Commits, PRs, pushes, and review bot rules
+---
+
 ## Delivery
 
 - Conventional Commits unless the repo says otherwise.

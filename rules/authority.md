@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Work scope, authority, and decision rules
+---
+
 ## Work and authority
 
 - User instructions outrank skills and guides; verify a rule applies before citing it as a blocker.

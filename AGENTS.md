@@ -4,10 +4,12 @@
 
 ## Boundaries
 
-- `rules/` holds one standalone `.md` file per topic plus a `.mdc` copy with
-  Cursor frontmatter registered in `.cursor-plugin/plugin.json`. Consumers fetch
-  the `.md` files raw from `main` and combine them in their own order; skills
-  must work without them.
+- `rules/` holds one `.md` file per topic with Antigravity frontmatter
+  (`trigger: always_on`, `description`) plus a `.mdc` copy with Cursor
+  frontmatter registered in `.cursor-plugin/plugin.json`; both share the body
+  and description. Consumers fetch the `.md` files raw from `main`, drop the
+  frontmatter, and combine them in their own order; skills must work without
+  them.
 
 ## Gates
 
