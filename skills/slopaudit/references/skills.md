@@ -1,7 +1,7 @@
 # Skill quality
 
 What lint and evals cannot judge: whether a skill is worth routing to and
-cheap to load. Run `npx -y @uinaf/skillcheck lint --root <dir>` first on each
+cheap to load. Run `npx -y -p @uinaf/agent-plugin-stuff skillcheck lint --root <dir>` first on each
 dir holding `skills/`.
 
 ## Metadata and discovery

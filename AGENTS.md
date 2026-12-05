@@ -15,13 +15,12 @@
 
 | Change | Gate |
 |---|---|
-| `skills/` | `npm ci && npm run lint && npm run audit` in `tools/skill-evals` |
+| `skills/`, `rules/`, manifests | `npm ci && npm run lint && npm run audit` in `tools/skill-evals` |
 | `skills/slopcourier/scripts/bodycheck/`, `.../pr-watch/`, `skills/slopflow/scripts/board/` | `gofmt -l .`, `go vet ./...`, and `go test ./...` in each |
-| `rules/`, `.cursor-plugin/` | `npm run rules:check` in `tools/skill-evals` |
 | Root docs | none |
 
-Evals run outside this repo, in skillcheck's
-[isolated image](https://github.com/uinaf/skillcheck/blob/main/docs/usage.md#isolated-runs);
+Evals run outside this repo, in agent-plugin-stuff's
+[isolated image](https://github.com/uinaf/agent-plugin-stuff/blob/main/docs/usage.md#isolated-runs);
 eval engines, results, and scorecards stay out.
 
 ## Release

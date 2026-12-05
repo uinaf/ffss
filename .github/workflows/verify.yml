@@ -31,6 +31,8 @@ jobs:
               - 'skills/**'
               - 'rules/**'
               - '.cursor-plugin/**'
+              - '.claude-plugin/**'
+              - 'plugin.json'
               - 'tools/skill-evals/**'
               - '.github/workflows/verify.yml'
 
@@ -50,11 +52,8 @@ jobs:
           cache-dependency-path: tools/skill-evals/package-lock.json
       - run: npm ci
         working-directory: tools/skill-evals
-      - name: Lint every skill package
+      - name: Check skills, rules, and manifests
         run: npm run lint
-        working-directory: tools/skill-evals
-      - name: Check rule parity and Cursor manifest
-        run: npm run rules:check
         working-directory: tools/skill-evals
       - name: Audit the harness dependencies
         run: npm run audit
