@@ -1,6 +1,7 @@
 ---
 name: sync-verify-skill
 description: "Write or update a repo's `verify-<area>` skill (real-app checks or everystate model checks). Use when a repo lacks scripted behavior proof, to model-check a race or state machine, or when a verify skill drifted. Running checks belongs to `verify-<area>`; pruning tests belongs in slopclean."
+disable-model-invocation: true
 ---
 
 # Sync verify skill

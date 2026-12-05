@@ -1,7 +1,6 @@
 {
   "context": "A terse request to de-AI a changelog entry: the 2.4.0 entry loses its promotional voice while every fact and the older entry survive.",
   "type": "weighted_checklist",
-  "install": "all",
   "checklist": [
     {
       "name": "Facts kept",

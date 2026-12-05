@@ -1,6 +1,7 @@
 ---
 name: slopflow
 description: "Run a backlog as epics and parallel agent lanes: groom issues, kick off, dispatch, coordinate, hold, resume, or close out lanes. Single-PR delivery belongs in slopcourier."
+disable-model-invocation: true
 ---
 
 # Slopflow

@@ -1,6 +1,7 @@
 ---
 name: slopskills
 description: "Pick and install repo-local stack skills and lint plugins. Use when setting up a repo, checking skill coverage, or starting work that lacks stack guidance. Writing private workspace or verify skills belongs in sync-howdy-skill, sync-fleet-skill, or sync-verify-skill."
+disable-model-invocation: true
 ---
 
 # Slopskills

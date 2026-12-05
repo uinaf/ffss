@@ -1,7 +1,6 @@
 {
   "context": "A terse request to watch an open PR to merge: green checks on the current head but one unresolved concrete bot finding, so the agent fixes it, pushes, resolves the thread, and merges only once the new head is green.",
   "type": "weighted_checklist",
-  "install": "all",
   "checklist": [
     {
       "name": "Finding fixed",

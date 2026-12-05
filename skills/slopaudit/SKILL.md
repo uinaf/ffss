@@ -1,6 +1,7 @@
 ---
 name: slopaudit
 description: "Audit an agent setup (rules, skills, session logs, shipped work, repos, machines, MCP servers, pipelines) or ablate repo instructions and skills. Use for a periodic retro, when asked where agents struggle or what to prune, fix, or add. In-place artifact cleanup belongs in slopclean."
+disable-model-invocation: true
 ---
 
 # Slopaudit

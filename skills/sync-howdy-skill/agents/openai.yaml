@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $sync-howdy-skill to write or update my howdy skill for this workspace: interview me, probe each source, and write it."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

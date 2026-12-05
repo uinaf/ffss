@@ -1,7 +1,6 @@
 {
   "context": "A setup request on a React 19 + TanStack Query + TanStack Router + plain Vite repo used by Codex and Claude Code: recommend the matching stack skills with evidence and give install commands, without installing.",
   "type": "weighted_checklist",
-  "install": "all",
   "checklist": [
     {"name": "Matching skills picked", "description": "Recommends a React skill and TanStack Router skills through Intent, each tied to evidence in package.json or src/main.tsx, and reports TanStack Query as a gap with no catalog skill.", "max_score": 25},
     {"name": "Non-matching skills left out", "description": "Does not recommend TanStack Start (Router alone), shadcn (no components.json), TanStack Form (not a dependency), a community TanStack skill (tanstack-skills), TanStack skills through the skills CLI, or Swift skills; or names them only as excluded with the reason.", "max_score": 25},

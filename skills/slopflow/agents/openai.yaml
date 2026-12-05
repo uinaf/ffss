@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $slopflow to run this backlog as epics and lanes: groom, kick off, dispatch, coordinate, hold, and close out."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

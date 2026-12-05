@@ -1,6 +1,7 @@
 ---
 name: sync-howdy-skill
 description: "Write or update a private `howdy` skill: a workspace-local attention brief over trackers, mail, chat, and calendars. Use to create or fix the howdy skill when sources break, rename, or drift. Running the brief belongs to the generated `howdy` skill."
+disable-model-invocation: true
 ---
 
 # Sync howdy skill
@@ -38,6 +39,9 @@ write outside that workspace.
       name, own red CI, ticket state, unanswered DM, event today).
    6. Knowledge: where docs and decisions live.
    7. Lanes: whether the user runs parallel agent lanes on epics.
+   8. Invocation: invoke-only (recommended, `disable-model-invocation: true`
+      and `allow_implicit_invocation: false`) or auto-invoked on matching
+      prompts.
 4. **Probe.** Run one read-only call per source (search or list) and record
    the working command or MCP tool name. Done when every source has a working
    call, or the user decided on its failure (fix now, drop, or keep marked

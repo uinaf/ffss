@@ -4,9 +4,11 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
 
 ## `SKILL.md`
 
-- **Frontmatter:** `name: fleet` and a `description` leading with what it
-  does, then its triggers (a heavy build, another OS, a device, more builds
-  than the local limit, `fleet maintain`).
+- **Frontmatter:** `name: fleet`, a `description` leading with what it does
+  and its triggers (a heavy build, another OS, a device, more builds than the
+  local limit, `fleet maintain`), and `disable-model-invocation: true` when
+  invoke-only (also write `agents/openai.yaml` with
+  `policy.allow_implicit_invocation: false`).
 - **Route:** table or decision list from job kind to host with how to reach
   it: edit loop, heavy build, full suite, each OS, simulators, each device,
   untrusted code.

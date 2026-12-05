@@ -1,6 +1,7 @@
 ---
 name: sync-fleet-skill
 description: "Write or update a private `fleet` skill: routing builds, tests, untrusted code, and device runs across one user's machines, plus maintenance. Use to create or fix the fleet skill when hosts change or drift. Routing jobs belongs to the generated `fleet` skill."
+disable-model-invocation: true
 ---
 
 # Sync fleet skill
@@ -39,6 +40,8 @@ write outside that workspace.
    5. Limits: concurrent builds, simulators, or emulators per host.
    6. Devices: phones, TVs, and emulators, and their host.
    7. Needs the user: reboots, OS updates, deletes, waking shared machines.
+   8. Invocation: auto-invoked mid-task (recommended) or invoke-only
+      (`disable-model-invocation: true` and `allow_implicit_invocation: false`).
 4. **Probe**, once the Hosts answer is in. Reach each host and device
    read-only: `uname` or `ver`, core count, free disk, toolchain versions,
    `adb devices`. Wake a sleeping host only when allowed. Done when every host

@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $sync-verify-skill to write or update this repo's verify skill: drive the real app or model-check a promise, prove each check goes red, and report what is verified."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

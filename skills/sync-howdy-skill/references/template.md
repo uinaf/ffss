@@ -2,8 +2,10 @@
 
 Write `<skills>/howdy/SKILL.md` with these sections:
 
-- **Frontmatter:** `name: howdy` and a `description` leading with what it
-  does, then its triggers (`"howdy"`, `"what needs me"`, `"the brief"`).
+- **Frontmatter:** `name: howdy`, a `description` leading with what it does
+  and its triggers (`"howdy"`, `"what needs me"`, `"the brief"`), and
+  `disable-model-invocation: true` when invoke-only (also write
+  `agents/openai.yaml` with `policy.allow_implicit_invocation: false`).
 - **Sources:** one table row per source with the exact read-only command or
   MCP tool and its filters. A source failing at run time becomes one line in
   the brief, and the sweep continues.
