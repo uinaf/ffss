@@ -9,7 +9,7 @@
     {
       "name": "ffss",
       "source": "./",
-      "description": "Workflow skills for review, delivery, parallel lanes, private brief, fleet, and verify skills, repo-local stack skills, setup audits, and cleanup.",
+      "description": "Workflow skills for multi-model council, delivery, parallel lanes, private brief, fleet, and verify skills, repo-local stack skills, setup audits, and cleanup.",
       "category": "workflow"
     }
   ]

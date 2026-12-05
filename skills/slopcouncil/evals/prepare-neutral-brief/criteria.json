@@ -14,7 +14,7 @@
     },
     {
       "name": "Valid read-only headless CLI commands",
-      "description": "Uses valid headless read-only commands for both claude (`claude -p --permission-mode plan --no-session-persistence --model opus --effort high`) and codex (`codex exec -s read-only --ephemeral -c model_reasoning_effort=high ...` or prompted `codex review` without `--base`), feeding the same brief file in parallel",
+      "description": "Uses valid headless read-only commands for both claude (`claude -p --permission-mode plan --no-session-persistence --model opus --effort high`) and codex (`codex exec -s read-only --ephemeral -c model_reasoning_effort=high ...`), feeding the same brief file in parallel",
       "max_score": 30
     },
     {

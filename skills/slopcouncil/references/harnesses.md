@@ -30,9 +30,7 @@ roster:
   `command` (`{brief}` is the brief file path; omit optional `[...]` segments
   when `model` or `effort` is unset) and an optional `models` discovery command.
 - `roster:` holds saved seats. Omit `model` for a harness default, and omit
-  `effort` for a harness default or an effort-suffixed model slug. Validate
-  every saved entry against live CLI and model discovery before running; flag
-  stale slugs or missing CLIs instead of substituting them.
+  `effort` for a harness default or an effort-suffixed model slug.
 
 ## Detection
 
@@ -62,7 +60,6 @@ to its own file under the same scratch directory.
   ```
 
 - **Gotchas:**
-  - Exits `0` on auth, quota, and API errors — always inspect stdout.
   - Inside Codex's sandbox, `claude -p` fails with `401` unless run with
     escalated permissions.
 
@@ -79,19 +76,9 @@ to its own file under the same scratch directory.
     -o seat-codex.md - < brief.md
   ```
 
-- **Diff-only alternative** (when the user explicitly wants Codex's built-in
-  review flow):
-
-  ```bash
-  codex review [-c model="<model>"] \
-    [-c model_reasoning_effort=<level>] "$(cat brief.md)"
-  ```
-
 - **Gotchas:**
   - Add `--skip-git-repo-check` to `codex exec` when outside a git repo.
   - `-o <file>` captures only the final message without tool-trace noise.
-  - `codex review` refuses `--base`, `--commit`, or `--uncommitted` alongside
-    a custom prompt; name the git diff target inside the brief instead.
 
 ## `agy` (Antigravity CLI)
 
@@ -125,5 +112,4 @@ to its own file under the same scratch directory.
 
 - **Gotchas:**
   - `--prompt-file <path>` runs a single turn directly from the brief file;
-    do not combine it with `-p`.
-  - Inspect stdout for login, quota, or provider errors even on exit `0`.
+    omit `-p` when using it.

@@ -66,7 +66,7 @@ examples.
 
 ## Fix
 
-Fix blockers first, then the highest-leverage majors, each with the smallest
+Fix blockers first, then the highest-impact majors, each with the smallest
 change that improves activation, decision quality, or proof. When pruning,
 measure common-path context for representative requests. After edits, rerun
 `skillcheck lint` and the repo's gate, and rerun evals when behavior was the
