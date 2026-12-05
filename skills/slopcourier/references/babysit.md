@@ -4,7 +4,8 @@
 
 Wait with `pr-watch` (flags go before the number or URL; see
 [pr-watch/main.go](../scripts/pr-watch/main.go) for `-forge`, `-timeout`,
-`-bot-wait`, and self-hosted host mapping):
+`-bot-wait`, and `$XDG_CONFIG_HOME/ffss/pr-watch.yaml` defaults and host
+mappings):
 
 ```bash
 go run <this skill's dir>/scripts/pr-watch/main.go [-R owner/repo] [-since <since>] <number or URL>

@@ -12,15 +12,24 @@ their claims against real evidence, and synthesize consensus and dissent.
 ## Steps
 
 1. **Interview the roster.**
-   Probe which supported CLIs exist on `PATH` and list live models where
-   supported ([harnesses.md](references/harnesses.md)).
+   Read `$XDG_CONFIG_HOME/ffss/slopcouncil.yaml` (else
+   `~/.config/ffss/slopcouncil.yaml`) if present, and probe which supported
+   CLIs exist on `PATH` and their live models
+   ([harnesses.md](references/harnesses.md)).
    - If the user already named exact seats (harness, model, optional effort),
      confirm those CLIs exist and proceed. Report any missing or unavailable
      seat as a blocker; never substitute silently.
-   - Otherwise, ask the user which harnesses, models, and reasoning effort to
-     invite for this run. Use the harness's interactive question tool when
-     available; fall back to a concise numbered prompt otherwise. Propose one
-     default seat per available harness so confirming takes one reply.
+   - Otherwise, interview the user via the harness's interactive question tool
+     when available (falling back to a concise numbered prompt otherwise):
+     - **Saved roster present:** validate every saved seat against installed
+       CLIs and live model lists, flagging any missing CLI or stale slug. Let
+       the user confirm the saved roster in one step or customize seats for
+       this run.
+     - **No saved roster:** propose one default seat per available harness and
+       ask which harnesses, models, and reasoning effort to invite.
+   - When the user picks a new or changed roster, offer to save it back to
+     `$XDG_CONFIG_HOME/ffss/slopcouncil.yaml` (format in
+     [harnesses.md](references/harnesses.md)).
 2. **Frame a neutral brief.**
    Validate every referenced file, git ref, or diff before spawning so bad
    targets fail up front. Write one shared brief file (for example under

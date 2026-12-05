@@ -15,11 +15,17 @@
 //
 //	go run <skill dir>/scripts/pr-watch/main.go [flags] -commit <full sha>
 //
-// A self-hosted forge whose host name contains neither github nor gitlab is
-// mapped in $XDG_CONFIG_HOME/ffss/pr-watch.yaml (else ~/.config/ffss/pr-watch.yaml):
+// Optional defaults and self-hosted forge host mappings live in
+// $XDG_CONFIG_HOME/ffss/pr-watch.yaml (else ~/.config/ffss/pr-watch.yaml):
 //
+//	bot-wait: 5m
+//	settle: 1m
+//	timeout: 30m
 //	forges:
 //	  git.example.com: gitlab
+//
+// Supported top-level duration keys are timeout, interval, settle, appear, and
+// bot-wait. Command-line flags override config values.
 //
 // Exit codes: 0 ready, merged, or runs passed; 1 needs attention; 2 usage or
 // forge CLI failure; 3 deadline reached.
@@ -65,13 +71,13 @@ type options struct {
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	os.Exit(run(ctx, os.Args[1:], deps{forge: newForge, origin: originURL, forges: loadForges, clock: realClock{}}, os.Stdout, os.Stderr))
+	os.Exit(run(ctx, os.Args[1:], deps{forge: newForge, origin: originURL, config: loadConfig, clock: realClock{}}, os.Stdout, os.Stderr))
 }
 
 type deps struct {
 	forge  func(kind, host string) forge
 	origin func(ctx context.Context) (string, error)
-	forges func() (map[string]string, string, error)
+	config func() (watchConfig, string, error)
 	clock  clock
 }
 
@@ -113,6 +119,20 @@ func run(ctx context.Context, args []string, d deps, stdout, stderr io.Writer) i
 	if err := flags.Parse(args); err != nil {
 		return exitError
 	}
+	setFlags := map[string]bool{}
+	flags.Visit(func(f *flag.Flag) {
+		setFlags[f.Name] = true
+	})
+	var cfg watchConfig
+	var configPath string
+	if d.config != nil {
+		var err error
+		if cfg, configPath, err = d.config(); err != nil {
+			fmt.Fprintln(stderr, "pr-watch:", err)
+			return exitError
+		}
+		cfg.apply(&opts, setFlags)
+	}
 	targets := 1
 	if opts.commit != "" {
 		targets = 0
@@ -136,17 +156,8 @@ func run(ctx context.Context, args []string, d deps, stdout, stderr io.Writer) i
 			return exitError
 		}
 	}
-	var forges map[string]string
-	var forgesPath string
-	if d.forges != nil {
-		var err error
-		if forges, forgesPath, err = d.forges(); err != nil {
-			fmt.Fprintln(stderr, "pr-watch:", err)
-			return exitError
-		}
-	}
 	kindOf := func(host string) string {
-		if kind, ok := forges[strings.ToLower(host)]; ok {
+		if kind, ok := cfg.forges[strings.ToLower(host)]; ok {
 			return kind
 		}
 		return forgeOf(host)
@@ -180,8 +191,8 @@ func run(ctx context.Context, args []string, d deps, stdout, stderr io.Writer) i
 		opts.kind = kindOf(opts.host)
 		if opts.kind == "" {
 			fmt.Fprintf(stderr, "pr-watch: can't tell which forge %s is; pass -forge", opts.host)
-			if forgesPath != "" {
-				fmt.Fprintf(stderr, " or map it under forges: in %s", forgesPath)
+			if configPath != "" {
+				fmt.Fprintf(stderr, " or map it under forges: in %s", configPath)
 			}
 			fmt.Fprintln(stderr)
 			return exitError
@@ -237,32 +248,59 @@ func forgeOf(host string) string {
 	return ""
 }
 
-func loadForges() (map[string]string, string, error) {
+type watchConfig struct {
+	forges   map[string]string
+	timeout  *time.Duration
+	interval *time.Duration
+	settle   *time.Duration
+	appear   *time.Duration
+	botWait  *time.Duration
+}
+
+func (c watchConfig) apply(opts *options, setFlags map[string]bool) {
+	if c.timeout != nil && !setFlags["timeout"] {
+		opts.timeout = *c.timeout
+	}
+	if c.interval != nil && !setFlags["interval"] {
+		opts.interval = *c.interval
+	}
+	if c.settle != nil && !setFlags["settle"] {
+		opts.settle = *c.settle
+	}
+	if c.appear != nil && !setFlags["appear"] {
+		opts.appear = *c.appear
+	}
+	if c.botWait != nil && !setFlags["bot-wait"] {
+		opts.botWait = *c.botWait
+	}
+}
+
+func loadConfig() (watchConfig, string, error) {
 	dir := os.Getenv("XDG_CONFIG_HOME")
 	if dir == "" || !filepath.IsAbs(dir) {
 		home, err := os.UserHomeDir()
 		if err != nil {
-			return nil, "", nil
+			return watchConfig{}, "", nil
 		}
 		dir = filepath.Join(home, ".config")
 	}
 	path := filepath.Join(dir, "ffss", "pr-watch.yaml")
 	data, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {
-		return nil, path, nil
+		return watchConfig{}, path, nil
 	}
 	if err != nil {
-		return nil, path, err
+		return watchConfig{}, path, err
 	}
-	forges, err := parseForges(string(data))
+	cfg, err := parseConfig(string(data))
 	if err != nil {
-		return nil, path, fmt.Errorf("%s: %w", path, err)
+		return watchConfig{}, path, fmt.Errorf("%s: %w", path, err)
 	}
-	return forges, path, nil
+	return cfg, path, nil
 }
 
-func parseForges(text string) (map[string]string, error) {
-	forges := map[string]string{}
+func parseConfig(text string) (watchConfig, error) {
+	cfg := watchConfig{forges: map[string]string{}}
 	inForges := false
 	for i, line := range strings.Split(text, "\n") {
 		if j := strings.Index(line, " #"); j >= 0 {
@@ -280,20 +318,50 @@ func parseForges(text string) (map[string]string, error) {
 		key, value = unquote(strings.TrimSpace(key)), unquote(strings.TrimSpace(value))
 		switch {
 		case !ok:
-			return nil, fmt.Errorf("line %d: want key: value", i+1)
+			return watchConfig{}, fmt.Errorf("line %d: want key: value", i+1)
 		case !indented && key == "forges" && value == "":
 			inForges = true
 		case !indented:
-			return nil, fmt.Errorf("line %d: unknown key %q; only forges: is read", i+1, key)
+			inForges = false
+			if err := setConfigDuration(&cfg, key, value); err != nil {
+				return watchConfig{}, fmt.Errorf("line %d: %w", i+1, err)
+			}
 		case !inForges:
-			return nil, fmt.Errorf("line %d: indented entry outside forges:", i+1)
+			return watchConfig{}, fmt.Errorf("line %d: indented entry outside forges:", i+1)
 		case value != "github" && value != "gitlab":
-			return nil, fmt.Errorf("line %d: %s must map to github or gitlab, got %q", i+1, key, value)
+			return watchConfig{}, fmt.Errorf("line %d: %s must map to github or gitlab, got %q", i+1, key, value)
 		default:
-			forges[strings.ToLower(key)] = value
+			cfg.forges[strings.ToLower(key)] = value
 		}
 	}
-	return forges, nil
+	return cfg, nil
+}
+
+func setConfigDuration(cfg *watchConfig, key, value string) error {
+	var target **time.Duration
+	switch key {
+	case "timeout":
+		target = &cfg.timeout
+	case "interval":
+		target = &cfg.interval
+	case "settle":
+		target = &cfg.settle
+	case "appear":
+		target = &cfg.appear
+	case "bot-wait":
+		target = &cfg.botWait
+	default:
+		return fmt.Errorf("unknown key %q; supported keys are forges, timeout, interval, settle, appear, and bot-wait", key)
+	}
+	d, err := time.ParseDuration(value)
+	if err != nil {
+		return fmt.Errorf("%s: %w", key, err)
+	}
+	if d < 0 || (key == "interval" && d <= 0) {
+		return fmt.Errorf("%s must be positive, got %q", key, value)
+	}
+	*target = &d
+	return nil
 }
 
 func unquote(s string) string {
@@ -613,6 +681,74 @@ func isNew(at, since time.Time) bool { return !at.Before(since) }
 
 func fromOthers(a actor, viewer string) bool { return a.Login != viewer }
 
+var codexStateRe = regexp.MustCompile(`<!--\s*codex-review-state:v1\s*(\{[\s\S]*?\})\s*-->`)
+
+type codexReviewEntry struct {
+	CommitSHA      string `json:"commit_sha"`
+	HasAnyFindings *bool  `json:"has_any_findings"`
+	Status         string `json:"status"`
+}
+
+type codexReviewState struct {
+	CodeReview     codexReviewEntry `json:"code_review"`
+	SecurityReview codexReviewEntry `json:"security_review"`
+}
+
+func parseCodexState(body string) (codexReviewState, bool) {
+	m := codexStateRe.FindStringSubmatch(body)
+	if m == nil {
+		return codexReviewState{}, false
+	}
+	var state codexReviewState
+	if err := json.Unmarshal([]byte(m[1]), &state); err != nil {
+		return codexReviewState{}, false
+	}
+	return state, true
+}
+
+func codexRunning(c comment, head string) bool {
+	if !c.Author.Bot {
+		return false
+	}
+	state, ok := parseCodexState(c.Body)
+	if !ok {
+		return false
+	}
+	for _, entry := range []codexReviewEntry{state.CodeReview, state.SecurityReview} {
+		if entry.Status == "running" && (entry.CommitSHA == "" || entry.CommitSHA == head) {
+			return true
+		}
+	}
+	return false
+}
+
+func isPassiveBotSummary(c comment) bool {
+	if !c.Author.Bot {
+		return false
+	}
+	state, ok := parseCodexState(c.Body)
+	if !ok {
+		return false
+	}
+	seen := false
+	for _, entry := range []codexReviewEntry{state.CodeReview, state.SecurityReview} {
+		if entry.Status == "" {
+			continue
+		}
+		seen = true
+		switch entry.Status {
+		case "running":
+		case "completed":
+			if entry.HasAnyFindings == nil || *entry.HasAnyFindings {
+				return false
+			}
+		default:
+			return false
+		}
+	}
+	return seen
+}
+
 func newActivity(p pr, since time.Time) []string {
 	var news []string
 	for _, r := range p.Reviews {
@@ -621,7 +757,7 @@ func newActivity(p pr, since time.Time) []string {
 		}
 	}
 	for _, c := range p.Comments {
-		if fromOthers(c.Author, p.Viewer) && !c.Author.Outsider && isNew(c.Created, since) {
+		if fromOthers(c.Author, p.Viewer) && !c.Author.Outsider && !isPassiveBotSummary(c) && isNew(c.Created, since) {
 			news = append(news, c.Author.Login+" commented")
 		}
 	}
@@ -638,6 +774,11 @@ func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]strin
 	for _, r := range p.ReviewRequests {
 		if r.Bot {
 			bots = append(bots, r.Login)
+		}
+	}
+	for _, c := range p.Comments {
+		if codexRunning(c, p.Head) {
+			bots = append(bots, c.Author.Login)
 		}
 	}
 	eyes, err := w.f.BotEyes(ctx, w.opts.repo, w.opts.number)
@@ -891,7 +1032,16 @@ func (w *watcher) report(p pr, v verdict, polled time.Time) {
 			news = append(news, fmt.Sprintf("%s review: %s %s", r.Author.Login, firstLine(r.Body), r.URL))
 		}
 	}
-	for _, c := range append(append([]comment{}, p.Comments...), p.ThreadComments...) {
+	for _, c := range p.Comments {
+		switch {
+		case !fromOthers(c.Author, p.Viewer) || !isNew(c.Created, w.opts.since) || isPassiveBotSummary(c):
+		case c.Author.Outsider:
+			unread = append(unread, strings.TrimSpace(c.Author.Login+" "+c.URL))
+		default:
+			news = append(news, fmt.Sprintf("%s: %s %s", c.Author.Login, firstLine(c.Body), c.URL))
+		}
+	}
+	for _, c := range p.ThreadComments {
 		switch {
 		case !fromOthers(c.Author, p.Viewer) || !isNew(c.Created, w.opts.since):
 		case c.Author.Outsider:

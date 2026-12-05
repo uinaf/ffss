@@ -1,5 +1,31 @@
 # Supported Harnesses
 
+## Saved roster
+
+Optional user defaults live in `$XDG_CONFIG_HOME/ffss/slopcouncil.yaml` (else
+`~/.config/ffss/slopcouncil.yaml`):
+
+```yaml
+roster:
+  - harness: claude
+    model: opus
+    effort: high
+  - harness: codex
+    effort: high
+  - harness: agy
+    model: gemini-4-neon-xhigh
+  - harness: grok
+    model: grok-4.7
+    effort: high
+```
+
+Omit `model` to use a harness's configured default, and omit `effort` when
+using a harness default or an effort-suffixed model slug. Validate every saved
+entry against live CLI and model discovery before running; flag stale slugs or
+missing CLIs instead of substituting them.
+
+## Detection
+
 Detect installed harnesses before interviewing:
 
 ```bash

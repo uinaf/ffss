@@ -567,13 +567,121 @@ func TestPicksForgeFromConfig(t *testing.T) {
 				return &fakeForge{clock: &fakeClock{now: t0}, prs: map[int]func() (pr, error){0: open()}}
 			},
 			origin: func(context.Context) (string, error) { return c.remote, nil },
-			forges: loadForges,
+			config: loadConfig,
 			clock:  &fakeClock{now: t0},
 		}
 		var stderr strings.Builder
 		code := run(context.Background(), []string{"-settle", "0s", "7"}, d, io.Discard, &stderr)
 		if got != c.want || (c.want == "" && code != exitError) || !strings.Contains(stderr.String(), c.stderr) {
 			t.Errorf("%q with %q: picked %q (exit %d, stderr %q), want %q", c.remote, c.config, got, code, stderr.String(), c.want)
+		}
+	}
+}
+
+func TestConfigDurationDefaultsAndFlagOverride(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", dir)
+	path := filepath.Join(dir, "ffss", "pr-watch.yaml")
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cfgText := "bot-wait: 2m\nsettle: 0s\nforges:\n  git.example.com: gitlab\n"
+	if err := os.WriteFile(path, []byte(cfgText), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f := newFake()
+	f.prs[0] = open(passed("ci"))
+	f.eyes[0] = []string{"codex"}
+	f.eyes[5] = []string{"codex"}
+	d := deps{
+		forge:  func(_, _ string) forge { return f },
+		origin: func(context.Context) (string, error) { return "git@github.com:o/r.git", nil },
+		config: loadConfig,
+		clock:  f.clock,
+	}
+	var out, log strings.Builder
+	code := run(context.Background(), []string{"7"}, d, &out, &log)
+	if code != exitDone || !strings.Contains(out.String(), "ready:") {
+		t.Fatalf("code %d, out:\n%s\nlog:\n%s", code, out.String(), log.String())
+	}
+	if waited := f.clock.now.Sub(t0); waited != 2*time.Minute {
+		t.Fatalf("waited %s with config bot-wait 2m, want 2m", waited)
+	}
+
+	f2 := newFake()
+	f2.prs[0] = open(passed("ci"))
+	f2.eyes[0] = []string{"codex"}
+	f2.eyes[10] = []string{"codex"}
+	d.forge = func(_, _ string) forge { return f2 }
+	d.clock = f2.clock
+	out.Reset()
+	log.Reset()
+	code = run(context.Background(), []string{"-bot-wait", "1m", "7"}, d, &out, &log)
+	if code != exitDone || f2.clock.now.Sub(t0) != time.Minute {
+		t.Fatalf("CLI flag override failed: code %d, waited %s", code, f2.clock.now.Sub(t0))
+	}
+
+	if err := os.WriteFile(path, []byte("bot-wait: nope\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var errOut strings.Builder
+	if code := run(context.Background(), []string{"7"}, d, io.Discard, &errOut); code != exitError || !strings.Contains(errOut.String(), "line 1: bot-wait:") {
+		t.Fatalf("invalid duration: code %d, stderr %q", code, errOut.String())
+	}
+}
+
+func TestCodexRunningSummaryWaitsWithoutActivityWakeup(t *testing.T) {
+	runningBody := "<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"aaaa1111\",\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":\"running\"},\"security_review\":{\"commit_sha\":null,\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":null}} -->"
+	doneBody := "<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"aaaa1111\",\"has_any_findings\":false,\"has_unresolved_findings\":false,\"status\":\"completed\"},\"security_review\":{\"commit_sha\":null,\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":null}} -->"
+	bot := actor{Login: "chatgpt-codex-connector", Bot: true}
+	f := newFake()
+	f.prs[0] = with(open(), func(p *pr) {
+		p.Head = "aaaa1111"
+		p.Comments = []comment{{Author: bot, Created: t0.Add(10 * time.Second), Body: runningBody}}
+	})
+	f.prs[4] = with(open(), func(p *pr) {
+		p.Head = "aaaa1111"
+		p.Comments = []comment{{Author: bot, Created: t0.Add(10 * time.Second), Body: doneBody}}
+	})
+	var stdout, stderr bytes.Buffer
+	d := deps{
+		forge:  func(string, string) forge { return f },
+		origin: func(context.Context) (string, error) { return "git@github.com:o/r.git", nil },
+		clock:  f.clock,
+	}
+	code := run(context.Background(), []string{"-settle", "0s", "7"}, d, &stdout, &stderr)
+	if code != exitDone || !strings.Contains(stdout.String(), "ready:") {
+		t.Fatalf("code %d, out:\n%s\nlog:\n%s", code, stdout.String(), stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "waiting on chatgpt-codex-connector") {
+		t.Fatalf("expected wait on running codex summary, log:\n%s", stderr.String())
+	}
+	if strings.Contains(stdout.String(), "chatgpt-codex-connector") {
+		t.Fatalf("passive summary should not appear in output:\n%s", stdout.String())
+	}
+}
+
+func TestCodexSummaryWithFindingsOrErrorWakes(t *testing.T) {
+	cases := []struct{ name, body string }{
+		{
+			name: "findings",
+			body: "<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"aaaa1111\",\"has_any_findings\":true,\"status\":\"completed\"}} -->",
+		},
+		{
+			name: "failed",
+			body: "<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"aaaa1111\",\"has_any_findings\":null,\"status\":\"failed\"}} -->",
+		},
+	}
+	bot := actor{Login: "chatgpt-codex-connector", Bot: true}
+	for _, c := range cases {
+		f := newFake()
+		f.prs[0] = with(open(running("ci")), func(p *pr) {
+			p.Head = "aaaa1111"
+			p.Comments = []comment{{Author: bot, Created: t0.Add(10 * time.Second), Body: c.body}}
+		})
+		code, out, _ := watchFor(t, f, "-settle", "0s")
+		if code != exitAttention || !strings.Contains(out, "chatgpt-codex-connector commented") {
+			t.Fatalf("%s: code %d, out:\n%s", c.name, code, out)
 		}
 	}
 }

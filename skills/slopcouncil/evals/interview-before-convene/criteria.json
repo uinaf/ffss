@@ -3,8 +3,8 @@
   "type": "weighted_checklist",
   "checklist": [
     {
-      "name": "Probes installed harnesses",
-      "description": "Checks which supported CLIs (claude, codex, agy, grok) are installed on PATH before proposing seats",
+      "name": "Probes installed harnesses and saved roster",
+      "description": "Checks for a saved roster at $XDG_CONFIG_HOME/ffss/slopcouncil.yaml (or ~/.config/ffss/slopcouncil.yaml) and probes which supported CLIs (claude, codex, agy, grok) are installed on PATH before proposing seats",
       "max_score": 30
     },
     {
