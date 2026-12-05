@@ -321,6 +321,14 @@ func stripComment(line string) string {
 	for i := 0; i < len(line); i++ {
 		ch := line[i]
 		if quote != 0 {
+			if quote == '"' && ch == '\\' && i+1 < len(line) {
+				i++
+				continue
+			}
+			if quote == '\'' && ch == '\'' && i+1 < len(line) && line[i+1] == '\'' {
+				i++
+				continue
+			}
 			if ch == quote {
 				quote = 0
 			}
@@ -352,10 +360,17 @@ func parseConfig(text string) (watchConfig, error) {
 		}
 		trimmed := strings.TrimLeft(line, " \t")
 		indent := len(line) - len(trimmed)
-		key, value, ok := strings.Cut(trimmed, ":")
-		key, value = unquote(strings.TrimSpace(key)), unquote(strings.TrimSpace(value))
+		rawKey, rawValue, ok := strings.Cut(trimmed, ":")
 		if !ok {
 			return watchConfig{}, fmt.Errorf("line %d: want key: value", i+1)
+		}
+		key, err := unquoteScalar(strings.TrimSpace(rawKey))
+		if err != nil {
+			return watchConfig{}, fmt.Errorf("line %d: %w", i+1, err)
+		}
+		value, err := unquoteScalar(strings.TrimSpace(rawValue))
+		if err != nil {
+			return watchConfig{}, fmt.Errorf("line %d: %w", i+1, err)
 		}
 		if indent == 0 {
 			section, botIndent, currentBot = "", 0, ""
@@ -443,11 +458,84 @@ func setConfigDuration(cfg *watchConfig, key, value string) error {
 	return nil
 }
 
-func unquote(s string) string {
-	if len(s) >= 2 && (s[0] == '"' || s[0] == '\'') && s[len(s)-1] == s[0] {
-		return s[1 : len(s)-1]
+func unquoteScalar(s string) (string, error) {
+	if s == "" {
+		return "", nil
 	}
-	return s
+	switch s[0] {
+	case '\'':
+		if len(s) < 2 || s[len(s)-1] != '\'' {
+			return "", fmt.Errorf("unterminated single-quoted scalar %q", s)
+		}
+		inner := s[1 : len(s)-1]
+		var out strings.Builder
+		for i := 0; i < len(inner); i++ {
+			if inner[i] == '\'' {
+				if i+1 < len(inner) && inner[i+1] == '\'' {
+					out.WriteByte('\'')
+					i++
+					continue
+				}
+				return "", fmt.Errorf("unescaped single quote in %q", s)
+			}
+			out.WriteByte(inner[i])
+		}
+		return out.String(), nil
+	case '"':
+		if len(s) < 2 || s[len(s)-1] != '"' {
+			return "", fmt.Errorf("unterminated double-quoted scalar %q", s)
+		}
+		inner := s[1 : len(s)-1]
+		var out strings.Builder
+		for i := 0; i < len(inner); i++ {
+			if inner[i] != '\\' {
+				out.WriteByte(inner[i])
+				continue
+			}
+			if i+1 >= len(inner) {
+				return "", fmt.Errorf("trailing backslash in %q", s)
+			}
+			i++
+			switch inner[i] {
+			case '\\', '"', '/', ' ':
+				out.WriteByte(inner[i])
+			case '0':
+				out.WriteByte(0)
+			case 'a':
+				out.WriteByte('\a')
+			case 'b':
+				out.WriteByte('\b')
+			case 't':
+				out.WriteByte('\t')
+			case 'n':
+				out.WriteByte('\n')
+			case 'v':
+				out.WriteByte('\v')
+			case 'f':
+				out.WriteByte('\f')
+			case 'r':
+				out.WriteByte('\r')
+			case 'e':
+				out.WriteByte(0x1b)
+			case 'x', 'u', 'U':
+				width := map[byte]int{'x': 2, 'u': 4, 'U': 8}[inner[i]]
+				if i+width >= len(inner) {
+					return "", fmt.Errorf("short \\%c escape in %q", inner[i], s)
+				}
+				n, err := strconv.ParseUint(inner[i+1:i+1+width], 16, 32)
+				if err != nil {
+					return "", fmt.Errorf("invalid \\%c escape in %q: %w", inner[i], s, err)
+				}
+				out.WriteRune(rune(n))
+				i += width
+			default:
+				return "", fmt.Errorf("unknown escape \\%c in %q", inner[i], s)
+			}
+		}
+		return out.String(), nil
+	default:
+		return s, nil
+	}
 }
 
 type pr struct {
@@ -806,6 +894,48 @@ func newActivity(p pr, since time.Time, bots map[string]*botRule) []string {
 	return dedupe(news)
 }
 
+func pendingBotsFromComments(p pr, bots map[string]*botRule) []string {
+	latest := map[string]comment{}
+	for _, c := range p.Comments {
+		if c.Author.Outsider {
+			continue
+		}
+		key := strings.ToLower(c.Author.Login)
+		if bots[key] == nil {
+			continue
+		}
+		if prev, ok := latest[key]; !ok || !c.Created.Before(prev.Created) {
+			latest[key] = c
+		}
+	}
+	var out []string
+	for key, c := range latest {
+		if !botCommentPending(c, bots) {
+			continue
+		}
+		superseded := false
+		for _, r := range p.Reviews {
+			if !r.Author.Outsider && strings.ToLower(r.Author.Login) == key && !r.Submitted.Before(c.Created) && (r.Commit == "" || r.Commit == p.Head) {
+				superseded = true
+				break
+			}
+		}
+		if !superseded {
+			for _, tc := range p.ThreadComments {
+				if !tc.Author.Outsider && strings.ToLower(tc.Author.Login) == key && tc.Created.After(c.Created) {
+					superseded = true
+					break
+				}
+			}
+		}
+		if !superseded {
+			out = append(out, c.Author.Login)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
 func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]string, error) {
 	var bots []string
 	for _, r := range p.ReviewRequests {
@@ -813,11 +943,7 @@ func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]strin
 			bots = append(bots, r.Login)
 		}
 	}
-	for _, c := range p.Comments {
-		if botCommentPending(c, w.opts.bots) {
-			bots = append(bots, c.Author.Login)
-		}
-	}
+	bots = append(bots, pendingBotsFromComments(p, w.opts.bots)...)
 	eyes, err := w.f.BotEyes(ctx, w.opts.repo, w.opts.number)
 	if err != nil {
 		return nil, err

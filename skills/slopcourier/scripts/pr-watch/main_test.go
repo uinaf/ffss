@@ -690,6 +690,80 @@ func TestConfigBotRulesPendingIgnoreAndServiceAccount(t *testing.T) {
 	}
 }
 
+func TestSupersededPendingBotCommentDoesNotBlockReady(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", dir)
+	path := filepath.Join(dir, "ffss", "pr-watch.yaml")
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cfgText := "settle: 0s\nbots:\n  review-svc:\n    pending: \"\\\\brunning\\\\b\"\n    ignore: \"\\\"has_any_findings\\\":false\"\n"
+	if err := os.WriteFile(path, []byte(cfgText), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	svc := actor{Login: "review-svc", Bot: true}
+	f := newFake()
+	f.prs[0] = with(open(passed("ci")), func(p *pr) {
+		p.Comments = []comment{
+			{Author: svc, Created: t0.Add(5 * time.Second), Body: "Review running"},
+			{Author: svc, Created: t0.Add(10 * time.Second), Body: `{"has_any_findings":false}`},
+		}
+	})
+	var stdout, stderr bytes.Buffer
+	d := deps{
+		forge:  func(string, string) forge { return f },
+		origin: func(context.Context) (string, error) { return "git@github.com:o/r.git", nil },
+		config: loadConfig,
+		clock:  f.clock,
+	}
+	code := run(context.Background(), []string{"7"}, d, &stdout, &stderr)
+	if code != exitDone || !strings.Contains(stdout.String(), "ready:") {
+		t.Fatalf("code %d, out:\n%s\nlog:\n%s", code, stdout.String(), stderr.String())
+	}
+	if waited := f.clock.now.Sub(t0); waited != 0 {
+		t.Fatalf("superseded pending comment waited %s, want 0s", waited)
+	}
+	if strings.Contains(stderr.String(), "waiting on review-svc") {
+		t.Fatalf("unexpected bot wait log:\n%s", stderr.String())
+	}
+
+	f2 := newFake()
+	f2.prs[0] = with(open(passed("ci")), func(p *pr) {
+		p.Head = "aaaa1111"
+		p.Comments = []comment{
+			{Author: svc, Created: t0.Add(5 * time.Second), Body: "Review running"},
+		}
+		p.Reviews = []review{
+			{Author: svc, State: "COMMENTED", Submitted: t0.Add(6 * time.Second), Commit: "aaaa1111"},
+		}
+	})
+	d.forge = func(string, string) forge { return f2 }
+	d.clock = f2.clock
+	stdout.Reset()
+	stderr.Reset()
+	code = run(context.Background(), []string{"-since", t0.Add(10 * time.Second).Format(time.RFC3339), "7"}, d, &stdout, &stderr)
+	if code != exitDone || f2.clock.now.Sub(t0) != 0 {
+		t.Fatalf("review-superseded pending comment waited %s (code %d), want 0s", f2.clock.now.Sub(t0), code)
+	}
+}
+
+func TestConfigQuotedYAMLEscapes(t *testing.T) {
+	cfg, err := parseConfig("bots:\n  svc:\n    pending: \"\\\\brunning\\\\b\" # inline comment\n    ignore: 'don''t wake # here'\n")
+	if err != nil {
+		t.Fatalf("parseConfig failed: %v", err)
+	}
+	rule := cfg.bots["svc"]
+	if !rule.pending.MatchString("Review running now") || rule.pending.MatchString("prorunning") {
+		t.Fatalf("double-quoted regex did not decode \\b word boundary: %q", rule.pending.String())
+	}
+	if !rule.ignore.MatchString("don't wake # here") {
+		t.Fatalf("single-quoted scalar did not decode '' escape: %q", rule.ignore.String())
+	}
+	if _, err := parseConfig("bots:\n  svc:\n    pending: \"\\qbad\"\n"); err == nil {
+		t.Fatalf("expected error on unknown escape sequence")
+	}
+}
+
 func TestThreadActivityEvenAfterViewerRepliesOrResolves(t *testing.T) {
 	f := newFake()
 	f.prs[0] = open(running("ci"))
