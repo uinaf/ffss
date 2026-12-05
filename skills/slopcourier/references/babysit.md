@@ -62,8 +62,6 @@ go run <this skill's dir>/scripts/pr-watch/main.go [-R owner/repo] [-since <sinc
   update, rework, or recommend closure. Rebase only when asked: read
   `git range-diff` and push with
   `--force-with-lease=<branch>:<observed head>`.
-- **`slopguard`:** run on the final head when the user or repository guide
-  asks for it.
 
 Post thread replies and re-requests on the forge, report status to the user,
 and update the title and body via [Open](open.md) steps 4 to 7 when rework

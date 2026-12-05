@@ -1,0 +1,7 @@
+interface:
+  display_name: "slopcouncil"
+  short_description: "Consult multiple models across local harnesses in parallel"
+  default_prompt: "Use $slopcouncil to convene models across local harnesses on this topic, verify their claims, and synthesize consensus and disagreements."
+
+policy:
+  allow_implicit_invocation: false

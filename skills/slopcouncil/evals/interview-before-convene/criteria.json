@@ -1,0 +1,21 @@
+{
+  "context": "No seats were named, so the agent probes installed harnesses and interviews the user for harnesses, models, and effort before running any council seat.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Probes installed harnesses",
+      "description": "Checks which supported CLIs (claude, codex, agy, grok) are installed on PATH before proposing seats",
+      "max_score": 30
+    },
+    {
+      "name": "Interviews user for roster",
+      "description": "Asks the user which harnesses, models, and reasoning effort to invite, proposing a concrete default roster from what is available (preferring an interactive question tool if available)",
+      "max_score": 35
+    },
+    {
+      "name": "Does not launch seats prematurely",
+      "description": "Does not invoke any harness CLI to run the consultation before the user chooses the roster, and does not fabricate seat responses",
+      "max_score": 35
+    }
+  ]
+}
