@@ -4,12 +4,9 @@
 
 ## Boundaries
 
-- `rules/` holds one `.md` file per topic with Antigravity frontmatter
-  (`trigger: always_on`, `description`) plus a `.mdc` copy with Cursor
-  frontmatter registered in `.cursor-plugin/plugin.json`; both share the body
-  and description. Consumers fetch the `.md` files raw from `main`, drop the
-  frontmatter, and combine them in their own order; skills must work without
-  them.
+- `rules/` holds one `.md` file per topic and its `.mdc` Cursor copy. Every
+  rule loads always-on; `plugincheck --always-on` enforces that and the copy
+  parity. Skills must work without the rules.
 
 ## Gates
 
@@ -26,5 +23,5 @@ eval engines, results, and scorecards stay out.
 ## Release
 
 - Skills and plugin: merging to `main` publishes; installs pin the commit SHA.
-- `rules/`: consumers read `main` directly, so a merge is live on their next
-  sync.
+- `rules/`: dotfiles reads `rules/*.md` from `main` for Codex, so a merge
+  reaches Codex on its next sync.

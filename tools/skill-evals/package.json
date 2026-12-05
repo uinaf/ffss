@@ -3,10 +3,10 @@
   "private": true,
   "description": "npm surface for plugincheck (uinaf/agent-plugin-stuff)",
   "scripts": {
-    "lint": "plugincheck --root ../..",
+    "lint": "plugincheck --root ../.. --always-on",
     "audit": "npm audit --audit-level=high"
   },
   "devDependencies": {
-    "@uinaf/agent-plugin-stuff": "2.1.0"
+    "@uinaf/agent-plugin-stuff": "2.3.0"
   }
 }
