@@ -15,17 +15,24 @@
 //
 //	go run <skill dir>/scripts/pr-watch/main.go [flags] -commit <full sha>
 //
-// Optional defaults and self-hosted forge host mappings live in
-// $XDG_CONFIG_HOME/ffss/pr-watch.yaml (else ~/.config/ffss/pr-watch.yaml):
+// Optional defaults, self-hosted forge host mappings, and review bot rules live
+// in $XDG_CONFIG_HOME/ffss/pr-watch.yaml (else ~/.config/ffss/pr-watch.yaml):
 //
 //	bot-wait: 5m
 //	settle: 1m
 //	timeout: 30m
 //	forges:
 //	  git.example.com: gitlab
+//	bots:
+//	  review-bot:
+//	    pending: 'Review in progress'
+//	    ignore: 'No issues found'
 //
 // Supported top-level duration keys are timeout, interval, settle, appear, and
-// bot-wait. Command-line flags override config values.
+// bot-wait. Command-line flags override config values. Entries under bots match
+// configured non-outsider logins on GitHub or GitLab (including service
+// accounts); pending suppresses activity wakeups while keeping pr-watch waiting
+// up to bot-wait, and ignore suppresses activity wakeups without waiting.
 //
 // Exit codes: 0 ready, merged, or runs passed; 1 needs attention; 2 usage or
 // forge CLI failure; 3 deadline reached.
@@ -66,6 +73,7 @@ type options struct {
 	appear, botWait           time.Duration
 	since                     time.Time
 	maxErrors                 int
+	bots                      map[string]*botRule
 }
 
 func main() {
@@ -248,8 +256,14 @@ func forgeOf(host string) string {
 	return ""
 }
 
+type botRule struct {
+	pending *regexp.Regexp
+	ignore  *regexp.Regexp
+}
+
 type watchConfig struct {
 	forges   map[string]string
+	bots     map[string]*botRule
 	timeout  *time.Duration
 	interval *time.Duration
 	settle   *time.Duration
@@ -272,6 +286,9 @@ func (c watchConfig) apply(opts *options, setFlags map[string]bool) {
 	}
 	if c.botWait != nil && !setFlags["bot-wait"] {
 		opts.botWait = *c.botWait
+	}
+	if len(c.bots) > 0 {
+		opts.bots = c.bots
 	}
 }
 
@@ -299,39 +316,101 @@ func loadConfig() (watchConfig, string, error) {
 	return cfg, path, nil
 }
 
-func parseConfig(text string) (watchConfig, error) {
-	cfg := watchConfig{forges: map[string]string{}}
-	inForges := false
-	for i, line := range strings.Split(text, "\n") {
-		if j := strings.Index(line, " #"); j >= 0 {
-			line = line[:j]
-		}
-		if strings.HasPrefix(strings.TrimSpace(line), "#") {
-			continue
-		}
-		line = strings.TrimRight(line, " \t\r")
-		if line == "" {
-			continue
-		}
-		indented := line[0] == ' ' || line[0] == '\t'
-		key, value, ok := strings.Cut(strings.TrimSpace(line), ":")
-		key, value = unquote(strings.TrimSpace(key)), unquote(strings.TrimSpace(value))
-		switch {
-		case !ok:
-			return watchConfig{}, fmt.Errorf("line %d: want key: value", i+1)
-		case !indented && key == "forges" && value == "":
-			inForges = true
-		case !indented:
-			inForges = false
-			if err := setConfigDuration(&cfg, key, value); err != nil {
-				return watchConfig{}, fmt.Errorf("line %d: %w", i+1, err)
+func stripComment(line string) string {
+	var quote byte
+	for i := 0; i < len(line); i++ {
+		ch := line[i]
+		if quote != 0 {
+			if ch == quote {
+				quote = 0
 			}
-		case !inForges:
-			return watchConfig{}, fmt.Errorf("line %d: indented entry outside forges:", i+1)
-		case value != "github" && value != "gitlab":
-			return watchConfig{}, fmt.Errorf("line %d: %s must map to github or gitlab, got %q", i+1, key, value)
-		default:
+			continue
+		}
+		if ch == '\'' || ch == '"' {
+			quote = ch
+			continue
+		}
+		if ch == '#' && (i == 0 || line[i-1] == ' ' || line[i-1] == '\t') {
+			return line[:i]
+		}
+	}
+	return line
+}
+
+func parseConfig(text string) (watchConfig, error) {
+	cfg := watchConfig{
+		forges: map[string]string{},
+		bots:   map[string]*botRule{},
+	}
+	section := ""
+	botIndent := 0
+	currentBot := ""
+	for i, raw := range strings.Split(text, "\n") {
+		line := strings.TrimRight(stripComment(raw), " \t\r")
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		trimmed := strings.TrimLeft(line, " \t")
+		indent := len(line) - len(trimmed)
+		key, value, ok := strings.Cut(trimmed, ":")
+		key, value = unquote(strings.TrimSpace(key)), unquote(strings.TrimSpace(value))
+		if !ok {
+			return watchConfig{}, fmt.Errorf("line %d: want key: value", i+1)
+		}
+		if indent == 0 {
+			section, botIndent, currentBot = "", 0, ""
+			switch {
+			case key == "forges" && value == "":
+				section = "forges"
+			case key == "bots" && value == "":
+				section = "bots"
+			default:
+				if err := setConfigDuration(&cfg, key, value); err != nil {
+					return watchConfig{}, fmt.Errorf("line %d: %w", i+1, err)
+				}
+			}
+			continue
+		}
+		switch section {
+		case "forges":
+			if value != "github" && value != "gitlab" {
+				return watchConfig{}, fmt.Errorf("line %d: %s must map to github or gitlab, got %q", i+1, key, value)
+			}
 			cfg.forges[strings.ToLower(key)] = value
+		case "bots":
+			if botIndent == 0 {
+				botIndent = indent
+			}
+			switch {
+			case indent < botIndent:
+				return watchConfig{}, fmt.Errorf("line %d: inconsistent indentation under bots:", i+1)
+			case indent == botIndent:
+				if value != "" && value != "{}" {
+					return watchConfig{}, fmt.Errorf("line %d: bot %s must open a mapping or be {}", i+1, key)
+				}
+				currentBot = strings.ToLower(key)
+				if cfg.bots[currentBot] == nil {
+					cfg.bots[currentBot] = &botRule{}
+				}
+			default:
+				if currentBot == "" {
+					return watchConfig{}, fmt.Errorf("line %d: indented bot rule before bot name", i+1)
+				}
+				re, err := regexp.Compile(value)
+				if err != nil {
+					return watchConfig{}, fmt.Errorf("line %d: %s.%s: %w", i+1, currentBot, key, err)
+				}
+				switch key {
+				case "pending":
+					cfg.bots[currentBot].pending = re
+				case "ignore":
+					cfg.bots[currentBot].ignore = re
+				default:
+					return watchConfig{}, fmt.Errorf("line %d: unknown bot key %q; supported keys are pending and ignore", i+1, key)
+				}
+			}
+		default:
+			return watchConfig{}, fmt.Errorf("line %d: indented entry outside forges: or bots:", i+1)
 		}
 	}
 	return cfg, nil
@@ -351,7 +430,7 @@ func setConfigDuration(cfg *watchConfig, key, value string) error {
 	case "bot-wait":
 		target = &cfg.botWait
 	default:
-		return fmt.Errorf("unknown key %q; supported keys are forges, timeout, interval, settle, appear, and bot-wait", key)
+		return fmt.Errorf("unknown key %q; supported keys are forges, bots, timeout, interval, settle, appear, and bot-wait", key)
 	}
 	d, err := time.ParseDuration(value)
 	if err != nil {
@@ -614,7 +693,7 @@ func (w *watcher) judge(ctx context.Context, p pr, now time.Time) (*verdict, err
 	case p.Head != w.head:
 		return &verdict{state: "pushed", code: exitAttention, reasons: []string{fmt.Sprintf("head moved %s -> %s", short(w.head), short(p.Head))}}, nil
 	}
-	if news := newActivity(p, w.opts.since); len(news) > 0 {
+	if news := newActivity(p, w.opts.since, w.opts.bots); len(news) > 0 {
 		return &verdict{state: "activity", code: exitAttention, reasons: news}, nil
 	}
 	gate := gating(p.Checks)
@@ -662,7 +741,7 @@ func (w *watcher) judge(ctx context.Context, p pr, now time.Time) (*verdict, err
 		}
 		notes = append(notes, fmt.Sprintf("still working after %s: %s", w.opts.botWait, strings.Join(bots, ", ")))
 	}
-	if blockers := blockers(p); len(blockers) > 0 {
+	if blockers := blockers(p, w.opts.bots); len(blockers) > 0 {
 		return &verdict{state: "blocked", code: exitAttention, reasons: append(blockers, notes...)}, nil
 	}
 	return &verdict{state: "ready", code: exitDone, reasons: notes}, nil
@@ -681,75 +760,33 @@ func isNew(at, since time.Time) bool { return !at.Before(since) }
 
 func fromOthers(a actor, viewer string) bool { return a.Login != viewer }
 
-var codexStateRe = regexp.MustCompile(`<!--\s*codex-review-state:v1\s*(\{[\s\S]*?\})\s*-->`)
-
-type codexReviewEntry struct {
-	CommitSHA      string `json:"commit_sha"`
-	HasAnyFindings *bool  `json:"has_any_findings"`
-	Status         string `json:"status"`
+func isBotActor(a actor, bots map[string]*botRule) bool {
+	return a.Bot || bots[strings.ToLower(a.Login)] != nil
 }
 
-type codexReviewState struct {
-	CodeReview     codexReviewEntry `json:"code_review"`
-	SecurityReview codexReviewEntry `json:"security_review"`
-}
-
-func parseCodexState(body string) (codexReviewState, bool) {
-	m := codexStateRe.FindStringSubmatch(body)
-	if m == nil {
-		return codexReviewState{}, false
-	}
-	var state codexReviewState
-	if err := json.Unmarshal([]byte(m[1]), &state); err != nil {
-		return codexReviewState{}, false
-	}
-	return state, true
-}
-
-func codexRunning(c comment, head string) bool {
-	if !c.Author.Bot {
+func botCommentPending(c comment, bots map[string]*botRule) bool {
+	if c.Author.Outsider {
 		return false
 	}
-	state, ok := parseCodexState(c.Body)
-	if !ok {
-		return false
-	}
-	for _, entry := range []codexReviewEntry{state.CodeReview, state.SecurityReview} {
-		if entry.Status == "running" && (entry.CommitSHA == "" || entry.CommitSHA == head) {
-			return true
-		}
-	}
-	return false
+	rule := bots[strings.ToLower(c.Author.Login)]
+	return rule != nil && rule.pending != nil && rule.pending.MatchString(c.Body)
 }
 
-func isPassiveBotSummary(c comment) bool {
-	if !c.Author.Bot {
+func botCommentPassive(c comment, bots map[string]*botRule) bool {
+	if c.Author.Outsider {
 		return false
 	}
-	state, ok := parseCodexState(c.Body)
-	if !ok {
+	rule := bots[strings.ToLower(c.Author.Login)]
+	if rule == nil {
 		return false
 	}
-	seen := false
-	for _, entry := range []codexReviewEntry{state.CodeReview, state.SecurityReview} {
-		if entry.Status == "" {
-			continue
-		}
-		seen = true
-		switch entry.Status {
-		case "running":
-		case "completed":
-			if entry.HasAnyFindings == nil || *entry.HasAnyFindings {
-				return false
-			}
-		default:
-			return false
-		}
+	if rule.pending != nil && rule.pending.MatchString(c.Body) {
+		return true
 	}
-	return seen
+	return rule.ignore != nil && rule.ignore.MatchString(c.Body)
 }
 
-func newActivity(p pr, since time.Time) []string {
+func newActivity(p pr, since time.Time, bots map[string]*botRule) []string {
 	var news []string
 	for _, r := range p.Reviews {
 		if fromOthers(r.Author, p.Viewer) && !r.Author.Outsider && isNew(r.Submitted, since) {
@@ -757,7 +794,7 @@ func newActivity(p pr, since time.Time) []string {
 		}
 	}
 	for _, c := range p.Comments {
-		if fromOthers(c.Author, p.Viewer) && !c.Author.Outsider && !isPassiveBotSummary(c) && isNew(c.Created, since) {
+		if fromOthers(c.Author, p.Viewer) && !c.Author.Outsider && !botCommentPassive(c, bots) && isNew(c.Created, since) {
 			news = append(news, c.Author.Login+" commented")
 		}
 	}
@@ -772,12 +809,12 @@ func newActivity(p pr, since time.Time) []string {
 func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]string, error) {
 	var bots []string
 	for _, r := range p.ReviewRequests {
-		if r.Bot {
+		if isBotActor(r, w.opts.bots) {
 			bots = append(bots, r.Login)
 		}
 	}
 	for _, c := range p.Comments {
-		if codexRunning(c, p.Head) {
+		if botCommentPending(c, w.opts.bots) {
 			bots = append(bots, c.Author.Login)
 		}
 	}
@@ -794,7 +831,7 @@ func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]strin
 			}
 		}
 		for _, r := range p.Reviews {
-			if r.Author.Bot && !reviewedHead[r.Author.Login] {
+			if isBotActor(r.Author, w.opts.bots) && !reviewedHead[r.Author.Login] {
 				bots = append(bots, r.Author.Login)
 			}
 		}
@@ -802,7 +839,7 @@ func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]strin
 	return dedupe(bots), nil
 }
 
-func blockers(p pr) []string {
+func blockers(p pr, bots map[string]*botRule) []string {
 	var out []string
 	if p.Draft {
 		out = append(out, "draft")
@@ -816,7 +853,7 @@ func blockers(p pr) []string {
 		}
 	}
 	for _, r := range p.ReviewRequests {
-		if !r.Bot {
+		if !isBotActor(r, bots) {
 			out = append(out, "review requested from "+r.Login)
 		}
 	}
@@ -849,7 +886,7 @@ func pendingReasons(p pr, opts options) []string {
 	if p.MergeState == "UNKNOWN" {
 		reasons = append(reasons, "merge state still unknown")
 	}
-	return append(reasons, blockers(p)...)
+	return append(reasons, blockers(p, opts.bots)...)
 }
 
 func (w *watcher) startedRuns(all []workflowRun) []workflowRun {
@@ -1034,7 +1071,7 @@ func (w *watcher) report(p pr, v verdict, polled time.Time) {
 	}
 	for _, c := range p.Comments {
 		switch {
-		case !fromOthers(c.Author, p.Viewer) || !isNew(c.Created, w.opts.since) || isPassiveBotSummary(c):
+		case !fromOthers(c.Author, p.Viewer) || !isNew(c.Created, w.opts.since) || botCommentPassive(c, w.opts.bots):
 		case c.Author.Outsider:
 			unread = append(unread, strings.TrimSpace(c.Author.Login+" "+c.URL))
 		default:

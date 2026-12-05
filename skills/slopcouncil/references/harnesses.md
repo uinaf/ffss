@@ -1,11 +1,17 @@
 # Supported Harnesses
 
-## Saved roster
+## Config
 
-Optional user defaults live in `$XDG_CONFIG_HOME/ffss/slopcouncil.yaml` (else
+Optional user defaults and custom harness commands live in
+`$XDG_CONFIG_HOME/ffss/slopcouncil.yaml` (else
 `~/.config/ffss/slopcouncil.yaml`):
 
 ```yaml
+harnesses:
+  my-cli:
+    models: my-cli models
+    command: my-cli --read-only [--model {model}] [--effort {effort}] < {brief}
+
 roster:
   - harness: claude
     model: opus
@@ -19,14 +25,19 @@ roster:
     effort: high
 ```
 
-Omit `model` to use a harness's configured default, and omit `effort` when
-using a harness default or an effort-suffixed model slug. Validate every saved
-entry against live CLI and model discovery before running; flag stale slugs or
-missing CLIs instead of substituting them.
+- `harnesses:` is optional; built-in harnesses (`claude`, `codex`, `agy`,
+  `grok`) work without entries. Each custom entry defines a read-only headless
+  `command` (`{brief}` is the brief file path; omit optional `[...]` segments
+  when `model` or `effort` is unset) and an optional `models` discovery command.
+- `roster:` holds saved seats. Omit `model` for a harness default, and omit
+  `effort` for a harness default or an effort-suffixed model slug. Validate
+  every saved entry against live CLI and model discovery before running; flag
+  stale slugs or missing CLIs instead of substituting them.
 
 ## Detection
 
-Detect installed harnesses before interviewing:
+Detect installed built-in CLIs and any CLI named under `harnesses:` in
+`slopcouncil.yaml` before interviewing:
 
 ```bash
 for cli in claude codex agy grok; do

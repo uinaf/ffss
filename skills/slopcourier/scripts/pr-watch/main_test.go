@@ -630,59 +630,63 @@ func TestConfigDurationDefaultsAndFlagOverride(t *testing.T) {
 	}
 }
 
-func TestCodexRunningSummaryWaitsWithoutActivityWakeup(t *testing.T) {
-	runningBody := "<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"aaaa1111\",\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":\"running\"},\"security_review\":{\"commit_sha\":null,\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":null}} -->"
-	doneBody := "<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"aaaa1111\",\"has_any_findings\":false,\"has_unresolved_findings\":false,\"status\":\"completed\"},\"security_review\":{\"commit_sha\":null,\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":null}} -->"
-	bot := actor{Login: "chatgpt-codex-connector", Bot: true}
+func TestConfigBotRulesPendingIgnoreAndServiceAccount(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", dir)
+	path := filepath.Join(dir, "ffss", "pr-watch.yaml")
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cfgText := "settle: 0s\nbots:\n  review-svc:\n    pending: 'Review # in progress'\n    ignore: 'No issues found'\n"
+	if err := os.WriteFile(path, []byte(cfgText), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	svc := actor{Login: "review-svc", Bot: false}
 	f := newFake()
-	f.prs[0] = with(open(), func(p *pr) {
-		p.Head = "aaaa1111"
-		p.Comments = []comment{{Author: bot, Created: t0.Add(10 * time.Second), Body: runningBody}}
+	f.prs[0] = with(open(passed("ci")), func(p *pr) {
+		p.ReviewRequests = []actor{svc}
+		p.Comments = []comment{{Author: svc, Created: t0.Add(10 * time.Second), Body: "Review # in progress"}}
 	})
-	f.prs[4] = with(open(), func(p *pr) {
-		p.Head = "aaaa1111"
-		p.Comments = []comment{{Author: bot, Created: t0.Add(10 * time.Second), Body: doneBody}}
+	f.prs[4] = with(open(passed("ci")), func(p *pr) {
+		p.Comments = []comment{{Author: svc, Created: t0.Add(10 * time.Second), Body: "No issues found"}}
 	})
 	var stdout, stderr bytes.Buffer
 	d := deps{
 		forge:  func(string, string) forge { return f },
 		origin: func(context.Context) (string, error) { return "git@github.com:o/r.git", nil },
+		config: loadConfig,
 		clock:  f.clock,
 	}
-	code := run(context.Background(), []string{"-settle", "0s", "7"}, d, &stdout, &stderr)
+	code := run(context.Background(), []string{"7"}, d, &stdout, &stderr)
 	if code != exitDone || !strings.Contains(stdout.String(), "ready:") {
 		t.Fatalf("code %d, out:\n%s\nlog:\n%s", code, stdout.String(), stderr.String())
 	}
-	if !strings.Contains(stderr.String(), "waiting on chatgpt-codex-connector") {
-		t.Fatalf("expected wait on running codex summary, log:\n%s", stderr.String())
+	if !strings.Contains(stderr.String(), "waiting on review-svc") {
+		t.Fatalf("expected wait on configured bot, log:\n%s", stderr.String())
 	}
-	if strings.Contains(stdout.String(), "chatgpt-codex-connector") {
-		t.Fatalf("passive summary should not appear in output:\n%s", stdout.String())
+	if strings.Contains(stdout.String(), "review-svc") {
+		t.Fatalf("passive bot summary should not appear in output:\n%s", stdout.String())
 	}
-}
 
-func TestCodexSummaryWithFindingsOrErrorWakes(t *testing.T) {
-	cases := []struct{ name, body string }{
-		{
-			name: "findings",
-			body: "<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"aaaa1111\",\"has_any_findings\":true,\"status\":\"completed\"}} -->",
-		},
-		{
-			name: "failed",
-			body: "<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"aaaa1111\",\"has_any_findings\":null,\"status\":\"failed\"}} -->",
-		},
+	f2 := newFake()
+	f2.prs[0] = with(open(running("ci")), func(p *pr) {
+		p.Comments = []comment{{Author: svc, Created: t0.Add(10 * time.Second), Body: "Found 2 issues"}}
+	})
+	d.forge = func(string, string) forge { return f2 }
+	d.clock = f2.clock
+	stdout.Reset()
+	stderr.Reset()
+	code = run(context.Background(), []string{"7"}, d, &stdout, &stderr)
+	if code != exitAttention || !strings.Contains(stdout.String(), "review-svc commented") {
+		t.Fatalf("non-matching bot comment should wake: code %d, out:\n%s", code, stdout.String())
 	}
-	bot := actor{Login: "chatgpt-codex-connector", Bot: true}
-	for _, c := range cases {
-		f := newFake()
-		f.prs[0] = with(open(running("ci")), func(p *pr) {
-			p.Head = "aaaa1111"
-			p.Comments = []comment{{Author: bot, Created: t0.Add(10 * time.Second), Body: c.body}}
-		})
-		code, out, _ := watchFor(t, f, "-settle", "0s")
-		if code != exitAttention || !strings.Contains(out, "chatgpt-codex-connector commented") {
-			t.Fatalf("%s: code %d, out:\n%s", c.name, code, out)
-		}
+
+	if err := os.WriteFile(path, []byte("bots:\n  review-svc:\n    pending: '[unclosed'\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var errOut strings.Builder
+	if code := run(context.Background(), []string{"7"}, d, io.Discard, &errOut); code != exitError || !strings.Contains(errOut.String(), "line 3: review-svc.pending:") {
+		t.Fatalf("invalid regex: code %d, stderr %q", code, errOut.String())
 	}
 }
 
