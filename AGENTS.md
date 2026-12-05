@@ -4,8 +4,10 @@
 
 ## Boundaries
 
-- `rules/` holds one standalone file per topic. Consumers fetch them raw from
-  `main` and combine them in their own order; skills must work without them.
+- `rules/` holds one standalone `.md` file per topic plus a `.mdc` copy with
+  Cursor frontmatter registered in `.cursor-plugin/plugin.json`. Consumers fetch
+  the `.md` files raw from `main` and combine them in their own order; skills
+  must work without them.
 
 ## Gates
 
@@ -13,7 +15,8 @@
 |---|---|
 | `skills/` | `npm ci && npm run lint && npm run audit` in `tools/skill-evals` |
 | `skills/slopcourier/scripts/bodycheck/`, `.../pr-watch/`, `skills/slopflow/scripts/board/` | `gofmt -l .`, `go vet ./...`, and `go test ./...` in each |
-| Root docs, `rules/` | none |
+| `rules/`, `.cursor-plugin/` | `npm run rules:check` in `tools/skill-evals` |
+| Root docs | none |
 
 Evals run outside this repo, in skillcheck's
 [isolated image](https://github.com/uinaf/skillcheck/blob/main/docs/usage.md#isolated-runs);

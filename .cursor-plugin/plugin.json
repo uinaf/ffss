@@ -11,11 +11,11 @@
   "keywords": ["skills", "workflow", "review", "delivery", "orchestration", "fleet", "slopcouncil"],
   "category": "workflow",
   "rules": [
-    "rules/comms.md",
-    "rules/authority.md",
-    "rules/orchestration.md",
-    "rules/implementation.md",
-    "rules/verification.md",
-    "rules/delivery.md"
+    "rules/comms.mdc",
+    "rules/authority.mdc",
+    "rules/orchestration.mdc",
+    "rules/implementation.mdc",
+    "rules/verification.mdc",
+    "rules/delivery.mdc"
   ]
 }

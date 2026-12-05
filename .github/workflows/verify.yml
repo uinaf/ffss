@@ -29,6 +29,8 @@ jobs:
           filters: |
             skills:
               - 'skills/**'
+              - 'rules/**'
+              - '.cursor-plugin/**'
               - 'tools/skill-evals/**'
               - '.github/workflows/verify.yml'
 
@@ -50,6 +52,9 @@ jobs:
         working-directory: tools/skill-evals
       - name: Lint every skill package
         run: npm run lint
+        working-directory: tools/skill-evals
+      - name: Check rule parity and Cursor manifest
+        run: npm run rules:check
         working-directory: tools/skill-evals
       - name: Audit the harness dependencies
         run: npm run audit

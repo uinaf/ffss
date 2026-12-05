@@ -4,6 +4,7 @@
   "description": "npm surface for skillcheck lint (uinaf/skillcheck)",
   "scripts": {
     "lint": "skillcheck lint --root ../..",
+    "rules:check": "node check-rules.mjs",
     "audit": "npm audit --audit-level=high"
   },
   "devDependencies": {
