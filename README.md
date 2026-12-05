@@ -2,15 +2,15 @@
 
 # uinaf/ffss
 
-**ffss**, the flipflopslopstack. A reviewer that doesn't like the agent,
-and skills so the agent finishes the job.
+**ffss**, the flipflopslopstack. A multi-model council, and skills so the
+agent finishes the job.
 Ships slop; checks receipts.
 
 ## Skills
 
 | Skill | Use it for |
 | --- | --- |
-| [`slopguard`](skills/slopguard/) | Reviewing one completed change with the other model family: `codex review` or Claude's `/code-review` |
+| [`slopcouncil`](skills/slopcouncil/) | Consulting multiple models across local harnesses (`claude`, `codex`, `agy`, `grok`, or custom CLIs in `slopcouncil.yaml`) on ideas, plans, research, or reviews (manual only) |
 | [`slopcourier`](skills/slopcourier/) | Delivering verified work as a change request and seeing it through review, CI, merge, and the runs the merge starts |
 | [`slopflow`](skills/slopflow/) | Running a backlog as epics and parallel agent lanes: grooming, kickoff, briefs, status boards, holds, and close-out |
 | [`sync-howdy-skill`](skills/sync-howdy-skill/) | Building and maintaining a private attention brief from the sources on this machine |

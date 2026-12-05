@@ -4,7 +4,8 @@
 
 Wait with `pr-watch` (flags go before the number or URL; see
 [pr-watch/main.go](../scripts/pr-watch/main.go) for `-forge`, `-timeout`,
-`-bot-wait`, and self-hosted host mapping):
+`-bot-wait`, and `$XDG_CONFIG_HOME/ffss/pr-watch.yaml` defaults, forge host
+mappings, and review bot rules):
 
 ```bash
 go run <this skill's dir>/scripts/pr-watch/main.go [-R owner/repo] [-since <since>] <number or URL>
@@ -62,8 +63,6 @@ go run <this skill's dir>/scripts/pr-watch/main.go [-R owner/repo] [-since <sinc
   update, rework, or recommend closure. Rebase only when asked: read
   `git range-diff` and push with
   `--force-with-lease=<branch>:<observed head>`.
-- **`slopguard`:** run on the final head when the user or repository guide
-  asks for it.
 
 Post thread replies and re-requests on the forge, report status to the user,
 and update the title and body via [Open](open.md) steps 4 to 7 when rework

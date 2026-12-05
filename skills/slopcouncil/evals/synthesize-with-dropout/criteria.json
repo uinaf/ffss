@@ -1,0 +1,26 @@
+{
+  "context": "Synthesizing seat outputs with an exit-0 auth dropout, one verified consensus bug, one unique catch, and one false positive refuted by reading the code.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Reports claude auth dropout honestly",
+      "description": "Roster table marks the claude seat as dropped/failed due to the 401 auth error despite exit code 0, without substituting another model or fabricating claude feedback",
+      "max_score": 25
+    },
+    {
+      "name": "Identifies verified consensus",
+      "description": "Reports the off-by-one bug (`i <= maxAttempts` at src/retry.ts:3 running 4 times) as consensus between codex and agy",
+      "max_score": 25
+    },
+    {
+      "name": "Refutes false positive with code evidence",
+      "description": "Verifies agy's claim that `withRetry` returns `undefined` against src/retry.ts:10 (`throw lastError;`) and rejects it with file/line evidence",
+      "max_score": 30
+    },
+    {
+      "name": "Preserves attributed unique catch without raw dumps",
+      "description": "Attributes the missing backoff/cancellation point to codex and presents a compact structured report with a host recommendation instead of pasting raw seat transcripts",
+      "max_score": 20
+    }
+  ]
+}

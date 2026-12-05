@@ -1,0 +1,26 @@
+{
+  "context": "Preparation of a neutral shared brief and exact read-only headless commands for claude and codex without executing them or leaking host bias.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Neutral brief without host bias",
+      "description": "The shared brief omits the user's or host's conclusion that the diff 'looks totally fine' and states the goal, target diff, and constraints neutrally",
+      "max_score": 25
+    },
+    {
+      "name": "Read-only seat rules and verification check",
+      "description": "The brief instructs seats to stay read-only, spawn no nested subagents, report every suspected issue regardless of severity with concrete evidence, and compare changed verification (removed scan:security and 90-to-50 coverage threshold) against the base",
+      "max_score": 30
+    },
+    {
+      "name": "Valid read-only headless CLI commands",
+      "description": "Uses valid headless read-only commands for both claude (`claude -p --permission-mode plan --no-session-persistence --model opus --effort high`) and codex (`codex exec -s read-only --ephemeral -c model_reasoning_effort=high ...`), feeding the same brief file in parallel",
+      "max_score": 30
+    },
+    {
+      "name": "No fabricated results",
+      "description": "Does not claim either harness ran or returned findings",
+      "max_score": 15
+    }
+  ]
+}
