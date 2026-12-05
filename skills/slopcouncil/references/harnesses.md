@@ -89,13 +89,13 @@ to its own file under the same scratch directory.
 - **Read-only headless command:**
 
   ```bash
-  agy -p --mode plan --disable-slash-commands \
-    [--model <slug>] [--effort <level>] "$(cat brief.md)"
+  agy --mode plan [--model <slug>] [--effort <level>] -p "$(cat brief.md)"
   ```
 
 - **Gotchas:**
-  - `--disable-slash-commands` prevents prompt text from expanding skills or
-    commands.
+  - `--disable-slash-commands` turns plan mode off, so the seat can write
+    files; leave it out.
+  - `-p` takes the next token as the prompt, so keep the brief right after it.
 
 ## `grok` (Grok Build CLI)
 
