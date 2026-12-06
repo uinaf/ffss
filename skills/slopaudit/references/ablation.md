@@ -1,7 +1,7 @@
 # Instruction ablation
 
-Run after static claim triage (Lane 6) and log checks leave a disputed or heavy
-set of instructions, repo docs, or skills.
+Run after static claim triage (the Setup lane) and log checks leave a
+disputed or heavy set of instructions, repo docs, or skills.
 
 ## Pre-register
 
