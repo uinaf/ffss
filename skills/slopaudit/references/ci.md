@@ -17,12 +17,14 @@ Window: the last 14 days or 100 merges, whichever is larger.
    groups, rulesets and required checks, and the dependency-bot config with
    every preset it extends. List what only the default-branch run does: cache
    writes, release and delivery gates that read its result.
-2. **Pull.** Merged PRs with their files; runs of the CI workflow with event,
-   head, tree, and actor; jobs per run with start, end, and conclusion.
+2. **Pull.** Every PR with a run in the window (merged, open, or closed
+   unmerged) with its files; runs of the CI workflow with event, head, base,
+   tree, and actor; jobs per run with start, end, and conclusion.
 3. **Bucket.** Place every heavy-runner minute in one bucket:
    - PR runs on a head a later push or rebase replaced, by actor: person,
      agent, dependency bot;
    - PR runs on the head that merged;
+   - PR runs on the latest head of a PR that is open or closed unmerged;
    - default-branch runs, split by a tree that already passed on its PR and a
      tree that did not.
 
@@ -30,7 +32,9 @@ Window: the last 14 days or 100 merges, whichever is larger.
    classified with the repo's own filter.
 4. **Rank causes by minutes.** Name the file or setting behind each: bot
    rebase and grouping policy, duplicate trigger, filter gap, a file that
-   mixes inputs of several lanes, merges before checks finish.
+   mixes inputs of several lanes, merges before checks finish. Call a
+   replaced head a rebase only when its base moved and its change did not;
+   otherwise report the cause as unconfirmed.
 5. **Check the unsafe direction.** For each path a filter excludes, confirm
    no lane's entry script reads it, and that a test bound to one OS still
    runs on that OS when edited alone.
