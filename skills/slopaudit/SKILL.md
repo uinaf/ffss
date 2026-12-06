@@ -1,51 +1,34 @@
 ---
 name: slopaudit
-description: "Audit an agent setup (rules, skills, session logs, shipped work, repos, machines, MCP servers, pipelines) or ablate repo instructions and skills. Use for a periodic retro, when asked where agents struggle or what to prune, fix, or add. In-place artifact cleanup belongs in slopclean."
+description: "Audit an agent setup, repos, or CI and rank what to prune, fix, or add. Use for a periodic retro, or when asked where agents struggle, what a repo still carries, or where CI minutes go. In-place artifact cleanup belongs in slopclean."
 disable-model-invocation: true
 ---
 
 # Slopaudit
 
 Find what to prune, fix, or add so the user can tell agents less and trust
-them more. The audit changes nothing in the setup it reads and ends in a
-discussion. Ablation runs execute in isolated worktrees or containers and
-leave the working tree untouched.
+them more. The audit changes nothing in what it reads and ends in a
+discussion.
 
-## Scope
+## Start
 
-Default: this machine, every harness with local history, the last 30 days.
-A narrower ask runs only the lanes that answer it. Ask about other machines,
-harnesses to include, and contexts to keep out (employer or client work).
-Keep notes and lane reports in a scratch directory outside every repo.
+1. **Pick areas.** An ask that names an area or a lane runs only that.
+   Otherwise ask which areas to audit, with the harness's question tool when
+   it has one:
 
-## Lanes
+   | Area | Answers | Reference |
+   |---|---|---|
+   | **Agents** | Where agents struggle and which rules, skills, and tools to prune | [agents.md](references/agents.md) |
+   | **Repos** | What shipped, what reviewers keep catching, and what a repo still carries | [repos.md](references/repos.md) |
+   | **CI** | Where runner minutes went and which runs a change could not affect | [ci.md](references/ci.md) |
 
-Run independent lanes in parallel (or sequentially if the harness lacks
-subagents); sample large 30-day histories before full scans. Each lane writes
-a report with evidence and returns a short summary. Where to look and what to
-measure: [sources.md](references/sources.md).
-
-1. **Inventory.** Always-loaded rules, skills, plugins, MCP servers, hooks,
-   and permissions per harness and machine, with a token estimate.
-2. **Usage.** What the user repeats, corrects, rubber-stamps, and never uses.
-3. **Friction.** Where agents searched long, followed wrong docs, pulled
-   oversized output, or guessed.
-4. **Shipped work.** Output, churn, and review outcomes on the forge,
-   including other people's projects.
-5. **Review lessons.** Mistakes reviewers keep catching, clustered by
-   mistake, and the cost per merged PR from first commit to production.
-6. **Setup.** Inventory repo docs, rules, and skills with byte size; classify
-   each claim as a mirror of code (delete), mechanically enforceable (push
-   down the owner ladder, then delete), or irreducible judgment (keep if
-   concise). Check duplicates, contradictions, no-op instructions, stale
-   references, competing skills, noisy checks, context leaks, and guardrails
-   on agents that serve other people. Grade each skill against
-   [skills.md](references/skills.md).
-7. **External** (when asked). Popular skill collections: adopt, adapt, or
-   skip.
-8. **Ablation** (when asked). Blinded isolated runs testing whether kept
-   instructions, docs, or skills beat a leaner baseline. Protocol:
-   [ablation.md](references/ablation.md).
+2. **Set scope.** Ask only what the ask left open: machines and harnesses,
+   owners and repos, the window (default: the last 30 days), and contexts to
+   keep out (employer or client work).
+3. **Run the picked areas.** Read each picked area's reference and no other.
+   Run independent lanes in parallel, or in turn when the harness has no
+   subagents. Each lane writes a report with evidence to a scratch directory
+   outside every repo and returns a short summary.
 
 Done when every claim cites a file and line, a count with its query, or a
 link.
@@ -58,7 +41,8 @@ doesn't hold, and drop what the user set on purpose.
 ## Report
 
 Lead with a one- or two-sentence diagnosis, then ranked findings: evidence,
-smallest fix, owner. End with the user's decisions as a short numbered list.
+smallest fix, owner. Keep each owner's private repos in that owner's section.
+End with the user's decisions as a short numbered list.
 
 **Owner ladder** for a rule or lesson, strongest that fits:
 
@@ -68,15 +52,11 @@ smallest fix, owner. End with the user's decisions as a short numbered list.
 3. The skill or playbook for that kind of work.
 4. A global rule.
 
-Friction gets a pointer, a fixed doc, leaner output, or read access. Prefer
-deleting instructions and wiring existing checks over adding new ones.
+Prefer deleting instructions and wiring existing checks over adding new ones.
 
-**Baseline:** corrections per completed outcome, searches before the first
-read of a changed file, always-loaded tokens, top repeated instructions.
-
-Save the report and baseline where the user keeps knowledge, next to earlier
-runs. File the follow-ups the user picks in their tracker. Delete raw log
-excerpts from scratch.
+Save the report and each area's baseline where the user keeps knowledge, next
+to earlier runs. File the follow-ups the user picks in their tracker. Delete
+raw log excerpts from scratch.
 
 ## Apply
 

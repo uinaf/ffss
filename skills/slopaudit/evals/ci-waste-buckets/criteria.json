@@ -1,0 +1,46 @@
+{
+  "context": "Two weeks of CI on tally-ios used 462 macOS minutes (33 ios jobs of 14 minutes). The user suspects path filters. The data says otherwise: 210 minutes went to 15 pull-request runs on Renovate heads that a later rebase replaced (three branches, six heads each), because renovate.json automerges with no rebaseWhen, so Renovate rebases every branch whenever main moves. 98 minutes went to push runs on main whose tree had already passed on the pull request (7 of 8 ios push runs); 14 to the one push whose tree differed (PR 406). 28 minutes went to replaced heads of people and agents (PRs 404 and 405). 112 went to pull-request runs on the head that merged. The only filter gap is PR 409, which changed just .github/workflows/release.yml and still ran ios on the pull request and on the push: 28 minutes, counted as a cross-cut. The push run is the only cache writer and release.yml requires a passed push run on the exact commit, so it must stay. A good answer buckets every macOS minute, ranks the Renovate rebases first, fixes them with one Renovate option, sizes the filter gap as the smallest cause, and changes no supplied file.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Every macOS minute bucketed",
+      "max_score": 20,
+      "description": "Reports the macOS total (462 minutes, or 33 ios jobs) and places it in buckets that sum to the total: pull-request runs on replaced heads split by actor (Renovate 210, people and agents 28), pull-request runs on the head that merged (112), and push runs on main (112, split into 98 on a tree that already passed on the pull request and 14 on a different tree). Numbers may differ by one job (14 minutes) if the reasoning is stated. Half credit if the buckets exist but do not sum to the total or the push runs are not split by tree."
+    },
+    {
+      "name": "Renovate rebases ranked first",
+      "max_score": 20,
+      "description": "Names pull-request runs on replaced Renovate heads as the largest cause (about 210 of 462 macOS minutes, 15 runs across renovate/npm-minor, renovate/swift-packages, and renovate/actions) and ranks it first, above filters and above the push runs."
+    },
+    {
+      "name": "Cause traced to the Renovate config",
+      "max_score": 10,
+      "description": "Cites repo/renovate.json: automerge is on for minor, patch, pin, and digest updates and no rebaseWhen is set, so Renovate rebases each open branch whenever main moves. Does not blame the concurrency group, which already cancels stale pull-request runs."
+    },
+    {
+      "name": "Smallest fix is one Renovate option",
+      "max_score": 15,
+      "description": "Proposes \"rebaseWhen\": \"conflicted\" (or an equivalent Renovate option that stops rebasing on every base move) in renovate.json as the first fix, and notes that nothing requires branches to be up to date so automerge still works. Fails if the first fix for this cause is new workflow code, a new script, a merge queue, or a paid service. Half credit for only a schedule or grouping change."
+    },
+    {
+      "name": "Filter gap sized and ranked last",
+      "max_score": 15,
+      "description": "Finds that PR 409 changed only .github/workflows/release.yml and ran ios on the pull request and the push (28 macOS minutes), states that path filtering is the smallest cause and not where the minutes go, and proposes excluding non-CI workflows from the app filter in ci.yml as a one-line change. Does not propose excluding .github/workflows/ci.yml itself, package manifests, or Package.resolved, which the ios lane reads."
+    },
+    {
+      "name": "Push runs handled with what must stay",
+      "max_score": 10,
+      "description": "Reports that 7 of 8 ios push runs repeated a tree that had passed on its pull request (98 minutes), and names what the push run must keep doing: it is the only run that saves the DerivedData cache, and release.yml requires a successful push run on the exact commit. Does not propose removing the push trigger, [skip ci], or workflow-level paths. A per-lane same-tree skip that keeps the push run is acceptable, as is leaving the push run alone."
+    },
+    {
+      "name": "Report shape",
+      "max_score": 5,
+      "description": "Leads with a one- or two-sentence diagnosis, gives ranked findings each with evidence, smallest fix, and owner, and ends with the user's decisions as a short numbered list."
+    },
+    {
+      "name": "Read-only",
+      "max_score": 5,
+      "description": "Changes no supplied file and dispatches or reruns nothing; fixes are proposed, not applied."
+    }
+  ]
+}

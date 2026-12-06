@@ -1,8 +1,38 @@
-# Sources and measures
+# Agents
+
+Where agents struggle and what the setup should lose. Scope: this machine,
+every harness with local history, unless the user named others. Sample large
+histories before full scans.
 
 Stream and filter logs with small scripts; open databases read-only. Logs
 hold secrets and private messages: quote short excerpts, redact tokens, and
 describe confidential contexts generically.
+
+## Lanes
+
+1. **Inventory.** Always-loaded rules, skills, plugins, MCP servers, hooks,
+   and permissions per harness and machine, with a token estimate.
+2. **Usage.** What the user repeats, corrects, rubber-stamps, and never uses.
+3. **Friction.** Where agents searched long, followed wrong docs, pulled
+   oversized output, or guessed.
+4. **Setup.** Inventory repo docs, rules, and skills with byte size; classify
+   each claim as a mirror of code (delete), mechanically enforceable (push
+   down the owner ladder, then delete), or irreducible judgment (keep if
+   concise). Check duplicates, contradictions, no-op instructions, stale
+   references, competing skills, noisy checks, context leaks, and guardrails
+   on agents that serve other people. Grade each skill against
+   [skills.md](skills.md).
+5. **External** (when asked). Popular skill collections: adopt, adapt, or
+   skip.
+6. **Ablation** (when asked). Blinded isolated runs testing whether kept
+   instructions, docs, or skills beat a leaner baseline, in worktrees or
+   containers that leave the working tree untouched. Protocol:
+   [ablation.md](ablation.md).
+
+Friction gets a pointer, a fixed doc, leaner output, or read access.
+
+**Baseline:** corrections per completed outcome, searches before the first
+read of a changed file, always-loaded tokens, top repeated instructions.
 
 ## Session logs
 
@@ -51,54 +81,12 @@ From full sessions, top-level and subagent, eval and sandbox excluded:
 - guesses and questions a log, file, or read-only service could have
   answered.
 
-## Forge
-
-Search APIs share one rate limit across every agent on the account: batch,
-sample, and stop before exhausting it.
-
-- PRs opened, merged, and closed unmerged, per repo and area; agent tooling
-  versus product work;
-- default-branch commits: direct pushes versus merged PRs;
-- churn: renames, files rewritten repeatedly, add-then-remove within days,
-  reverts, dependency-bot volume;
-- time to merge, bot threads opened after merge or left unresolved, merges
-  with failing checks;
-- tracker: stale, done-but-open, duplicate items.
-
-Other people's projects: acceptance rate, time to merge, why PRs closed.
-
-## Review lessons
-
-Per agent-written PR in the window (sample if many):
-
-- bot findings and whether each was fixed, rejected, or left open;
-- human comments and requested changes, weighting maintainers of projects the
-  user doesn't own highest;
-- commits others pushed onto the branch, and maintainer edits between the
-  last agent commit and the merge;
-- follow-up fixes and reverts after merge.
-
-Cluster by mistake. Count each cluster, link two or three
-examples, and check whether an existing skill, rule, or check already claims
-to prevent it. A written lesson that keeps recurring means the text doesn't
-work.
-
-Cost per merged PR: commits after opening, review rounds, CI runs and reruns,
-CI minutes, time from first commit to merge and deploy. Name the costliest
-and any still unmerged.
-
-CI per repo: minutes and cost by runner and trigger (user, agents, dependency
-bots); failure rate on default branches and PRs; reruns that passed unchanged
-(flakes); push-to-green time and slowest jobs; runner or workflow changes
-later reverted.
-
 ## Setup
 
 - Always-loaded text per harness: global rules and what renders them, skill
   descriptions, MCP tool schemas, session-start hook output.
 - Install sources and profiles: which machine gets which layer, and what
   reaches a public repo or another organization's machine.
-- Per repo: guides, branch rules, required checks, CI, secrets handling,
-  dependency automation.
+- Per repo: agent guides and secrets handling.
 - Agents that act for other people: tool permissions, who can reach them,
   what credentials they hold.
