@@ -20,13 +20,12 @@ roster:
     effort: high
   - harness: agy
     model: gemini-4-neon-xhigh
-  - harness: grok
-    model: grok-4.7
-    effort: high
+  - harness: opencode
+    model: ollama-cloud/deepseek-v4-pro
 ```
 
 - `harnesses:` is optional; built-in harnesses (`claude`, `codex`, `agy`,
-  `grok`) work without entries. Each custom entry defines a read-only headless
+  `opencode`) work without entries. Each custom entry defines a read-only headless
   `command` (`{brief}` is the brief file path; omit optional `[...]` segments
   when `model` or `effort` is unset) and an optional `models` discovery command.
 - `roster:` holds saved seats. Omit `model` for a harness default, and omit
@@ -38,10 +37,12 @@ Detect installed built-in CLIs and any CLI named under `harnesses:` in
 `slopcouncil.yaml` before interviewing:
 
 ```bash
-for cli in claude codex agy grok; do
+for cli in claude codex agy; do
   command -v "$cli" >/dev/null && echo "$cli"
 done
 ```
+
+For [OpenCode](#opencode-opencode-v2), also check the CLI aliases and Rune bundle below.
 
 Write the shared neutral brief once (for example `/tmp/slopcouncil-<slug>/brief.md`)
 and run each chosen seat in parallel, redirecting each seat's stdout and stderr
@@ -97,19 +98,36 @@ to its own file under the same scratch directory.
     files; leave it out.
   - `-p` takes the next token as the prompt, so keep the brief right after it.
 
-## `grok` (Grok Build CLI)
+## `opencode` (OpenCode V2)
 
-- **Models:** run `grok models` to list the default and available model slugs.
-  Depending on login, `grok` may expose models from multiple providers.
-- **Effort:** `--reasoning-effort <level>` (alias `--effort`).
-- **Read-only headless command:**
+Resolve the CLI once. Use the same executable for discovery and the run:
 
-  ```bash
-  grok --permission-mode plan --no-memory --no-subagents \
-    --output-format plain [-m <model>] [--reasoning-effort <level>] \
-    --prompt-file brief.md
-  ```
+```sh
+oc=$(command -v opencode || command -v opencode-cli || true)
+if [ -z "$oc" ]; then
+  for app in /Applications "$HOME/Applications"; do
+    bin="$app/OpenCode (Rune).app/Contents/Resources/opencode-cli"
+    if [ -x "$bin" ]; then oc=$bin; break; fi
+  done
+fi
+if [ -n "$oc" ]; then "$oc" models; fi
+```
 
-- **Gotchas:**
-  - `--prompt-file <path>` runs a single turn directly from the brief file;
-    omit `-p` when using it.
+An empty `oc` means unavailable. Check `"$oc" run --help` for
+`--standalone`, `--archived` and `--agent`. Use the listed `provider/model`
+as `model`. Append `#variant` only for a supported effort. Omit `-m "$model"`
+for the configured default.
+
+Include the relevant source excerpts and line numbers in the shared brief
+before launching any seats. The OpenCode seat works from that evidence
+alone. Run from the brief directory with an absolute CLI path:
+
+```sh
+seat=$(mktemp -d) || exit 1
+printf '%s\n' '{"agents":{"council":{"mode":"primary","permissions":[{"action":"*","resource":"*","effect":"deny"}]}}}' > "$seat/opencode.json" || exit 1
+(cd "$seat" && "$oc" run --standalone --archived --agent council \
+  -m "$model") < brief.md > seat-opencode.md
+```
+
+Treat an unknown agent, fallback to another agent, or empty answer as a
+dropout. Keep the deny rule in the fresh scratch directory.

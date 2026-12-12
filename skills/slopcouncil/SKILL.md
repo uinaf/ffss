@@ -1,6 +1,6 @@
 ---
 name: slopcouncil
-description: "Consult multiple models across local agent harnesses (claude, codex, agy, grok, or custom CLIs configured in slopcouncil.yaml) in parallel on an idea, plan, research question, or review."
+description: "Consult multiple models across local agent harnesses (claude, codex, agy, opencode, or custom CLIs configured in slopcouncil.yaml) in parallel on an idea, plan, research question, or review."
 disable-model-invocation: true
 ---
 
@@ -14,8 +14,8 @@ their claims against real evidence, and synthesize consensus and dissent.
 1. **Interview the roster.**
    Read `$XDG_CONFIG_HOME/ffss/slopcouncil.yaml` (else
    `~/.config/ffss/slopcouncil.yaml`) if present for saved `roster:` and any
-   custom `harnesses:` definitions, then probe built-in and configured CLIs on
-   `PATH` and their live models ([harnesses.md](references/harnesses.md)).
+   custom `harnesses:` definitions, then probe built-in and configured CLIs, including
+   the Rune bundle, and their live models ([harnesses.md](references/harnesses.md)).
    - If the user already named exact seats (harness, model, optional effort),
      confirm those CLIs exist and proceed. Report any missing or unavailable
      seat as a blocker; never substitute silently.
