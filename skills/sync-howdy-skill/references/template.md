@@ -8,7 +8,9 @@ Write `<skills>/howdy/SKILL.md` with these sections:
   `agents/openai.yaml` with `policy.allow_implicit_invocation: false`).
 - **Sources:** one table row per source with the exact read-only command or
   MCP tool and its filters. A source failing at run time becomes one line in
-  the brief, and the sweep continues.
+  the brief, and the sweep continues. If fleet health is a chosen source,
+  link its read-only health section. Surface actionable failures once; leave
+  maintenance to the operator.
 - **Brief:** lead with the count that needs the user, then:
   1. **Needs you:** the user's own definition from the interview.
   2. **This week:** dated items and replies due in 7 days.

@@ -27,7 +27,9 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
 
 Runs `fleet maintain`, one section per step:
 
-1. **Health:** every host up, reachable, and free of alerts.
+1. **Health:** every host up, reachable, and free of alerts. Reuse the host’s
+   read-only diagnostics by reference. Keep unverified checks separate from
+   failures. A brief can read this section without waking hosts or applying fixes.
 2. **Drift:** config and toolchains against what the user declared.
 3. **Updates:** apply only what interrupts nobody; list the rest.
 4. **Disk:** hosts past a threshold; delete only stale, regenerable caches.

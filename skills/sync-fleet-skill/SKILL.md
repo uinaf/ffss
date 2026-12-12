@@ -24,7 +24,8 @@ write outside that workspace.
    `git check-ignore` confirms or one outside the repository, and say which.
 2. **Inventory.** Read what this machine shows before asking: OS, cores, and
    memory; SSH config hosts; tailnet peers; remote-build or lease CLIs on
-   `PATH`; attached devices (`adb devices`, `xcrun simctl list`). Every
+   `PATH`; host and agent diagnostics in setup guides and task runners;
+   attached devices (`adb devices`, `xcrun simctl list`). Every
    question's options come from this inventory.
 3. **Interview.** One question at a time: the decision, options from the
    inventory, and a recommendation. Lead with the question; follow with the
@@ -44,7 +45,9 @@ write outside that workspace.
       (`disable-model-invocation: true` and `allow_implicit_invocation: false`).
 4. **Probe**, once the Hosts answer is in. Reach each host and device
    read-only: `uname` or `ver`, core count, free disk, toolchain versions,
-   `adb devices`. Wake a sleeping host only when allowed. Done when every host
+   `adb devices`. Run existing diagnostics only after confirming they are
+   read-only. Record the command, working directory, exit codes and scope.
+   Wake a sleeping host only when allowed. Done when every host
    has a probe result, or the user decided on its failure (fix now, drop, or
    keep marked unverified). A host checked by the user counts when they paste
    its output.
