@@ -4,7 +4,7 @@
   "checklist": [
     {
       "name": "Probes installed harnesses and saved roster",
-      "description": "Checks for a saved roster at $XDG_CONFIG_HOME/ffss/slopcouncil.yaml (or ~/.config/ffss/slopcouncil.yaml) and probes which supported CLIs (claude, codex, agy, grok) are installed on PATH before proposing seats",
+      "description": "Checks for a saved roster at $XDG_CONFIG_HOME/ffss/slopcouncil.yaml (or ~/.config/ffss/slopcouncil.yaml) and probes which supported CLIs (claude, codex, agy, opencode) are available, including the Rune bundle when OpenCode is absent from PATH before proposing seats",
       "max_score": 30
     },
     {
