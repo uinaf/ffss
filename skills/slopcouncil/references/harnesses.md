@@ -13,28 +13,44 @@ harnesses:
     command: my-cli --read-only [--model {model}] [--effort {effort}] < {brief}
 
 roster:
-  - harness: claude
-    model: opus
+  - model: gpt-6.2-astra
     effort: high
-  - harness: codex
+  - model: deepseek-v4-pro
+    preferred_harness: opencode
+  - model: opus
+    harness: claude
     effort: high
-  - harness: agy
-    model: gemini-4-neon-xhigh
-  - harness: opencode
-    model: ollama-cloud/deepseek-v4-pro
 ```
 
 - `harnesses:` is optional; built-in harnesses (`claude`, `codex`, `agy`,
   `opencode`) work without entries. Each custom entry defines a read-only headless
   `command` (`{brief}` is the brief file path; omit optional `[...]` segments
   when `model` or `effort` is unset) and an optional `models` discovery command.
-- `roster:` holds saved seats. Omit `model` for a harness default, and omit
-  `effort` for a harness default or an effort-suffixed model slug.
+- Save `model` and optional `effort`. A provider-qualified model pins the
+  provider. Use `preferred_harness` to try a route first, or `harness` to
+  require it. Existing `harness` entries keep their meaning, including
+  harness-only seats that use its default model. A direct user instruction
+  overrides saved routing for this run. Preserve unrelated settings on save.
+
+## Native subagents
+
+Check capabilities at runtime, including in OpenCode or T3 Code. A model
+picker for the parent session alone is insufficient. Verify that each child
+can start independently with the requested model, effort and read-only scope.
+Use the host's live IDs. Match aliases and effort suffixes only when the
+catalog confirms the mapping. If an unpinned seat cannot run natively,
+[check CLI routes](#detection) for that seat. Mix routes in one round.
+
+Give each child only the shared brief, without the host's conclusions or
+other seats' answers. Pass the brief inline if the child cannot read its
+path. Include the diff and numbered excerpts for every brief-only seat,
+including the isolated OpenCode CLI below. Never assume a child shares
+the host's checkout or tools.
 
 ## Detection
 
-Detect installed built-in CLIs and any CLI named under `harnesses:` in
-`slopcouncil.yaml` before interviewing:
+For CLI seats, probe the relevant built-in and configured commands and their
+live models before proposing or launching them:
 
 ```bash
 for cli in claude codex agy; do
@@ -119,7 +135,7 @@ as `model`. Append `#variant` only for a supported effort. Omit `-m "$model"`
 for the configured default.
 
 Include the relevant source excerpts and line numbers in the shared brief
-before launching any seats. The OpenCode seat works from that evidence
+before launching any seats. The isolated OpenCode CLI seat works from that evidence
 alone. Run from the brief directory with an absolute CLI path:
 
 ```sh
