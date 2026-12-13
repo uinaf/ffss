@@ -6,8 +6,8 @@ disable-model-invocation: true
 
 # Sync howdy skill
 
-Write a `howdy` skill for one user on one machine from sources this machine
-can reach. The generated skill holds the user's accounts and projects, so it
+Write a `howdy` skill for one user across their authorized environments.
+The generated skill holds the user's accounts and projects, so it
 lives only in their workspace. This skill stays generic; so does anything you
 write outside that workspace.
 
@@ -26,7 +26,9 @@ write outside that workspace.
 2. **Inventory.** Read what the machine and workspace show before asking:
    project or repo list, configured MCP servers (`.mcp.json`, harness MCP
    list), and CLIs on `PATH` (`gh`, `glab`, `jira`, `gog`, mail and calendar
-   tools). Every question's options come from this inventory.
+   tools). Include existing runbooks, schedules, knowledge stores and memory
+   controls. Keep private identifiers out of public files. Use only inventory
+   options in the interview.
 3. **Interview.** One question at a time: the decision, options from the
    inventory, and a recommendation. Ask the first now and hold the rest until
    answered; write no skill on guessed sources. Skip what the inventory
@@ -38,8 +40,12 @@ write outside that workspace.
    5. "Needs me": what makes an item the user's move (review requested by
       name, own red CI, ticket state, unanswered DM, event today).
    6. Knowledge: where docs and decisions live.
-   7. Lanes: whether the user runs parallel agent lanes on epics.
-   8. Invocation: invoke-only (recommended, `disable-model-invocation: true`
+   7. Routines, if shared: authorized sources per task, delivery, and which
+      schedule, if any, may write. Default to read-only.
+   8. Knowledge checks: scope, cadence and cleanup authority. Default to
+      reporting drift and asking before edits.
+   9. Lanes: whether the user runs parallel agent lanes on epics.
+   10. Invocation: invoke-only (recommended, `disable-model-invocation: true`
       and `allow_implicit_invocation: false`) or auto-invoked on matching
       prompts.
 4. **Probe.** Run one read-only call per source (search or list) and record
@@ -54,14 +60,20 @@ write outside that workspace.
 ## Update
 
 1. Read the generated skill, then redo Inventory and Probe for every source,
-   including ones nobody complained about.
+   including ones nobody complained about. Check each authorized context
+   separately. A missing tool here does not retire another context's source.
+   Check existing routines and knowledge branches against the
+   [template](references/template.md). Preserve narrower permissions.
 2. Classify each difference as **drift**:
    - dead source: auth expired, MCP server or CLI gone;
    - renamed tool, flag, owner, or repo;
    - scope change: repo or project added or archived in the workspace list;
-   - new source on the machine the skill omits.
+   - new source on the machine the skill omits;
+   - duplicated prompts, changed ownership or a missing audit boundary.
 3. Fix mechanical drift in place (renames, scope changes) while keeping the
-   user's own edits. Take a dead or new source to the user as one
+   user's own edits. Route shared routines to one implementation. Ask before
+   changing schedules, source permissions or cleanup authority.
+   Take a dead or new source to the user as one
    [Interview](#write) question each; until answered, mark the row
    unavailable.
 4. **Report** one line per drift: what changed and what you did. Done when
