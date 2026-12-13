@@ -1,6 +1,6 @@
 ---
 name: slopaudit
-description: "Audit an agent setup, repos, or CI and rank what to prune, fix, or add. Use for a periodic retro, or when asked where agents struggle, what a repo still carries, or where CI minutes go. In-place artifact cleanup belongs in slopclean."
+description: "Audit agent friction, repository maintenance and CI waste. Rank what to change."
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: sync-fleet-skill
-description: "Write or update a private `fleet` skill: routing builds, tests, untrusted code, and device runs across one user's machines, plus maintenance. Use to create or fix the fleet skill when hosts change or drift. Routing jobs belongs to the generated `fleet` skill."
+description: "Create or update a private fleet skill for machine routing and maintenance."
 disable-model-invocation: true
 ---
 
