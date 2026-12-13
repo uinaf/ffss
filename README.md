@@ -6,6 +6,38 @@
 agent finishes the job.
 Ships slop; checks receipts.
 
+## Installation
+
+Choose your client.
+
+**Claude Code**
+
+```text
+/plugin marketplace add uinaf/ffss
+/plugin install ffss@ffss
+```
+
+**Codex CLI**
+
+```sh
+codex plugin marketplace add uinaf/ffss
+codex plugin add ffss@ffss
+```
+
+**Cursor CLI**
+
+```sh
+cursor-agent plugin marketplace add https://github.com/uinaf/ffss
+```
+
+Then install ffss through `/plugins`.
+
+**Grok CLI**
+
+```sh
+grok plugin install uinaf/ffss --trust
+```
+
 ## Skills
 
 Only `slopcourier` activates automatically. Invoke the others by name.
@@ -21,26 +53,6 @@ Only `slopcourier` activates automatically. Invoke the others by name.
 | [`slopclean`](skills/slopclean/) | Removing AI tells from prose, code, and tests; pruning low-value tests; cleaning drifted docs and agent guides |
 | [`slopaudit`](skills/slopaudit/) | Auditing an agent setup, repos, or CI to decide what to prune, fix, or add; ablating repo instructions |
 | [`slopskills`](skills/slopskills/) | Selecting and installing repo-local stack skills and lint plugins |
-
-## Installation
-
-Add this repository's marketplace:
-
-```text
-# Claude Code
-/plugin marketplace add uinaf/ffss
-/plugin install ffss@ffss
-
-# Codex CLI
-codex plugin marketplace add uinaf/ffss
-codex plugin add ffss@ffss
-
-# Cursor CLI (then install through /plugins)
-cursor-agent plugin marketplace add https://github.com/uinaf/ffss
-
-# Grok CLI
-grok plugin install uinaf/ffss --trust
-```
 
 ## License
 
