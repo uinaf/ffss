@@ -8,13 +8,10 @@ dir holding `skills/`.
 
 - `name` is concrete and easy to say out loud. `helper`, `tools`, and `utils`
   are discovery smells.
-- `description` is third person and says what the skill does and when to use
-  it. It is always loaded: front-load the concrete action or domain that
-  should activate it.
-- One trigger per materially distinct request branch. Collapse synonyms that
-  rename one branch.
-- State the main overlap boundary. Name another skill only when it ships in
-  this plugin or one this plugin depends on.
+- For manual skills (`disable-model-invocation: true`), check that the
+  description helps a person choose the skill. A one-line summary suffices.
+- For automatic discovery, front-load the action or domain. Give each distinct
+  branch one trigger and state the nearest overlap boundary.
 
 ## Body shape
 
@@ -39,8 +36,9 @@ dir holding `skills/`.
   project's primary language.
 - Executable code another project maintains: link the exact public artifact
   and the contract it demonstrates.
-- A plugin stays independently usable: its skills link and invoke each
-  other and the skills of a plugin it depends on.
+- Follow cross-skill instructions from the installed layout. Invoke only
+  discoverable skills. For manual skills, link to the needed file directly.
+  Check that it ships with this plugin or a declared dependency.
 
 ## Grade
 

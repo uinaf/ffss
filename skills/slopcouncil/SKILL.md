@@ -35,6 +35,9 @@ their claims against real evidence, and synthesize consensus and dissent.
    targets fail up front. Write one shared brief file (for example under
    `/tmp/slopcouncil-<slug>/brief.md`) containing:
    - The question, plan, research topic, or exact git diff command and base.
+   - For OpenCode or any seat without checkout access, include the relevant
+     diff and source excerpts in the brief. Check [seat access](references/harnesses.md)
+     before launch. A command alone gives these seats nothing to inspect.
    - Objective, constraints, and non-goals, stated neutrally without your own
      conclusion or preferred answer.
    - Seat rules: read-only, edit no files, spawn no nested subagents, cite
