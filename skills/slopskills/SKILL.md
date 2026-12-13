@@ -1,6 +1,6 @@
 ---
 name: slopskills
-description: "Pick and install repo-local stack skills and lint plugins. Use when setting up a repo, checking skill coverage, or starting work that lacks stack guidance. Writing private workspace or verify skills belongs in sync-howdy-skill, sync-fleet-skill, or sync-verify-skill."
+description: "Choose and install stack-specific skills and lint plugins in a repository."
 disable-model-invocation: true
 ---
 
@@ -29,6 +29,10 @@ repository.
    Examples and migration: [installation.md](references/installation.md).
 5. **Point to them.** Add short task-to-skill pointers to the agent guide
    ("SwiftUI views: swiftui-expert-skill"). Leave skill bodies alone.
+   For Vitest 5.1+ repos, check the installed runner supports `--since-last-run`
+   before suggesting it for iteration (`vp test run` or `vitest run`). Finish
+   with the full suite: module tracking misses file reads, templates and
+   spawned binaries.
 6. **Verify** names, source records, paths, and referenced files. Check
    each skill's `description` triggers against one task that should load it
    and one that shouldn't (or run `skillcheck` when available), and say which

@@ -1,6 +1,6 @@
 ---
 name: slopcourier
-description: "Open, update, and babysit a PR or MR until ready, then watch post-merge, direct-push, or dispatched runs. Use before any `gh pr create`, `gh pr edit`, `glab mr create`, `glab mr update`, or PR/MR title or body edit, and to ship a PR. Multi-epic backlogs belong in slopflow."
+description: "Open, update, and babysit a PR or MR until ready, then watch post-merge, direct-push, or dispatched runs. Use before any `gh pr create`, `gh pr edit`, `glab mr create`, `glab mr update`, or PR/MR title or body edit, and to ship a PR."
 ---
 
 # Slopcourier
@@ -22,6 +22,9 @@ even when another skill or harness asked for the PR. Visual aids follow
 (`GH_HOST=github.com gh auth status`, `glab auth status --hostname <host>`).
 
 ## Merge
+
+A build, fix or ship request covers merging unless scoped more narrowly.
+An open, update or babysit request alone does not authorize merging.
 
 Merge only when `ready` on the latest head and the user, repository guide, or
 task authorizes merging (using the repo's merge method, e.g.

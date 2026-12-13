@@ -1,6 +1,6 @@
 ---
 name: sync-howdy-skill
-description: "Write or update a private `howdy` skill: a workspace-local attention brief over trackers, mail, chat, and calendars. Use to create or fix the howdy skill when sources break, rename, or drift. Running the brief belongs to the generated `howdy` skill."
+description: "Create or update a private briefing skill for trackers, mail, chat and calendars."
 disable-model-invocation: true
 ---
 

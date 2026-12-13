@@ -1,6 +1,6 @@
 ---
 name: slopclean
-description: "Clean AI tells from prose, code, or tests in place; prune low-value tests from a suite; or fix drifted and stale docs and agent guides. Use when asked to unslop text or diffs, prune tests, fix doc drift, or cut a wall-of-text doc down. Setup audits and instruction ablations belong in slopaudit."
+description: "Remove AI tells, prune redundant tests and repair stale docs or agent guides."
 disable-model-invocation: true
 ---
 

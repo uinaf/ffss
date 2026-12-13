@@ -1,6 +1,6 @@
 ---
 name: slopcouncil
-description: "Consult multiple models across local agent harnesses (claude, codex, agy, opencode, or custom CLIs configured in slopcouncil.yaml) in parallel on an idea, plan, research question, or review."
+description: "Compare independent model reviews or research across local harnesses."
 disable-model-invocation: true
 ---
 
