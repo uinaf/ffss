@@ -6,7 +6,7 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
 
 - **Frontmatter:** `name: fleet`, a `description` leading with what it does
   and its triggers (a heavy build, another OS, a device, more builds than the
-  local limit, `fleet maintain`), and `disable-model-invocation: true` when
+  local limit, a maintenance request), and `disable-model-invocation: true` when
   invoke-only (also write `agents/openai.yaml` with
   `policy.allow_implicit_invocation: false`).
 - **Route:** table or decision list from job kind to host with how to reach
@@ -21,11 +21,11 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
   readback (list or status). Report an unconfirmed one as open, re-check a
   bounded number of times, then hand it to the user.
 - **Upkeep:** one line noting that a dead host, new machine, or moved device
-  requires running `sync-fleet-skill` in Update mode.
+  calls for refreshing the skill from live evidence.
 
 ## `references/maintain.md`
 
-Runs `fleet maintain`, one section per step:
+For an explicit maintenance request, one section per step:
 
 1. **Health:** every host up, reachable, and free of alerts. Reuse the host’s
    read-only diagnostics by reference. Keep unverified checks separate from
@@ -40,3 +40,34 @@ Runs `fleet maintain`, one section per step:
 
 Report one row per host; done when every red cell has a fix, an issue, or a
 pending item for the user.
+
+## Intent and placement
+
+Lead with the outcomes the user asks for in ordinary language. Infer the
+narrowest task from the request and context. Never require a command, ask
+the user to choose a lane or present a command menu. Keep executable probes
+in the agent's references.
+
+- Availability or capacity questions read live inventory. Connectivity
+  questions trace the affected client path. Drift questions compare
+  evidence with declarations. All three stop at findings.
+- Build and test requests trigger placement without another user step.
+  Filter by trust, authorized identity, OS, architecture, toolchain,
+  device and access first. Compare fresh load per core, memory pressure,
+  free disk, active builds, CI, emulators and leases on eligible targets.
+  Prefer a compatible warm cache or clean existing checkout only as a
+  tie-breaker. Check ownership and capacity again before dispatch.
+  If no eligible target is free, defer or give the blocker.
+- Cleanup requests authorize only the named scope. Full maintenance
+  requires an explicit maintenance request. Immediately before disruptive
+  work, check active sessions, terminal jobs, builds, CI, devices,
+  worktrees and leases on the target and its dependents. Defer if busy
+  or uncertain. Preserve original power state and verify recovery.
+- Trace only configured hops: client, network, proxy, tunnel, guest,
+  service and identity. Distinguish expected authentication challenges
+  from successful authenticated access. Never start services to probe
+  them. Report the first failed hop and what remains unverified.
+- Use the user's inventory and existing checks as sources of truth.
+  Keep temporary load, sleeping hosts and probe failures in the report,
+  not in routing policy. Briefs consume actionable findings once and
+  describe the next action in plain language.

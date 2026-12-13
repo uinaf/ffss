@@ -1,6 +1,11 @@
 # Generated howdy skill
 
-Write `<skills>/howdy/SKILL.md` with these sections:
+Write `<skills>/howdy/SKILL.md` for ordinary requests. Infer scope from
+context. A quick summary skips extra diagnostics. A focused question
+checks only relevant sources. Never ask the user to choose a mode or
+remember syntax. Give next actions in plain language.
+
+Include these sections:
 
 - **Frontmatter:** `name: howdy`, a `description` leading with what it does
   and its triggers (`"howdy"`, `"what needs me"`, `"the brief"`), and
@@ -47,15 +52,15 @@ is uncertain, produce a preview. Briefs never inherit a writer's authority.
 When enabled, generate these branches and link longer procedures from
 the entry point:
 
-- `howdy` includes drift since the last verified run; `howdy brief` skips it.
-  `howdy audit` checks the full agreed scope read-only. Use the agreed
+- A full brief includes drift since the last verified run. A request to
+  audit knowledge checks the full agreed scope read-only. Use the agreed
   weekly slot for a full pass if scheduled. Report missing history or access.
 - Compare accessible memories, rules, runbooks and durable knowledge with
   their owners. Live state describes what runs; policy and user decisions
   describe what should run. Flag duplicates, stale facts, contradictions,
   obsolete advice and missing decisions. Link evidence and propose a
   specific correction. Preserve history and intentional exceptions.
-- `howdy clean` needs explicit approval of a visible batch. Without one,
+- Cleanup needs explicit approval of a visible batch. Without one,
   show the batch and ask. Recheck evidence and targets before editing.
   Skip changed or disputed items, ask about conflicts individually and
   verify each edit. Report partial failures. Respect the owner's workflow.
