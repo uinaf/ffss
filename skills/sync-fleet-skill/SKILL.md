@@ -6,8 +6,7 @@ disable-model-invocation: true
 
 # Sync fleet skill
 
-Write a `fleet` skill for one user's machines from what this machine can
-reach. The generated skill names their hosts, addresses, and accounts, so it
+Write a `fleet` skill for one user's machines from authorized live evidence. The generated skill names their hosts, addresses, and accounts, so it
 lives only in their workspace. This skill stays generic; so does anything you
 write outside that workspace.
 
@@ -25,7 +24,8 @@ write outside that workspace.
 2. **Inventory.** Read what this machine shows before asking: OS, cores, and
    memory; SSH config hosts; tailnet peers; remote-build or lease CLIs on
    `PATH`; host and agent diagnostics in setup guides and task runners;
-   attached devices (`adb devices`, `xcrun simctl list`). Every
+   declared hosts, service paths, active workloads and attached devices.
+   Reuse existing diagnostics and compare observed routes with their owners. Every
    question's options come from this inventory.
 3. **Interview.** One question at a time: the decision, options from the
    inventory, and a recommendation. Lead with the question; follow with the
@@ -45,7 +45,9 @@ write outside that workspace.
       (`disable-model-invocation: true` and `allow_implicit_invocation: false`).
 4. **Probe**, once the Hosts answer is in. Reach each host and device
    read-only: `uname` or `ver`, core count, free disk, toolchain versions,
-   `adb devices`. Run existing diagnostics only after confirming they are
+   attached devices and available memory. Distinguish service reachability
+   from host health. Avoid probes that start a daemon or wake a device.
+   Run existing diagnostics only after confirming they are
    read-only. Record the command, working directory, exit codes and scope.
    Wake a sleeping host only when allowed. Done when every host
    has a probe result, or the user decided on its failure (fix now, drop, or
@@ -63,11 +65,17 @@ write outside that workspace.
    - host offline, renamed, or gone (distinguish a long outage from sleep);
    - new host or device;
    - capacity change (cores, memory, disk pressure, toolchain versions);
-   - device moved to another host.
-3. Fix drift in place while keeping the user's own edits:
+   - device moved to another host;
+   - retired service, identity binding, diagnostic or documentation link;
+   - observed access path differs from the declared one.
+3. For a refresh, fix drift in place while keeping the user's own edits.
+   For inspection alone, report findings without edits. Recheck changed
+   instructions against the [template](references/template.md).
    - Record probe facts: dead host marked unavailable, device on new host,
      updated capacity.
-   - Route a dead host's jobs to remaining hosts holding that role.
+   - Separate transient load, sleep and authentication failures from retired
+     hosts. Move jobs only to eligible hosts with the same role and trust.
+     Leave credentials, permissions and infrastructure untouched.
    - Take a new host's role to the user as one [Interview](#write) question;
      route to it only as pending that answer.
    - Propose a limit scaled from the probe for a capacity change.

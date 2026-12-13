@@ -45,9 +45,9 @@ write outside that workspace.
    8. Knowledge checks: scope, cadence and cleanup authority. Default to
       reporting drift and asking before edits.
    9. Lanes: whether the user runs parallel agent lanes on epics.
-   10. Invocation: invoke-only (recommended, `disable-model-invocation: true`
-      and `allow_implicit_invocation: false`) or auto-invoked on matching
-      prompts.
+   10. Invocation: natural requests (recommended) or invoke-only on request
+       (`disable-model-invocation: true`
+       and `allow_implicit_invocation: false`).
 4. **Probe.** Run one read-only call per source (search or list) and record
    the working command or MCP tool name. Done when every source has a working
    call, or the user decided on its failure (fix now, drop, or keep marked
@@ -64,6 +64,7 @@ write outside that workspace.
    separately. A missing tool here does not retire another context's source.
    Check existing routines and knowledge branches against the
    [template](references/template.md). Preserve narrower permissions.
+   Route by intent without silently changing an explicit invocation policy.
 2. Classify each difference as **drift**:
    - dead source: auth expired, MCP server or CLI gone;
    - renamed tool, flag, owner, or repo;
