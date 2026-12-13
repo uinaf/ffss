@@ -21,7 +21,8 @@
    table for numbers, before/after code for an API. Capture and upload rules:
    [visual-evidence.md](visual-evidence.md).
 6. **Bodycheck.** Cuts keep every fact: the bug, its cause, and each risk.
-   Run `slopclean`'s prose pass on `body.md`. Then, from the target repo, run
+   Apply the [prose checks](../../slopclean/references/prose.md) to `body.md`.
+   Then, from the target repo, run
    `go run <this skill's dir>/scripts/bodycheck/main.go -title "<title>" body.md`
    (see `bodycheck -h` for `-before`, `-template`, and `-footer` flags). Fix
    what it flags and rerun until it exits 0, or explain why a flag is wrong.

@@ -63,5 +63,5 @@ Each plugin's README has the setup.
 | `@uinaf/oxlint-plugin-no-comments` | [uinaf/oxlint-plugin-no-comments](https://github.com/uinaf/oxlint-plugin-no-comments#install) | JS or TS linted by Oxlint or Vite+; enforces the comment rule. With another comment-marker plugin enabled, set `safetyMarkers` to match its markers. |
 
 Run the rule once before enabling it. Existing comments fail the gate: clean
-them with slopclean in the same change, or report the count when it is too
-large for one change.
+them using the [comment exceptions](../../slopclean/references/code.md)
+in the same change, or report the count when it is too large for one change.
