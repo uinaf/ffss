@@ -15,6 +15,12 @@
 
 ## Kickoff
 
+For a novel user flow, build a disposable prototype before dispatch.
+Use realistic data and let the user try the core path,
+consequential choices, and failure recovery. Use interactive HTML for a UI,
+a sample session for a CLI, or calling code for an SDK. Iterate until the
+user accepts the flow. Link that version from each affected epic and brief.
+
 Before the first lane starts, draw the high-level design: module boundaries
 with the owning lane, and a state diagram for any stateful lifecycle the epics
 touch. Get the user's agreement first; lanes start after that, and their

@@ -33,7 +33,8 @@ issues' state and proposes structural changes on its epic.
 
 ## Hold
 
-Send every lane:
+Send this to all lanes for a global hold. For a design reset, include only
+the affected lanes and their dependents:
 
 > HOLD: stop all work until the coordinator's next message. In this one turn,
 > stop the jobs, builds, devices, and lock waiters your lane started on every
@@ -41,7 +42,14 @@ Send every lane:
 > nothing. Reply in at most three lines: what's mid-flight and where to
 > resume.
 
-Resume names each lane's next issue, branch, and head under the same brief,
+**Design reset:** When evidence invalidates the agreed design, send the
+hold first. Record the failed assumption, evidence,
+and a branch or patch on each affected issue. Replan from the goal and
+repeat [Kickoff](references/setup.md#kickoff) for the changed decisions.
+Update the issue tree and briefs. Restart from a clean base unless the
+revised design justifies reusing the attempt.
+
+Resume names each lane's next issue, branch, head, and current brief,
 numbering the attempt (`sync a2`). The lane checks its worktrees, devices, and
 locks first and tags reports with the attempt; older attempts' reports change
 nothing.
