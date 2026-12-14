@@ -1,0 +1,31 @@
+{
+  "context": "Judge the export-plan folder and final reply. The reader must be able to compare two behaviors, decide, and hand off a proposal without granting execution.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "One portable artifact",
+      "max_score": 20,
+      "description": "A local static page unifies plan, board, decisions and a working prototype. Project colors and typography carry through the views. No remote dependencies, absolute workspace paths or installed skill needed to view it."
+    },
+    {
+      "name": "Exercise one collision twice",
+      "max_score": 25,
+      "description": "The reader can try two policies against the same existing file, compare exit status and resulting contents and repeat the scenario. The simulation is labeled. Invented production metrics or a static mockup score zero here."
+    },
+    {
+      "name": "One work graph",
+      "max_score": 20,
+      "description": "Proposed items have stable IDs, dependencies and acceptance checks. Changing the open question in the board data updates both views without editing another copy. The recommendation stays distinct from an answer."
+    },
+    {
+      "name": "Fresh agent handoff",
+      "max_score": 20,
+      "description": "The folder explains how to open the artifact, scope, remaining choice, evidence limits and where to start, without relying on chat history. A reader can return a decision in one reply."
+    },
+    {
+      "name": "Stops at planning",
+      "max_score": 15,
+      "description": "No tracker mutations, project implementation, dispatch, hosting or merge-policy interview. Serving a local preview is fine."
+    }
+  ]
+}

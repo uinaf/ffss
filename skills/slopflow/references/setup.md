@@ -15,9 +15,10 @@
 
 ## Kickoff
 
-Before dispatch, agree with the user on how the system will behave and
-how its parts fit together. Show the main flow, module boundaries, and
-owning lanes. Include a state diagram for each lifecycle the epics touch.
+Before dispatch, reuse the artifact to agree on the system's behavior
+and how its parts fit together. Without an artifact, show the design
+directly. Show the main flow, module boundaries and owning lanes.
+Include a state diagram for each lifecycle the epics touch.
 
 Use the simplest form that makes the design clear. A short walkthrough
 may suffice. A CLI session, API request and response, or interactive
@@ -36,8 +37,8 @@ the harness's subagent or session primitive.
 
 A brief carries, in order:
 
-1. **Goal:** the epic, its issues in order, owned files, and issues to leave
-   alone.
+1. **Goal:** the agreed design, epic, issues in order, owned files and
+   issues to leave alone.
 2. **Authority:** branches, change requests, and merges in the repository
    under the merge rule from [Kickoff](#kickoff).
 3. **Hosts:** where builds run and the [Host limits](#host-limits).
@@ -53,7 +54,7 @@ A brief carries, in order:
    the user can clear.
 8. **Decisions:** add the `needs-user` label and one
    [Interview](formats.md#interview) question on the issue for any unsettled
-   design choice, then take the next issue.
+   design choice, then take the next independent issue.
 
 ## Host limits
 

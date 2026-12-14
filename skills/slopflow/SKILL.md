@@ -1,10 +1,28 @@
 ---
 name: slopflow
-description: "Groom a backlog and coordinate parallel agents from kickoff through close-out."
+description: "Plan a project in a portable interactive artifact, prototype choices, or coordinate execution across parallel lanes."
 disable-model-invocation: true
 ---
 
 # Slopflow
+
+## Plan
+
+Start from an idea, existing artifact or backlog. For planning, build a
+[project artifact](references/artifact.md) early and revise it with the
+user. Keep the proposal, evidence, prototypes, decisions and work board
+in one project-branded interface. Let the problem determine which views
+earn a place.
+
+A plan or handoff is a complete outcome. Settle the design without
+assuming permission to file issues, dispatch lanes or build the product.
+Leave execution questions such as merge policy until execution is requested.
+
+## Execute
+
+For requested execution, resume from the agreed plan or groom the backlog
+directly. Reuse settled decisions. For a status request, go straight to
+[Coordinate](#coordinate).
 
 A coordinator runs a backlog as epics, one lane per epic. A lane owns its
 epic's files, issues, and cleanup.
@@ -15,7 +33,7 @@ epic's files, issues, and cleanup.
 | Lane | one agent session per epic | works the epic's issues |
 | Epic | a tracker issue | the lane's [Ledger](references/formats.md#ledger) |
 
-The tracker's issue tree is the plan. Only the coordinator changes its
+The tracker owns execution state. Only the coordinator changes its
 structure (epics, sub-issues, and dependencies). A lane updates its own
 issues' state and proposes structural changes on its epic.
 
@@ -26,6 +44,8 @@ issues' state and proposes structural changes on its epic.
 
 ## Coordinate
 
+- Refresh the artifact from the tracker after decisions, resets and status
+  changes. Keep the agreed design and handoff current.
 - Relay a cross-lane dependency with the merge SHA the waiting lane needs.
 - "What needs me": render every lane on one [Board](references/formats.md#board),
   then [Interview](references/formats.md#interview) the user on open

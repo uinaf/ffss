@@ -9,27 +9,29 @@ user can review:
 
 `WIP 2/3 · landed, not live: #14 40m · oldest in flight 2h · last proven 35m ago`
 
-Where the harness renders HTML, draw the tree and show the page:
+For an [artifact](artifact.md), refresh its board and decisions from one
+snapshot. Export GitHub to a scratch file, reconcile local IDs and links,
+then update `board.json` and show `#board`:
 
 ```bash
-go run <this skill's dir>/scripts/board/main.go github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <out.html>
+go run <this skill's dir>/scripts/board/main.go github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <snapshot.json>
 ```
 
-For another tracker, write the board JSON in the
-[contract](../scripts/board/main.go) and pass it to
-`render <board.json> <out.html>`. Elsewhere, use a Markdown table with one row
-per issue (lane, issue, status, change request, head, proof, unverified).
+For other trackers, use the [board contract](../scripts/board/main.go).
+For a standalone static snapshot, use `render <board.json> <out.html>`.
+For text-only reports, use a Markdown table with one row per issue
+(lane, issue, status, change request, head, proof, unverified).
 Beside an HTML board, list each lane's head, proof, and what stays unverified.
 
 ## Interview
 
-One question at a time: the decision, its options, and a recommendation. Ask
-the first now and hold the rest until answered, even in a written deliverable.
+In conversation, ask one decision at a time with options and a
+recommendation. Keep all open choices visible in the artifact.
 
-Four or more open decisions go on one script-free HTML page via the board
-script's `decide` subcommand (one card per decision with options,
-recommendation, and a copyable answer block). Ask for one reply, noting each
-answer goes on its issue.
+For four or more decisions, show the artifact's `#decisions` tab. Without
+an artifact, use the board script's `decide` command for one script-free
+page. Include each question, options, recommendation and a copyable reply.
+Ask for one reply and record each answer in the plan or on its issue.
 
 ## Ledger
 

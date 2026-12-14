@@ -46,7 +46,7 @@ Only `slopcourier` activates automatically. Invoke the others by name.
 | --- | --- |
 | [`slopcouncil`](skills/slopcouncil/) | Consulting independent models via native subagents or CLIs on ideas, plans, research, or reviews |
 | [`slopcourier`](skills/slopcourier/) | Delivering verified work as a change request and seeing it through review, CI, merge, and the runs the merge starts |
-| [`slopflow`](skills/slopflow/) | Running a backlog as epics and parallel agent lanes: grooming, kickoff, briefs, status boards, holds, and close-out |
+| [`slopflow`](skills/slopflow/) | Planning projects in portable interactive artifacts with prototypes, decisions and a board. Coordinating parallel execution when requested |
 | [`sync-howdy-skill`](skills/sync-howdy-skill/) | Building and maintaining a private attention brief from the sources on this machine |
 | [`sync-fleet-skill`](skills/sync-fleet-skill/) | Building and maintaining a private skill that routes builds, tests, and devices across your machines |
 | [`sync-verify-skill`](skills/sync-verify-skill/) | Writing and updating a repo's own verify skill: app checks that drive the real app, model checks with everystate |
