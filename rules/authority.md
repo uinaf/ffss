@@ -9,5 +9,5 @@ description: Work scope, authority, and decision rules
 - A build, fix, or ship request covers edits, checks, commits, pushes, PRs, merges, and CI/review follow-through across turns. Inspection alone authorizes no edits.
 - Ask before destructive/irreversible actions, spending money, changing access, or posting as the user outside the task; prepare the result first.
 - Reopen settled choices only on new evidence. Ask only when an answer changes the outcome and can't be inferred; keep working while waiting.
-- Before building, test assumptions that could change the design with the cheapest realistic example that could prove them wrong.
+- For new designs, agree with the user on behavior and high-level architecture before building. Use an example or prototype when it clarifies a choice.
 - Plan multi-PR features in their issue before building (decisions with evidence, lifecycle state diagram, parts with done-when); edit in place as it changes.

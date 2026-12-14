@@ -15,16 +15,14 @@
 
 ## Kickoff
 
-For a novel user flow, build a disposable prototype before dispatch.
-Use realistic data and let the user try the core path,
-consequential choices, and failure recovery. Use interactive HTML for a UI,
-a sample session for a CLI, or calling code for an SDK. Iterate until the
-user accepts the flow. Link that version from each affected epic and brief.
+Before dispatch, agree with the user on how the system will behave and
+how its parts fit together. Show the main flow, module boundaries, and
+owning lanes. Include a state diagram for each lifecycle the epics touch.
 
-Before the first lane starts, draw the high-level design: module boundaries
-with the owning lane, and a state diagram for any stateful lifecycle the epics
-touch. Get the user's agreement first; lanes start after that, and their
-briefs link it.
+Use the simplest form that makes the design clear. A short walkthrough
+may suffice. A CLI session, API request and response, or interactive
+prototype can help settle open choices. Link the agreed design from each
+affected epic and lane brief.
 
 Ask the merge rule once: whether lanes merge clear change requests themselves
 or hold them for the user, and which repositories differ.
