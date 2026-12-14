@@ -10,9 +10,9 @@ disable-model-invocation: true
 
 Start from an idea, existing artifact or backlog. For planning, build a
 [project artifact](references/artifact.md) early and revise it with the
-user. Keep the proposal, evidence, prototypes, decisions and work board
-in one project-branded interface. Let the problem determine which views
-earn a place.
+user. Choose the form that makes the project's open questions easiest
+to explore. As decisions settle, connect them to execution and tracking
+in the same artifact.
 
 A plan or handoff is a complete outcome. Settle the design without
 assuming permission to file issues, dispatch lanes or build the product.

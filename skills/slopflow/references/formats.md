@@ -9,9 +9,9 @@ user can review:
 
 `WIP 2/3 · landed, not live: #14 40m · oldest in flight 2h · last proven 35m ago`
 
-For an [artifact](artifact.md), refresh its board and decisions from one
-snapshot. Export GitHub to a scratch file, reconcile local IDs and links,
-then update `board.json` and show `#board`:
+For an [artifact](artifact.md), refresh progress and open questions from
+the same tracker snapshot. Preserve links between the plan and filed work.
+To export a GitHub snapshot:
 
 ```bash
 go run <this skill's dir>/scripts/board/main.go github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <snapshot.json>
@@ -28,8 +28,8 @@ Beside an HTML board, list each lane's head, proof, and what stays unverified.
 In conversation, ask one decision at a time with options and a
 recommendation. Keep all open choices visible in the artifact.
 
-For four or more decisions, show the artifact's `#decisions` tab. Without
-an artifact, use the board script's `decide` command for one script-free
+For four or more decisions, group them in the artifact. Without an
+artifact, use the board script's `decide` command for one script-free
 page. Include each question, options, recommendation and a copyable reply.
 Ask for one reply and record each answer in the plan or on its issue.
 
