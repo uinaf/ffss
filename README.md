@@ -51,7 +51,6 @@ Only `slopcourier` activates automatically. Invoke the others by name.
 | [`sync-fleet-skill`](skills/sync-fleet-skill/) | Building and maintaining a private skill that routes builds, tests, and devices across your machines |
 | [`sync-verify-skill`](skills/sync-verify-skill/) | Writing and updating a repo's own verify skill: app checks that drive the real app, model checks with everystate |
 | [`slopclean`](skills/slopclean/) | Removing AI tells from prose, code, and tests; pruning low-value tests; cleaning drifted docs and agent guides |
-| [`recall`](skills/recall/) | Finding an earlier prompt or decision in a project's local cass archive |
 | [`slopaudit`](skills/slopaudit/) | Auditing an agent setup, repos, or CI to decide what to prune, fix, or add; ablating repo instructions |
 | [`slopskills`](skills/slopskills/) | Selecting and installing repo-local stack skills and lint plugins |
 
