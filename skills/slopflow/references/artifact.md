@@ -22,24 +22,29 @@ simulation. Treat references as examples of what worked in their context.
 Choose the layout, navigation, tools and files for this task.
 
 Use the project's design guidance and inspect a real adjacent surface.
-Borrow its language, typography, controls and interaction conventions.
-When available, use `design-taste` for visual direction and critique.
+Borrow its language, typography, colors, controls and interaction
+conventions. Measure colors, type sizes and radii on that surface or a
+capture of it. Without a house style, use the platform's defaults: system
+type, system colors in light and dark, and native controls.
 
-Without a house style, aim for a clean, native-feeling desktop tool in
-the style of Linear, Cursor and OpenCode. Start with near-black and gray
-surfaces, small system type and restrained contrast. Give reading and
-comparison tasks the space they need.
+Keep the artifact a working surface:
 
-- Linear: make the important text easiest to scan. Align metadata, use
-  quiet status marks and group related rows with spacing or fine dividers.
-- OpenCode: keep controls compact and familiar. Align labels and actions
-  so focus, hover and selection never shift the content.
-- Cursor: respond immediately to input. Update results in place and
-  preserve the user's position and selections as they compare options.
+- Open on the work, after at most a two-sentence summary. Explain each
+  section in one line under its title.
+- Let the important text take the width and align metadata. Keep labels
+  and actions in place when focus, hover or selection changes.
+- Update results in place and preserve the reader's position and
+  selections as they compare options.
+- Make alternatives differ in structure or interaction. A recolor or
+  theme switch shows the same design.
+- Add a view only when it makes a task easier. Use platform controls,
+  shortcuts and visible keyboard focus. Check the primary interaction
+  with the keyboard and pointer before showing it.
 
-Use platform controls, shortcuts and visible keyboard focus. Add a view
-only when it makes a task easier. Check the primary interaction with the
-keyboard and pointer before showing it.
+Draw each flow, lifecycle and architecture the decision touches, with
+the states, modules and events the code has, under the same names. As
+the reader acts, highlight the current state and the path taken. Repeat
+each diagram in Mermaid in the Markdown handoff.
 
 ## Iterate together
 
@@ -51,9 +56,13 @@ keyboard and pointer before showing it.
   Compare alternatives on the same realistic input. Let the user change
   the conditions that matter and see the consequences.
 - Show the working artifact locally. Try the main task yourself, including
-  a consequential failure or edge case. Inspect visual work at the intended
-  size and a narrow width. Check whether a newcomer can find the choice
-  and a returning user can find what changed.
+  a consequential failure or edge case. Check whether a newcomer can find
+  the choice and a returning user can find what changed.
+- Before showing visual work, screenshot it at the intended size and a
+  narrow width, beside the adjacent surface at the same width. Fix
+  differences in spacing, type size, containment and contrast. After three
+  rounds without approval, ask for one screen the user likes and match it
+  for one part.
 - Revise the same artifact as answers and evidence arrive. Keep open
   choices distinct from recommendations and settled decisions. Preserve
   the reason for each consequential choice. Drop obsolete proposals.
@@ -62,12 +71,14 @@ keyboard and pointer before showing it.
 
 As the plan takes shape, connect decisions to the work they imply, its
 order, dependencies and how to verify the outcome. Keep tracking within
-the artifact where it helps the user. Once work is filed, reflect the
-[tracker](formats.md#board) rather than maintaining a second backlog.
+the artifact where it helps the user. Once work is filed, take its state from the
+[tracker](formats.md#board).
 
-Check the handoff from a fresh reader's perspective. Can they open it,
-understand the goal and constraints, reproduce the key example, tell what
-is agreed or still uncertain, and identify the next authorized step
-without the chat? Include only the dependencies and instructions they
-need. Keep credentials and private source data out. Package it on request.
-Publish, commit or deploy the artifact only when asked.
+The artifact opens from a double-click, with no server, network or
+build step. Check the handoff from a fresh reader's perspective. Can
+they open it, understand the goal and constraints, reproduce the key
+example, tell what is agreed or still uncertain, and identify the next
+authorized step without the chat? Include only the dependencies and
+instructions they need. Keep credentials and private source data out.
+Package it on request. Publish, commit or deploy the artifact only when
+asked.
