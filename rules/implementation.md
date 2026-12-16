@@ -6,6 +6,8 @@ description: Implementation, typing, state, and doc rules
 ## Implementation
 
 - Extend the closest owner before adding scripts or abstractions; edit generated artifacts at source and regenerate.
+- A clean checkout is the unit of development. Make setup repeatable from any checkout. Never depend on another working directory’s ignored files, credentials or generated state.
+- Store application credentials in a secret manager or encrypted file. Supply them only to the command that needs them. Keep them out of plaintext files and global shell exports.
 - Shell for short command sequences; parsing, policy, retries, and state in the project's typed language.
 - Validate external input at the boundary; prefer validated types over casts, ignores, and non-null assertions.
 - Model lifecycles with meaningful named states (resume, stop, retry, inspect) as explicit state machines with isolated side effects.
