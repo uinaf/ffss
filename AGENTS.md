@@ -4,9 +4,8 @@
 
 ## Boundaries
 
-- `rules/` holds one `.md` file per topic and its `.mdc` Cursor copy. Every
-  rule loads always-on; `plugincheck --always-on` enforces that and the copy
-  parity. Skills must work without the rules.
+- `rules/` holds one `.md` file per topic. Every rule loads always-on;
+  `plugincheck --always-on` enforces that. Skills must work without the rules.
 
 ## Gates
 
