@@ -12,10 +12,13 @@ Include these sections:
   `disable-model-invocation: true` when invoke-only (also write
   `agents/openai.yaml` with `policy.allow_implicit_invocation: false`).
 - **Sources:** one table row per source with the exact read-only command or
-  MCP tool and its filters. A source failing at run time becomes one line in
-  the brief, and the sweep continues. If fleet health is a chosen source,
-  link its read-only health section. Surface actionable failures once; leave
+  MCP tool and its filters. If fleet health is a chosen source, link its
+  read-only health section. Surface actionable failures once; leave
   maintenance to the operator.
+- **Sweep:** start every source read together, then write the brief once
+  from all results. A source that takes several calls goes to a subagent
+  when the harness has them; it gets that row and only reads. A source
+  failing at run time becomes one line in the brief.
 - **Brief:** lead with the count that needs the user, then:
   1. **Needs you:** the user's own definition from the interview.
   2. **This week:** dated items and replies due in 7 days.
@@ -53,15 +56,17 @@ When enabled, generate these branches and link longer procedures from
 the entry point:
 
 - A full brief includes drift since the last verified run. A request to
-  audit knowledge checks the full agreed scope read-only. Use the agreed
-  weekly slot for a full pass if scheduled. Report missing history or access.
+  audit knowledge checks the full agreed scope read-only, as a sweep with
+  one read per store. Use the agreed weekly slot for a full pass if
+  scheduled. Report missing history or access.
 - Compare accessible memories, rules, runbooks and durable knowledge with
   their owners. Live state describes what runs; policy and user decisions
   describe what should run. Flag duplicates, stale facts, contradictions,
   obsolete advice and missing decisions. Link evidence and propose a
   specific correction. Preserve history and intentional exceptions.
 - Cleanup needs explicit approval of a visible batch. Without one,
-  show the batch and ask. Recheck evidence and targets before editing.
+  show the batch and ask. The lead agent applies the batch itself, one edit
+  at a time. Recheck evidence and targets before editing.
   Skip changed or disputed items, ask about conflicts individually and
   verify each edit. Report partial failures. Respect the owner's workflow.
 - Only a separately authorized housekeeping job may forget its own

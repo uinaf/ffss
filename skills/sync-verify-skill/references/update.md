@@ -2,6 +2,13 @@
 
 Follow [Rules](../SKILL.md#rules) throughout.
 
+Steps 1 to 3 are the read pass: start it for every check together, one
+subagent per check when the harness has them. Within a check, start the
+step 2 run beside the step 3 reading. Runs that share an app instance, port,
+or seed data take turns. Steps 4 and 5 are the write pass: the lead agent
+takes one check at a time, because edits and scratch breaks share one
+checkout.
+
 1. **Find the checks.** Read each `verify-*` skill, or the one the user named.
    Collect per check: property or features, covered code, bounds, command, and
    `synced-at` commit.

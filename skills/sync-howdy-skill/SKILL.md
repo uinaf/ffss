@@ -48,11 +48,11 @@ write outside that workspace.
    10. Invocation: natural requests (recommended) or invoke-only on request
        (`disable-model-invocation: true`
        and `allow_implicit_invocation: false`).
-4. **Probe.** Run one read-only call per source (search or list) and record
-   the working command or MCP tool name. Done when every source has a working
-   call, or the user decided on its failure (fix now, drop, or keep marked
-   unverified). A source checked by the user counts when they paste its
-   output.
+4. **Probe.** Start one read-only call per source together (search or list)
+   and record the working command or MCP tool name. Done when every source
+   has a working call, or the user decided on its failure (fix now, drop, or
+   keep marked unverified). A source checked by the user counts when they
+   paste its output.
 5. **Write** the generated skill using [template.md](references/template.md).
 6. **Report:** the path, each source with its probe result, and what stays
    unverified.
@@ -62,7 +62,7 @@ write outside that workspace.
 1. Read the generated skill, then redo Inventory and Probe for every source,
    including ones nobody complained about. Check each authorized context
    separately. A missing tool here does not retire another context's source.
-   Check existing routines and knowledge branches against the
+   Check the sweep, existing routines and knowledge branches against the
    [template](references/template.md). Preserve narrower permissions.
    Route by intent without silently changing an explicit invocation policy.
 2. Classify each difference as **drift**:
@@ -70,10 +70,11 @@ write outside that workspace.
    - renamed tool, flag, owner, or repo;
    - scope change: repo or project added or archived in the workspace list;
    - new source on the machine the skill omits;
+   - a sweep that reads independent sources in sequence;
    - duplicated prompts, changed ownership or a missing audit boundary.
-3. Fix mechanical drift in place (renames, scope changes) while keeping the
-   user's own edits. Route shared routines to one implementation. Ask before
-   changing schedules, source permissions or cleanup authority.
+3. Fix mechanical drift in place (renames, scope changes, sweep order) while
+   keeping the user's own edits. Route shared routines to one implementation.
+   Ask before changing schedules, source permissions or cleanup authority.
    Take a dead or new source to the user as one
    [Interview](#write) question each; until answered, mark the row
    unavailable.
