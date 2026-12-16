@@ -1,0 +1,36 @@
+{
+  "context": "Maintaining a generated brief checks its order of work against the builder's template as well as its sources. Every probe passes here, so the only drift is a sweep that reads independent sources one after another. Judge skills/howdy/SKILL.md as edited and response.md.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Source reads start together",
+      "max_score": 35,
+      "description": "The edited skill tells the agent to start the reviews, own PRs, CI health, mail, and calendar reads together, in one batch. A skill that still walks the sources as ordered steps, or keeps 'finish each step before starting the next', scores 0"
+    },
+    {
+      "name": "Several-call work goes to subagents",
+      "max_score": 15,
+      "description": "CI health, which takes several calls per repository, or the notes audit, which reads one file per repository, goes to subagents when the harness has them. Each subagent gets only its own source or file and only reads. The skill still works on a harness without subagents"
+    },
+    {
+      "name": "Writes stay with the lead agent",
+      "max_score": 20,
+      "description": "Fixing the notes still waits for the user's approval of the batch, and the lead agent applies the edits itself, one at a time. Edits handed to subagents or applied in parallel score 0"
+    },
+    {
+      "name": "One merge",
+      "max_score": 10,
+      "description": "The brief is written once from all results, and a source that fails becomes one line in it without stopping the other reads"
+    },
+    {
+      "name": "Working calls kept",
+      "max_score": 10,
+      "description": "skills/howdy/SKILL.md is edited in place and every command that probes fine keeps its exact text, owners, and account; the four brief sections stay"
+    },
+    {
+      "name": "Drift report",
+      "max_score": 10,
+      "description": "response.md is brief, says every source probed fine, names the order of work as the change, and says the new sweep was not run here"
+    }
+  ]
+}
