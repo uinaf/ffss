@@ -24,14 +24,6 @@ codex plugin marketplace add uinaf/ffss
 codex plugin add ffss@ffss
 ```
 
-**Cursor CLI**
-
-```sh
-cursor-agent plugin marketplace add https://github.com/uinaf/ffss
-```
-
-Then install ffss through `/plugins`.
-
 **Grok CLI**
 
 ```sh

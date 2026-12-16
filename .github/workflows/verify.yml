@@ -30,7 +30,6 @@ jobs:
             skills:
               - 'skills/**'
               - 'rules/**'
-              - '.cursor-plugin/**'
               - '.claude-plugin/**'
               - 'plugin.json'
               - 'tools/skill-evals/**'
