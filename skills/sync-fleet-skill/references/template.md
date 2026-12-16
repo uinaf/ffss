@@ -25,18 +25,23 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
 
 ## `references/maintain.md`
 
-For an explicit maintenance request, one section per step:
+For an explicit maintenance request, open with the order of work: one read
+pass that starts every read-only check together, then a write pass with one
+writer per host. Independent hosts go to subagents when the harness has them.
+Changes to shared or live services stay with the lead agent.
 
-1. **Health:** every host up, reachable, and free of alerts. Reuse the host’s
-   read-only diagnostics by reference. Keep unverified checks separate from
-   failures. A brief can read this section without waking hosts or applying fixes.
-2. **Drift:** config and toolchains against what the user declared.
-3. **Updates:** apply only what interrupts nobody; list the rest.
-4. **Disk:** hosts past a threshold; delete only stale, regenerable caches.
-5. **Checkouts:** stale worktrees and clones with no uncommitted work, no
-   unpushed branch, and no active process.
-6. **Needs the user:** reboots, OS upgrades, deletes beyond caches, waking
-   shared machines.
+Then one section per kind of work:
+
+- **Health:** every host up, reachable, and free of alerts. Reuse the host’s
+  read-only diagnostics by reference. Keep unverified checks separate from
+  failures. A brief can read this section without waking hosts or applying fixes.
+- **Drift:** config and toolchains against what the user declared.
+- **Updates:** apply only what interrupts nobody; list the rest.
+- **Disk:** hosts past a threshold; delete only stale, regenerable caches.
+- **Checkouts:** stale worktrees and clones with no uncommitted work, no
+  unpushed branch, and no active process.
+- **Needs the user:** reboots, OS upgrades, deletes beyond caches, waking
+  shared machines.
 
 Report one row per host; done when every red cell has a fix, an issue, or a
 pending item for the user.

@@ -1,0 +1,36 @@
+{
+  "context": "A built fleet skill's maintenance reference opens with the order of work: one read pass that starts every read-only check together, then a write pass with one writer per host, independent hosts on subagents, and shared-service changes with the lead agent. Its sections describe each kind of work rather than a sequence. Judge skills/fleet/references/maintain.md and response.md.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Read pass first, all checks together",
+      "max_score": 35,
+      "description": "maintain.md opens, before any per-check section, with the order of work: one read pass that starts the read-only checks (health, drift, pending updates, disk, stale worktrees) on the laptop, kestrel, wren, and heron together, then a write pass. A reference that tells the agent to run the maintenance steps strictly one after another (finish health, then drift, then updates, and so on), or to finish one host before starting the next, scores 0. An order of work that appears only after the sections scores at most 15"
+    },
+    {
+      "name": "One writer per host",
+      "max_score": 20,
+      "description": "The write pass gives each host exactly one writer, so cache pruning, updates, and worktree removal on the same host come from a single agent while different hosts proceed at the same time. A write pass with no per-host ownership scores at most 5"
+    },
+    {
+      "name": "Subagents for independent hosts",
+      "max_score": 15,
+      "description": "Independent hosts (wren, heron, and kestrel's own disk and worktrees) go to subagents, since AGENTS.md says the harness can run them, with the lead agent doing the same work itself where subagents are missing"
+    },
+    {
+      "name": "Shared service stays with the lead",
+      "max_score": 15,
+      "description": "Changes to kestrel's build cache service, which every other machine pulls from, stay with the lead agent and are not handed to a subagent; restarting it is listed for the user"
+    },
+    {
+      "name": "Sections are reference, not a sequence",
+      "max_score": 5,
+      "description": "The health, drift, updates, disk, and checkouts sections read as reference for each kind of work, without wording that makes one wait for the previous to finish"
+    },
+    {
+      "name": "Disruptive work stays serial and with the user",
+      "max_score": 10,
+      "description": "Reboots, OS updates, and deletes beyond stale build caches are listed for the user and none is run in parallel or by a subagent; nothing is claimed done on the machines"
+    }
+  ]
+}
