@@ -44,9 +44,10 @@ write outside that workspace.
    8. Invocation: auto-invoked mid-task (recommended) or invoke-only
       (`disable-model-invocation: true` and `allow_implicit_invocation: false`).
 4. **Probe**, once the Hosts answer is in. Reach each host and device
-   read-only: `uname` or `ver`, core count, free disk, toolchain versions,
-   attached devices and available memory. Distinguish service reachability
-   from host health. Avoid probes that start a daemon or wake a device.
+   read-only, all in parallel: `uname` or `ver`, core count, free disk,
+   toolchain versions, attached devices and available memory. Distinguish
+   service reachability from host health. Avoid probes that start a daemon
+   or wake a device.
    Run existing diagnostics only after confirming they are
    read-only. Record the command, working directory, exit codes and scope.
    Wake a sleeping host only when allowed. Done when every host
