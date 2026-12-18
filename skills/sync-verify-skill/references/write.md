@@ -7,13 +7,16 @@ Follow [Rules](../SKILL.md#rules) throughout.
 1. **Locate.** Use the project skills directory the repo's agent guide names;
    else the active harness's directory (`.claude/skills/` for Claude Code,
    `.agents/skills/` for Codex). Target `<skills>/verify-<area>/`.
-2. **Pick the kind** from the question table in [SKILL.md](../SKILL.md). If
-   the ask fits both, ask the user with a recommendation.
+2. **Pick the kind** from [SKILL.md](../SKILL.md). Pair both when the
+   end state depends on event order.
 3. **Read the repo.** Answer from code and docs before asking the user:
    - **App:** the user-facing surface; local start command, ports, env, seed
      data, and auth; existing drivers (Playwright, simulators, CLI harnesses,
      HTTP); capturable evidence; whether two instances can run side by side.
-   - **Model:** the promise where a break harms users and tests rarely reach
+    - **Integration:** trace the shipped entrypoint, identity, configuration,
+      runtime boundaries, external protocol, persistence and recovery. Compare
+      each with the harness. Include existing data and independent cold starts.
+    - **Model:** the promise where a break harms users and tests rarely reach
      the case, the code keeping it, and the events that interleave.
    Ask only what the repo cannot show, one question at a time with a
    recommendation.
@@ -46,6 +49,9 @@ the area, the kind, and the changes that trigger it.
 - **Red:** broken variant command and the expected red result.
 - **Covers:** files, functions, and `synced-at` commit.
 - **Scope:** bounds, assumptions, and exclusions.
+- **Evidence by environment:** revision, command, expected and observed result,
+  boundaries crossed, substitutions, gaps and redacted artifact paths. Give
+  each untested critical boundary a runnable check or an explicit blocker.
 
 ### App kind adds
 
@@ -59,6 +65,15 @@ the area, the kind, and the changes that trigger it.
 - **Cleanup:** stop what the run started; keep evidence.
 - **Features:** `features/<feature>.md`, one file per user-facing feature,
   with how a user reaches it, how to drive it, and the proving end state.
+- **Integration:** drive the assembled app with realistic responses, delays,
+  cancellation and missing acknowledgements. Assert durable effects and their
+  count, reload or restart, then check the next action. Record which live
+  differences each negative control catches.
+- **After deployment:** for critical integrations, verify the deployed revision
+  through an authenticated journey with a dedicated identity, bounded cost
+  and allowed effects. Use a fresh marker. Check completion, persistence,
+  settlement and continued use. Stop on ambiguity; never replay a paid action.
+  Keep this separate from health probes and deterministic local checks.
 
 ### Model kind adds
 
@@ -69,6 +84,9 @@ the area, the kind, and the changes that trigger it.
   property under test; any other code is a broken run.
 - **Conform** (optional): trace log location and the `everystate conform`
   command.
+- **Bridge to code:** name the concrete test or journey for each critical
+  transition. Cover interrupted and duplicate delivery, delayed evidence and
+  recovery when relevant. Report assumptions the real runtime must satisfy.
 
 ### Ending sections (both kinds)
 

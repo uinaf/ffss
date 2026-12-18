@@ -9,7 +9,11 @@ or seed data take turns. Steps 4 and 5 are the write pass: the lead agent
 takes one check at a time, because edits and scratch breaks share one
 checkout.
 
-1. **Find the checks.** Read each `verify-*` skill, or the one the user named.
+1. **Find the checks and gaps.** Read each `verify-*` skill, or the one the user named.
+   Independently trace current promises from entrypoints through deployment,
+   dependency calls, persistence and recovery. Compare that list with the
+   checks. Include incidents, new callers, configuration and dependencies
+   outside the old file list. Record a row even for a missing check.
    Collect per check: property or features, covered code, bounds, command, and
    `synced-at` commit.
 2. **Run as is.** Record each result before editing anything.
@@ -24,7 +28,8 @@ checkout.
    - **promise may be broken** (no evidence of intent): keep the check as is
      and let the rerun decide.
 4. **Update from the code** before rerunning: apply step 3 edits, add coverage
-   for new surfaces, and remove steps, features, and checks whose code is
+   for missing journeys and boundaries using [the generated skill requirements](write.md#generated-skill),
+   and remove steps, features, and checks whose code is
    gone. Keep bounds unless the change invalidates them.
 5. **Rerun and judge.** A pass gets a fresh red-first proof, then `synced-at`
    moves. Judge any failure against the real code:
@@ -33,7 +38,9 @@ checkout.
    - **App:** a missing selector, route, or command is a check bug to fix; a
      missing end state is a code bug.
    Leave `synced-at` unchanged on a code bug.
-6. **Report** one row per check, with commits read and the red-first proof:
+6. **Report** one row per check and missing promise, with commits read,
+   red-first proof, revision, environment, substitutions and owed checks.
+   Rate local proof, deployment health and authenticated live use separately:
    - **in sync:** no change needed, rerun passed;
    - **updated:** check changed and passes;
    - **bug:** code breaks the promise;

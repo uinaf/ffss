@@ -8,6 +8,8 @@ description: Verification, proof, and testing rules
 The repo guide owns proof. Without one, run the cheapest check on the real surface touched that fails if the change is wrong; put lasting checks at the highest affordable layer (real surface, boundary, properties, then units). When event order can break a user guarantee, model-check the interleavings and replay counterexamples on real code.
 
 - Keep gates and hooks enabled; fix change-caused failures without asking.
+- Trace critical journeys across runtime boundaries to durable effects and the next usable action. Check cold starts, existing data and interrupted recovery where they matter. Record which boundaries each check substitutes or bypasses.
+- Preserve a redacted reproduction of each production incident before fixing it. Add a regression at the missed boundary. Keep suspected causes separate from observations.
 - A check, gate, or model proves a claim only after failing on a negative control (reverted fix, bad input in scratch, removed guard); otherwise report it as an observation.
 - Derive expected values from specs, fixtures, real I/O, or properties; mock only at process, network, clock, or randomness boundaries.
 - Add regression tests once for uncovered failure modes. On broken tests, fix the code unless the contract changed intentionally or the test pins implementation (then update and say so).

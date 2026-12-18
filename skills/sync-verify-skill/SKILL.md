@@ -20,10 +20,23 @@ reading it cold, mid-change.
 | does the feature work for a user? | **app**: launch, drive, capture evidence |
 | can events happen in an order that breaks a promise? | **model**: a TLA+ model checked with [everystate](https://github.com/mattzcarey/everystate/blob/main/skills/formal-verification/SKILL.md) |
 
-An area is one app surface or one promise, so a repo can hold several verify
-skills.
+An area is one app surface or one promise. When both apply, pair the journey
+with the model. Check the handoff between them.
 
 ## Rules
+
+- **Start with the user promise.** Trace a real action from entry through
+  runtime wiring, dependencies and durable effects to the next usable action.
+  Include startup, deployment and recovery code even when no check names it.
+  Mark each boundary exercised, substituted or untested. A passing collection
+  of component checks can leave the assembled journey untested.
+- **Name the environment.** Separate local results, deployed health and
+  authenticated use on the deployed revision. For each claim record the
+  observable result, substitutions and gaps. A missing permission, safe
+  identity, budget or dependency blocks that claim. Preserve all safeguards.
+- **Reproduce incidents safely.** Save a redacted failing case before fixing
+  it. Distinguish observed failures from suspected causes. Break a real
+  integration boundary in isolation; never deliberately break production.
 
 Every check you write or update follows these:
 
