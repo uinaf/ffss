@@ -1,17 +1,25 @@
 import assert from "node:assert/strict";
-import { globSync, readFileSync, realpathSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { globSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
 import { changes } from "./upstream.ts";
 
 const root = resolve(import.meta.dirname, "../..");
 
-test("each skill has exactly one working category link", () => {
-  const skills = globSync("skills/*/SKILL.md", { cwd: root }).sort();
-  const links = globSync("categories/*/*", { cwd: root });
-  assert.deepEqual(links.map(path => `skills/${path.split("/")[2]}/SKILL.md`).sort(), skills);
-  for (const link of links) {
-    assert.equal(realpathSync(resolve(root, link)), resolve(root, "skills", link.split("/")[2]));
+test("the plugin ships no symlinks", () => {
+  const links = execFileSync("git", ["ls-files", "-s"], { cwd: root, encoding: "utf8" })
+    .split("\n")
+    .filter(line => line.startsWith("120000 "))
+    .map(line => line.split("\t")[1]);
+  assert.deepEqual(links, []);
+});
+
+test("the README lists each skill once", () => {
+  const readme = readFileSync(resolve(root, "README.md"), "utf8");
+  for (const path of globSync("skills/*/SKILL.md", { cwd: root })) {
+    const name = path.split("/")[1];
+    assert.equal(readme.split(`[${name}](skills/${name}/)`).length - 1, 1, name);
   }
 });
 

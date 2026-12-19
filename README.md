@@ -32,19 +32,18 @@ grok plugin install uinaf/ffss --trust
 
 ## Skills
 
-Browse [categories](categories/) or install the plugin once. `slopcourier` and
-the four Matt Pocock skills activate by description. Invoke the others by name.
+Install the plugin once. `slopcourier` and the four Matt Pocock skills
+activate by description. Invoke the others by name.
 
 | Category | Skills |
 | --- | --- |
-| [Engineering](categories/engineering/) | [codebase-design](skills/codebase-design/), [diagnosing-bugs](skills/diagnosing-bugs/), [slopclean](skills/slopclean/) |
-| [Thinking](categories/thinking/) | [grilling](skills/grilling/), [slopcouncil](skills/slopcouncil/) |
-| [Execution](categories/execution/) | [slopflow](skills/slopflow/), [slopcourier](skills/slopcourier/) |
-| [Agent development](categories/agent-development/) | [writing-for-agents](skills/writing-for-agents/), [slopskills](skills/slopskills/), [slopaudit](skills/slopaudit/) |
-| [Maintenance](categories/maintenance/) | [sync-howdy-skill](skills/sync-howdy-skill/), [sync-fleet-skill](skills/sync-fleet-skill/), [sync-verify-skill](skills/sync-verify-skill/) |
+| Engineering | [codebase-design](skills/codebase-design/), [diagnosing-bugs](skills/diagnosing-bugs/), [slopclean](skills/slopclean/) |
+| Thinking | [grilling](skills/grilling/), [slopcouncil](skills/slopcouncil/) |
+| Execution | [slopflow](skills/slopflow/), [slopcourier](skills/slopcourier/) |
+| Agent development | [writing-for-agents](skills/writing-for-agents/), [slopskills](skills/slopskills/), [slopaudit](skills/slopaudit/) |
+| Maintenance | [sync-howdy-skill](skills/sync-howdy-skill/), [sync-fleet-skill](skills/sync-fleet-skill/), [sync-verify-skill](skills/sync-verify-skill/) |
 
-Category folders link to the installable packages in [skills](skills/).
-Edit each package there. To check the four upstream packages against their
+Edit each package in [skills](skills/). To check the four upstream packages against their
 [pinned revision](tools/skill-evals/mattpocock.rev), run
 `node tools/skill-evals/upstream.ts --check`. The [weekly sync](.github/workflows/skills.yml)
 stops for license or file list changes.
