@@ -32,20 +32,27 @@ grok plugin install uinaf/ffss --trust
 
 ## Skills
 
-Only `slopcourier` activates automatically. Invoke the others by name.
+Browse [categories](categories/) or install the plugin once. `slopcourier` and
+the four Matt Pocock skills activate by description. Invoke the others by name.
 
-| Skill | Use it for |
+| Category | Skills |
 | --- | --- |
-| [`slopcouncil`](skills/slopcouncil/) | Consulting independent models via native subagents or CLIs on ideas, plans, research, or reviews |
-| [`slopcourier`](skills/slopcourier/) | Delivering verified work as a change request and seeing it through review, CI, merge, and the runs the merge starts |
-| [`slopflow`](skills/slopflow/) | Planning projects in portable interactive artifacts with prototypes, decisions and a board. Coordinating parallel execution when requested |
-| [`sync-howdy-skill`](skills/sync-howdy-skill/) | Building and maintaining a private attention brief from the sources on this machine |
-| [`sync-fleet-skill`](skills/sync-fleet-skill/) | Building and maintaining a private skill that routes builds, tests, and devices across your machines |
-| [`sync-verify-skill`](skills/sync-verify-skill/) | Writing and updating a repo's own verify skill: app checks that drive the real app, model checks with everystate |
-| [`slopclean`](skills/slopclean/) | Removing AI tells from prose, code, and tests; pruning low-value tests; cleaning drifted docs and agent guides |
-| [`slopaudit`](skills/slopaudit/) | Auditing an agent setup, repos, or CI to decide what to prune, fix, or add; ablating repo instructions |
-| [`slopskills`](skills/slopskills/) | Selecting and installing repo-local stack skills and lint plugins |
+| [Engineering](categories/engineering/) | [codebase-design](skills/codebase-design/), [diagnosing-bugs](skills/diagnosing-bugs/), [slopclean](skills/slopclean/) |
+| [Thinking](categories/thinking/) | [grilling](skills/grilling/), [slopcouncil](skills/slopcouncil/) |
+| [Execution](categories/execution/) | [slopflow](skills/slopflow/), [slopcourier](skills/slopcourier/) |
+| [Agent development](categories/agent-development/) | [writing-for-agents](skills/writing-for-agents/), [slopskills](skills/slopskills/), [slopaudit](skills/slopaudit/) |
+| [Maintenance](categories/maintenance/) | [sync-howdy-skill](skills/sync-howdy-skill/), [sync-fleet-skill](skills/sync-fleet-skill/), [sync-verify-skill](skills/sync-verify-skill/) |
+
+Category folders link to the installable packages in [skills](skills/).
+Edit each package there. To check the four upstream packages against their
+[pinned revision](tools/skill-evals/mattpocock.rev), run
+`node tools/skill-evals/upstream.ts --check`. The [weekly sync](.github/workflows/skills.yml)
+stops for license or file list changes.
 
 ## License
 
 MIT; see [LICENSE](LICENSE).
+
+`codebase-design`, `diagnosing-bugs`, `grilling` and `writing-for-agents`
+come from [Matt Pocock's skills](https://github.com/mattpocock/skills)
+under [his MIT license](licenses/mattpocock.txt).

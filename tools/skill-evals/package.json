@@ -1,9 +1,10 @@
 {
   "name": "skill-evals",
   "private": true,
+  "type": "module",
   "description": "npm surface for plugincheck (uinaf/agent-plugin-stuff)",
   "scripts": {
-    "lint": "plugincheck --root ../.. --always-on",
+    "lint": "plugincheck --root ../.. --always-on && node --test upstream.test.ts",
     "audit": "npm audit --audit-level=high"
   },
   "devDependencies": {

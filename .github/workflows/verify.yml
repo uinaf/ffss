@@ -2,7 +2,7 @@ name: Verify
 
 on:
   push:
-    branches: [main]
+    branches: [main, "sync/mattpocock-*"]
   pull_request:
   workflow_dispatch:
 
@@ -21,7 +21,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
-      skills: ${{ contains(fromJSON(steps.changes.outputs.changes), 'skills') }}
+      skills: ${{ startsWith(github.ref, 'refs/heads/sync/mattpocock-') || contains(fromJSON(steps.changes.outputs.changes), 'skills') }}
     steps:
       - id: changes
         uses: uinaf/.github/.github/actions/changes@0645b17d0dc45e1cb9f40802d67d72277a828579 # v4.1.0
@@ -29,6 +29,9 @@ jobs:
           filters: |
             skills:
               - 'skills/**'
+              - 'categories/**'
+              - 'licenses/**'
+              - '.github/workflows/skills.yml'
               - 'rules/**'
               - '.claude-plugin/**'
               - 'plugin.json'

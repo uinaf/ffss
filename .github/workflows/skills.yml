@@ -1,0 +1,46 @@
+name: Sync Matt Pocock skills
+
+on:
+  schedule:
+    - cron: "19 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Verify a signed candidate without advancing main
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+
+concurrency: sync-mattpocock
+
+jobs:
+  sync:
+    if: github.repository == 'uinaf/ffss' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    environment: release
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: node tools/skill-evals/upstream.ts --check
+      - run: node tools/skill-evals/upstream.ts --update
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.UINAF_CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.UINAF_CI_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Verify signed commit and fast-forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: node tools/skill-evals/publish.ts
