@@ -6,44 +6,45 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const source = "https://github.com/mattpocock/skills.git";
-const pin = "tools/skill-evals/mattpocock.rev";
-const license = "licenses/mattpocock.txt";
+export const pin = "tools/skill-evals/mattpocock.rev";
+export const license = "licenses/mattpocock.txt";
 const skills = [
   "engineering/codebase-design",
   "engineering/diagnosing-bugs",
   "productivity/grilling",
   "productivity/writing-for-agents",
 ];
+export const packages = skills.map(skill => skill.split("/")[1]);
 
-export function snapshot(repo: string, ref: string) {
+function snapshot(repo: string, ref: string) {
   const git = (...args: string[]) =>
     execFileSync("git", args, { cwd: repo, encoding: "utf8", maxBuffer: 512_000 });
   git("fetch", "--quiet", "--no-tags", "--depth=1", source, ref);
   const revision = git("rev-parse", "FETCH_HEAD").trim();
   const files = new Map<string, string>();
-  for (const skill of skills) {
+  skills.forEach((skill, i) => {
     const prefix = `skills/${skill}/`;
     const entries = git("ls-tree", "-rz", revision, "--", prefix).split("\0").filter(Boolean);
     for (const entry of entries) {
       const [meta, path, ...extra] = entry.split("\t");
-      if (!meta.startsWith("100644 blob ") || extra.length || !path.startsWith(prefix)) {
+      if (!meta.startsWith("100644 blob ") || extra.length) {
         throw new Error(`Unsupported upstream entry: ${entry}`);
       }
       const relative = path.slice(prefix.length);
       if (!/^(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)+$/.test(relative)) {
         throw new Error(`Unexpected skill path: ${path}`);
       }
-      files.set(`skills/${skill.split("/")[1]}/${relative}`, git("show", `${revision}:${path}`));
+      files.set(`skills/${packages[i]}/${relative}`, git("show", `${revision}:${path}`));
     }
-    if (!files.has(`skills/${skill.split("/")[1]}/SKILL.md`)) throw new Error(`Missing ${skill}`);
-  }
+    if (!files.has(`skills/${packages[i]}/SKILL.md`)) throw new Error(`Missing ${skill}`);
+  });
   files.set(license, git("show", `${revision}:LICENSE`));
   files.set(pin, `${revision}\n`);
   return files;
 }
 
 export function changes(files: Map<string, string>) {
-  const paths = execFileSync("git", ["ls-files", "--", ...skills.map(s => `skills/${s.split("/")[1]}`), license, pin],
+  const paths = execFileSync("git", ["ls-files", "--", ...packages.map(name => `skills/${name}`), license, pin],
     { cwd: root, encoding: "utf8" }).trim().split("\n");
   if (paths.length !== files.size || paths.some(path => !files.has(path))) {
     throw new Error("Upstream file list changed. Review the selected packages before updating.");

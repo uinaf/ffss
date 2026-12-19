@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { setTimeout } from "node:timers/promises";
+import { packages, pin } from "./upstream.ts";
 
 const { GITHUB_SHA: base, GITHUB_RUN_ID: run, GITHUB_RUN_ATTEMPT: attempt, APP_TOKEN, DRY_RUN } = process.env;
 if (!base || !run || !attempt || !APP_TOKEN || !["true", "false"].includes(DRY_RUN ?? "")) {
@@ -36,14 +37,13 @@ async function verify(sha: string) {
 
 const changed = execFileSync("git", ["diff", "--name-only", "-z", "HEAD"], { encoding: "utf8" })
   .split("\0").filter(Boolean);
-const pin = "tools/skill-evals/mattpocock.rev";
 if (changed.length === 0 && !dryRun) {
   console.log("Selected packages are current");
   process.exit(0);
 }
 if (changed.length === 0) changed.push(pin);
 const additions = changed.map(path => {
-  if (path !== pin && !/^skills\/(codebase-design|diagnosing-bugs|grilling|writing-for-agents)\//.test(path)) {
+  if (path !== pin && !packages.some(name => path.startsWith(`skills/${name}/`))) {
     throw new Error(`Unexpected file: ${path}`);
   }
   return { path, contents: readFileSync(path).toString("base64") };
