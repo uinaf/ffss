@@ -43,10 +43,11 @@ activate by description. Invoke the others by name.
 | Agent development | [writing-for-agents](skills/writing-for-agents/), [slopskills](skills/slopskills/), [slopaudit](skills/slopaudit/) |
 | Maintenance | [sync-howdy-skill](skills/sync-howdy-skill/), [sync-fleet-skill](skills/sync-fleet-skill/), [sync-verify-skill](skills/sync-verify-skill/) |
 
-Edit each package in [skills](skills/). To check the four upstream packages against their
-[pinned revision](tools/skill-evals/mattpocock.rev), run
-`node tools/skill-evals/upstream.ts --check`. The [weekly sync](.github/workflows/skills.yml)
-stops for license or file list changes.
+Edit each package in [skills](skills/), except the four Matt Pocock packages.
+Those match their [pinned revision](tools/skill-evals/mattpocock.rev); CI fails
+on local edits. The [weekly sync](.github/workflows/skills.yml) updates them and
+stops for license or file list changes. To accept a reviewed file list change,
+set the pin to the new revision and run `node tools/skill-evals/upstream.ts --import`.
 
 ## License
 

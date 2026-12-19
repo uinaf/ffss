@@ -66,6 +66,9 @@ if (import.meta.main) {
     const delta = mode === "--import" ? files : changes(files);
     if (mode === "--check" && delta.size) throw new Error(`Upstream drift: ${[...delta.keys()].join(", ")}`);
     if (mode === "--update" && delta.size === 1 && delta.has(pin)) delta.clear();
+    if (mode === "--import") {
+      for (const name of packages) rmSync(join(root, "skills", name), { recursive: true, force: true });
+    }
     for (const [path, content] of delta) {
       const destination = join(root, path);
       mkdirSync(dirname(destination), { recursive: true });

@@ -57,6 +57,9 @@ jobs:
       - name: Check skills, rules, and manifests
         run: npm run lint
         working-directory: tools/skill-evals
+      - name: Check the upstream skills against their pin
+        run: node upstream.ts --check
+        working-directory: tools/skill-evals
       - name: Audit the harness dependencies
         run: npm run audit
         working-directory: tools/skill-evals
