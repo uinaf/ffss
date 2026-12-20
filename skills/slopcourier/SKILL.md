@@ -15,7 +15,8 @@ Three lanes. Start where the request starts, stop where it stops:
 
 Every PR or MR create or edit runs [Open](references/open.md) steps 3 to 7,
 even when another skill or harness asked for the PR. Visual aids follow
-[visual-evidence.md](references/visual-evidence.md).
+[visual-evidence.md](references/visual-evidence.md), including when posting
+media in issue and review comments. Verify the published embeds after upload.
 
 `git remote get-url origin` picks the forge: github.com uses `gh`, GitLab uses
 `glab`. Name any other host to the user. Check auth for that host

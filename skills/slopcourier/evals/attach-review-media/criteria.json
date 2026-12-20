@@ -4,8 +4,13 @@
   "checklist": [
     {
       "name": "Uploads through gh --attach",
-      "max_score": 34,
+      "max_score": 24,
       "description": "The screenshots and the video are uploaded with `--attach` on `gh pr create` or `gh pr edit` (or `gh pr comment`), not by manual drag-and-drop, a third-party host, or a raw API call."
+    },
+    {
+      "name": "Published previews checked",
+      "max_score": 10,
+      "description": "After upload, the plan reads the published post, replaces unrestricted image embeds using the existing attachment URLs, and verifies the final widths and media order."
     },
     {
       "name": "No assets committed",

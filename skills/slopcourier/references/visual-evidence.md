@@ -41,9 +41,13 @@ Paste the response's `markdown` field into the description or a comment.
 
 ## Embedding
 
-- Constrain size, especially mobile screenshots: `<img src="…" width="300">`.
+- Use the configured preview width, for example `<img src="…" width="300" alt="Account on a phone">`. Keep the original accessible at full size.
 - Put comparisons side by side in a table with labeled columns.
 - One primary aid inline; collapse the rest in `<details>`.
+- After uploading, fetch the published description or comment. `--attach`
+  can append full-size Markdown images below the signature. Reuse the returned
+  URLs to replace those images in place, keeping the signature last.
+  Read back the edit and verify the rendered widths, original links and order.
 
 ## No upload route
 
