@@ -7,6 +7,7 @@ description: Verification, proof, and testing rules
 
 The repo guide owns proof. Without one, run the cheapest check on the real surface touched that fails if the change is wrong; put lasting checks at the highest affordable layer (real surface, boundary, properties, then units). When event order can break a user guarantee, model-check the interleavings and replay counterexamples on real code.
 
+- For stateful or concurrent behavior, consider Tear. Run `tear skill` for guidance and preserve minimized counterexamples as regression tests.
 - Keep gates and hooks enabled; fix change-caused failures without asking.
 - When phasing in a new check, baseline existing exceptions individually. Fail on new or worse violations and retire exceptions as they clear.
 - When a shared field changes, trace it through each consuming adapter. Verify the observable result or name the platform limitation.
