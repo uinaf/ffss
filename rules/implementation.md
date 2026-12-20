@@ -1,8 +1,3 @@
----
-trigger: always_on
-description: Implementation, typing, state, and doc rules
----
-
 ## Implementation
 
 - Extend the closest owner before adding scripts or abstractions; edit generated artifacts at source and regenerate.

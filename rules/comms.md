@@ -1,8 +1,3 @@
----
-trigger: always_on
-description: Communication style and formatting rules
----
-
 ## Communication
 
 Write ~80% ASD-STE100 Simplified Technical English: active voice, one idea per sentence (<20 words), one fact per line, bullets over paragraphs.

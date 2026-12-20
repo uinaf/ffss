@@ -1,8 +1,3 @@
----
-trigger: always_on
-description: Verification, proof, and testing rules
----
-
 ## Verification
 
 The repo guide owns proof. Without one, run the cheapest check on the real surface touched that fails if the change is wrong; put lasting checks at the highest affordable layer (real surface, boundary, properties, then units). When event order can break a user guarantee, model-check the interleavings and replay counterexamples on real code.

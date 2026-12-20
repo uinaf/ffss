@@ -4,8 +4,7 @@
 
 ## Boundaries
 
-- `rules/` holds one `.md` file per topic. Every rule loads always-on;
-  `plugincheck --always-on` enforces that. Skills must work without the rules.
+- `rules/` holds one plain Markdown file per topic. Skills must work without the rules.
 
 ## Gates
 

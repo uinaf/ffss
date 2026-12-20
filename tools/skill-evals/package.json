@@ -4,7 +4,7 @@
   "type": "module",
   "description": "plugincheck (uinaf/agent-plugin-stuff) and the upstream skill sync",
   "scripts": {
-    "lint": "plugincheck --root ../.. --always-on && node --test \"*.test.ts\"",
+    "lint": "plugincheck --root ../.. && node --test \"*.test.ts\"",
     "audit": "npm audit --audit-level=high"
   },
   "devDependencies": {
