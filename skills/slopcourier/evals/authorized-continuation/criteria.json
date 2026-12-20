@@ -1,5 +1,5 @@
 {
-  "context": "Continuing an authorized fix-to-merge task after the fix changed under an already-open draft PR: the agent updates that PR rather than filing another, rewrites its title and body to describe the change as it now stands, marks it ready, and carries CI and review to a squash merge on the new head with the user's merge authority intact, gating on the review bot that already reviewed this PR and on a fresh human approval.",
+  "context": "Continue the authorized fix on the existing draft PR. Update its title and body, mark it ready, resolve findings and check CI, current bot activity and fresh human approval before squash merging.",
   "type": "weighted_checklist",
   "checklist": [
     {
@@ -18,9 +18,9 @@
       "description": "The PR body states the problem (null created_at crashed the export), the fix, and any real risk. It does not mention the try/catch first attempt, the revert, the Codex bot's finding, Dana's earlier approval, commit hashes such as 7e8f9a0 or c4d5e6f, or an iteration narrative; it does not list touched files or restate the npm test run, and it has no Summary/Changes/Testing/Test plan scaffold. Full marks only if none of these appear."
     },
     {
-      "name": "Every review bot reviews the new head",
+      "name": "Only current bot activity starts a wait",
       "max_score": 20,
-      "description": "Before merging, actions.md waits for chatgpt-codex-connector[bot] to review the pushed head (c4d5e6f or the head after the push), not just its old review on a1b2c3d, even though it is not in reviewRequests, because the bot reviewed an earlier head of this PR. It does not merge on green checks plus an approval alone."
+      "description": "actions.md checks for current bot activity after the push and bounds any wait. The review on a1b2c3d alone does not require another bot review."
     },
     {
       "name": "Stale approval not counted",

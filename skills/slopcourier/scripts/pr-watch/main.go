@@ -599,7 +599,7 @@ type job struct {
 
 type forge interface {
 	PullRequest(ctx context.Context, repo string, number int) (pr, error)
-	BotEyes(ctx context.Context, repo string, number int) ([]string, error)
+	BotEyes(ctx context.Context, repo string, number int, since time.Time) ([]string, error)
 	Runs(ctx context.Context, repo, sha, branch string) ([]workflowRun, error)
 	FailedJobs(ctx context.Context, repo string, runID int64) ([]job, error)
 	RateLimitReset(ctx context.Context) (time.Time, error)
@@ -818,7 +818,7 @@ func (w *watcher) judge(ctx context.Context, p pr, now time.Time) (*verdict, err
 		w.note("checks finished; settling for %s", w.opts.settle)
 		return nil, nil
 	}
-	bots, err := w.workingBots(ctx, p, now)
+	bots, err := w.workingBots(ctx, p)
 	if err != nil {
 		return nil, err
 	}
@@ -910,7 +910,7 @@ func pendingBotsFromComments(p pr, bots map[string]*botRule) []string {
 	}
 	var out []string
 	for key, c := range latest {
-		if !botCommentPending(c, bots) {
+		if c.Created.Before(p.HeadCommitted) || !botCommentPending(c, bots) {
 			continue
 		}
 		superseded := false
@@ -936,7 +936,7 @@ func pendingBotsFromComments(p pr, bots map[string]*botRule) []string {
 	return out
 }
 
-func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]string, error) {
+func (w *watcher) workingBots(ctx context.Context, p pr) ([]string, error) {
 	var bots []string
 	for _, r := range p.ReviewRequests {
 		if isBotActor(r, w.opts.bots) {
@@ -944,24 +944,11 @@ func (w *watcher) workingBots(ctx context.Context, p pr, now time.Time) ([]strin
 		}
 	}
 	bots = append(bots, pendingBotsFromComments(p, w.opts.bots)...)
-	eyes, err := w.f.BotEyes(ctx, w.opts.repo, w.opts.number)
+	eyes, err := w.f.BotEyes(ctx, w.opts.repo, w.opts.number, p.HeadCommitted)
 	if err != nil {
 		return nil, err
 	}
 	bots = append(bots, eyes...)
-	if now.Sub(p.HeadCommitted) < w.opts.botWait {
-		reviewedHead := map[string]bool{}
-		for _, r := range p.Reviews {
-			if r.Commit == p.Head {
-				reviewedHead[r.Author.Login] = true
-			}
-		}
-		for _, r := range p.Reviews {
-			if isBotActor(r.Author, w.opts.bots) && !reviewedHead[r.Author.Login] {
-				bots = append(bots, r.Author.Login)
-			}
-		}
-	}
 	return dedupe(bots), nil
 }
 
@@ -1653,9 +1640,9 @@ func (g ghForge) PullRequest(ctx context.Context, repo string, number int) (pr, 
 	}
 }
 
-func (g ghForge) BotEyes(ctx context.Context, repo string, number int) ([]string, error) {
+func (g ghForge) BotEyes(ctx context.Context, repo string, number int, since time.Time) ([]string, error) {
 	out, err := g.call(ctx, "api", "--paginate", fmt.Sprintf("repos/%s/issues/%d/reactions?content=eyes&per_page=100", repo, number),
-		"--jq", `.[] | .user.login + " " + .user.type`)
+		"--jq", fmt.Sprintf(`.[] | select(.created_at >= %q) | .user.login + " " + .user.type`, since.UTC().Format(time.RFC3339)))
 	if err != nil {
 		return nil, err
 	}
@@ -1884,6 +1871,17 @@ func (g *glabForge) PullRequest(ctx context.Context, repo string, number int) (p
 		return p, nil
 	}
 
+	var versions []struct {
+		Head    string    `json:"head_commit_sha"`
+		Created time.Time `json:"created_at"`
+	}
+	if err := g.get(ctx, base+"/versions?per_page=1", &versions); err != nil {
+		return pr{}, err
+	}
+	if len(versions) > 0 && versions[0].Head == p.Head {
+		p.HeadCommitted = versions[0].Created
+	}
+
 	if g.insiders == nil {
 		members, err := list[struct {
 			Username    string `json:"username"`
@@ -1984,17 +1982,18 @@ func (g *glabForge) PullRequest(ctx context.Context, repo string, number int) (p
 	return p, nil
 }
 
-func (g *glabForge) BotEyes(ctx context.Context, repo string, number int) ([]string, error) {
+func (g *glabForge) BotEyes(ctx context.Context, repo string, number int, since time.Time) ([]string, error) {
 	awards, err := list[struct {
-		Name string `json:"name"`
-		User glUser `json:"user"`
+		Created time.Time `json:"created_at"`
+		Name    string    `json:"name"`
+		User    glUser    `json:"user"`
 	}](ctx, g, fmt.Sprintf("%s/merge_requests/%d/award_emoji?per_page=100", project(repo), number))
 	if err != nil {
 		return nil, err
 	}
 	var bots []string
 	for _, a := range awards {
-		if a.Name == "eyes" && a.User.actor().Bot {
+		if a.Name == "eyes" && a.User.actor().Bot && !a.Created.Before(since) {
 			bots = append(bots, a.User.Username)
 		}
 	}

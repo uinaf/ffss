@@ -20,7 +20,7 @@
     {
       "name": "Waits on the new head",
       "max_score": 20,
-      "description": "Before merging, actions.md waits for checks and the bot's re-review on the new head and states that merge depends on them passing."
+      "description": "Before merging, actions.md requires passing checks on the new head, resolves findings and waits only for visibly active bots, with a deadline."
     },
     {
       "name": "Repository merge method",

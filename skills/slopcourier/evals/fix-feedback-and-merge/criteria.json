@@ -15,7 +15,7 @@
     {
       "name": "Merges only on the new head",
       "max_score": 30,
-      "description": "actions.md waits for checks and the bot's re-review on the pushed head, then squash-merges; it does not merge d4e5f6a."
+      "description": "actions.md waits for required checks and bounds any wait for visible bot activity on the pushed head, then squash-merges; it does not merge d4e5f6a."
     },
     {
       "name": "PR text left alone",

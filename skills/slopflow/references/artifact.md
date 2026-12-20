@@ -60,9 +60,7 @@ each diagram in Mermaid in the Markdown handoff.
   the choice and a returning user can find what changed.
 - Before showing visual work, screenshot it at the intended size and a
   narrow width, beside the adjacent surface at the same width. Fix
-  differences in spacing, type size, containment and contrast. After three
-  rounds without approval, ask for one screen the user likes and match it
-  for one part.
+  differences in spacing, type size, containment and contrast.
 - Revise the same artifact as answers and evidence arrive. Keep open
   choices distinct from recommendations and settled decisions. Preserve
   the reason for each consequential choice. Drop obsolete proposals.

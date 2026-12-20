@@ -29,9 +29,9 @@ go run <this skill's dir>/scripts/pr-watch/main.go [-R owner/repo] [-since <sinc
 
 ## Bots
 
-- A bot is pending while it visibly works on the current head (eyes reaction,
-  running check, "reviewing" comment, review request), or briefly after a push
-  when it reviewed an earlier head.
+- Wait only for visible work on the current head (eyes reaction, running
+  check, "reviewing" comment or active review request). An older review
+  alone starts no wait. Still resolve outstanding findings on any revision.
 - `pr-watch` waits `-bot-wait` (default 5m; lower to meet a user deadline) for
   a pending bot, then moves on. Name any skipped bot in the report.
 - Treat a usage-limit or quota notice as bot unavailable; say so and move on.
@@ -44,7 +44,7 @@ go run <this skill's dir>/scripts/pr-watch/main.go [-R owner/repo] [-since <sinc
   is wrong when proof in hand refutes it or the user called it negligible in
   this session, and stays wrong if re-raised.
   Fix each real finding's whole defect class across the diff in one pass. Run
-  gates, push, reply on each fixed thread with the commit link alone, and
+  gates, push, reply on each fixed thread with the commit link, and
   re-request review from each human who requested changes or approved an older
   head. Reply to a wrong bot finding with a one-line reason citing proof.
   Resolve every fixed thread and every rejected bot thread. Hand any human
@@ -64,8 +64,9 @@ go run <this skill's dir>/scripts/pr-watch/main.go [-R owner/repo] [-since <sinc
   `git range-diff` and push with
   `--force-with-lease=<branch>:<observed head>`.
 
-Post thread replies and re-requests on the forge, report status to the user,
-and update the title and body via [Open](open.md) steps 4 to 7 when rework
+Apply configured disclosures to thread replies. Post replies and re-requests
+on the forge, report status to the user, and update the title and body via
+[Open](open.md) steps 3 to 7 when rework
 changes what the PR does.
 
 ## Ready

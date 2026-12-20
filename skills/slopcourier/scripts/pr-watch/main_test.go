@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -60,7 +61,7 @@ func (f *fakeForge) RateLimitReset(context.Context) (time.Time, error) {
 	return f.reset, nil
 }
 
-func (f *fakeForge) BotEyes(context.Context, string, int) ([]string, error) {
+func (f *fakeForge) BotEyes(context.Context, string, int, time.Time) ([]string, error) {
 	return at(f.clock, f.eyes), f.eyesErr
 }
 
@@ -428,6 +429,7 @@ func glabOpenMR(pipeline, jobs, discussions, reviewers, mergeStatus string) map[
 			"head_pipeline":` + pipeline + `}`,
 		"projects/99/pipelines/500/jobs?per_page=100":         jobs,
 		glMR + "/reviewers":                                   reviewers,
+		glMR + "/versions?per_page=1":                         `[{"head_commit_sha":"abc1234def","created_at":"2026-01-01T00:00:00Z"}]`,
 		glMR + "/discussions?per_page=100":                    discussions,
 		glMR + "/award_emoji?per_page=100":                    `[]`,
 		"projects/group%2Fsub%2Fapp/members/all?per_page=100": `[{"username":"ann","access_level":40},{"username":"review-bot","access_level":30},{"username":"guest","access_level":10}]`,
@@ -449,6 +451,23 @@ func TestGitLabFailedJobInForkPipeline(t *testing.T) {
 	}
 	if code != exitAttention || strings.Contains(out, "docs") {
 		t.Fatalf("code %d, output:\n%s", code, out)
+	}
+}
+
+func TestGitLabIgnoresEyesBeforeCurrentVersion(t *testing.T) {
+	responses := glabOpenMR(`null`, `[]`, `[]`, `[]`, "mergeable")
+	responses[glMR+"/award_emoji?per_page=100"] = `[
+		{"name":"eyes","user":{"username":"old-bot"},"created_at":"2025-12-31T23:59:59Z"},
+		{"name":"eyes","user":{"username":"new-bot"},"created_at":"2026-01-01T00:00:00Z"}]`
+	fakeGlab(t, responses)
+	g := &glabForge{}
+	p, err := g.PullRequest(context.Background(), "group/sub/app", 12)
+	if err != nil {
+		t.Fatal(err)
+	}
+	bots, err := g.BotEyes(context.Background(), "group/sub/app", 12, p.HeadCommitted)
+	if err != nil || len(bots) != 1 || bots[0] != "new-bot" {
+		t.Fatalf("current reactions: %v, %v", bots, err)
 	}
 }
 
@@ -687,6 +706,33 @@ func TestConfigBotRulesPendingIgnoreAndServiceAccount(t *testing.T) {
 	var errOut strings.Builder
 	if code := run(context.Background(), []string{"7"}, d, io.Discard, &errOut); code != exitError || !strings.Contains(errOut.String(), "line 3: review-svc.pending:") {
 		t.Fatalf("invalid regex: code %d, stderr %q", code, errOut.String())
+	}
+}
+
+func TestOldBotReviewDoesNotStartWait(t *testing.T) {
+	w := watcher{f: newFake(), opts: options{botWait: 5 * time.Minute}}
+	bot := actor{Login: "review-svc", Bot: true}
+	p := pr{Head: "new", HeadCommitted: t0, Reviews: []review{{Author: bot, Commit: "old"}}}
+	if bots, err := w.workingBots(context.Background(), p); err != nil || len(bots) != 0 {
+		t.Fatalf("old review started a wait: %v, %v", bots, err)
+	}
+	p.ReviewRequests = []actor{bot}
+	if bots, err := w.workingBots(context.Background(), p); err != nil || len(bots) != 1 {
+		t.Fatalf("missed active request: %v, %v", bots, err)
+	}
+}
+
+func TestPendingBotCommentMustBeCurrent(t *testing.T) {
+	rules := map[string]*botRule{"review-svc": {pending: regexp.MustCompile("running")}}
+	p := pr{HeadCommitted: t0, Comments: []comment{{
+		Author: actor{Login: "review-svc", Bot: true}, Created: t0.Add(-time.Second), Body: "running",
+	}}}
+	if got := pendingBotsFromComments(p, rules); len(got) != 0 {
+		t.Fatalf("stale activity: %v", got)
+	}
+	p.Comments[0].Created = t0
+	if got := pendingBotsFromComments(p, rules); len(got) != 1 {
+		t.Fatalf("missed current activity: %v", got)
 	}
 }
 
