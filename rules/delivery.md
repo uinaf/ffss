@@ -5,7 +5,6 @@ description: Commits, PRs, pushes, and review bot rules
 
 ## Delivery
 
-- Conventional Commits unless the repo says otherwise.
 - Before a public commit, check the staged diff for personal paths, private hosts, session IDs and handoff notes. Replace machine-specific examples with portable ones.
 - Commits and PR bodies own the why; keep ADRs, specs, decision logs, and hand-written changelogs out of git.
 - Push directly when repo or user rules allow; otherwise open a PR.
