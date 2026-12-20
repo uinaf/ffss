@@ -14,4 +14,5 @@ description: Implementation, typing, state, and doc rules
 - Preserve error causes and partial failures; keep retries bounded, cancellable, and limited to idempotent transient work.
 - Write no code comments (commits own the why); keep only tool directives, license headers, published API docs, lint-required comments, and `SAFETY:` invariants.
 - Corrections overwrite: code, tests, copy, and docs show current behavior only.
-- Docs state only what readers must do or not break; link owning code/CI/config and delete mirrors. Change a product repo's `AGENTS.md` opening scope only on the user's yes.
+- Enforce recurring mechanical rules in the closest check. In agent instructions, link the check and keep the decisions it cannot make. Change a product repo's `AGENTS.md` opening scope only on the user's yes.
+- Docs state only what readers must do or not break; link owning code/CI/config and delete mirrors.
