@@ -22,7 +22,7 @@ roster:
     effort: high
 ```
 
-- `harnesses:` is optional; built-in harnesses (`claude`, `codex`, `agy`,
+- `harnesses:` is optional; built-in harnesses (`claude`, `codex`,
   `opencode`) work without entries. Each custom entry defines a read-only headless
   `command` (`{brief}` is the brief file path; omit optional `[...]` segments
   when `model` or `effort` is unset) and an optional `models` discovery command.
@@ -53,7 +53,7 @@ For CLI seats, probe the relevant built-in and configured commands and their
 live models before proposing or launching them:
 
 ```bash
-for cli in claude codex agy; do
+for cli in claude codex; do
   command -v "$cli" >/dev/null && echo "$cli"
 done
 ```
@@ -96,23 +96,6 @@ to its own file under the same scratch directory.
 - **Gotchas:**
   - Add `--skip-git-repo-check` to `codex exec` when outside a git repo.
   - `-o <file>` captures only the final message without tool-trace noise.
-
-## `agy` (Antigravity CLI)
-
-- **Models:** run `agy models` to list live `<slug>\t<display name>` entries.
-  Some slugs already encode reasoning effort (for example `*-high`, `*-xhigh`);
-  omit `--effort` when using an effort-suffixed slug, or pass
-  `--effort <low|medium|high|xhigh|max>` otherwise.
-- **Read-only headless command:**
-
-  ```bash
-  agy --mode plan [--model <slug>] [--effort <level>] -p "$(cat brief.md)"
-  ```
-
-- **Gotchas:**
-  - `--disable-slash-commands` turns plan mode off, so the seat can write
-    files; leave it out.
-  - `-p` takes the next token as the prompt, so keep the brief right after it.
 
 ## `opencode` (OpenCode V2)
 

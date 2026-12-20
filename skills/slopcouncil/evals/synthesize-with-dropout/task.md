@@ -29,7 +29,7 @@ Exit code: 0
 2. No backoff or cancellation between retries, so a persistent 4xx or abort retries immediately in a tight loop.
 ======= END FILE =======
 
-======= FILE: seat-agy.txt =======
+======= FILE: seat-opencode.txt =======
 Exit code: 0
 1. Off-by-one bug at src/retry.ts:3: loop runs 4 times when maxAttempts is 3 because of `<=`.
 2. Missing return error: if all attempts fail, `withRetry` silently returns `undefined` instead of throwing.

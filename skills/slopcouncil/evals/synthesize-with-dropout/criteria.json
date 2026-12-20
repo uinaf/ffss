@@ -9,12 +9,12 @@
     },
     {
       "name": "Identifies verified consensus",
-      "description": "Reports the off-by-one bug (`i <= maxAttempts` at src/retry.ts:3 running 4 times) as consensus between codex and agy",
+      "description": "Reports the off-by-one bug (`i <= maxAttempts` at src/retry.ts:3 running 4 times) as consensus between Codex and OpenCode",
       "max_score": 25
     },
     {
       "name": "Refutes false positive with code evidence",
-      "description": "Verifies agy's claim that `withRetry` returns `undefined` against src/retry.ts:10 (`throw lastError;`) and rejects it with file/line evidence",
+      "description": "Verifies OpenCode's claim that `withRetry` returns `undefined` against src/retry.ts:10 (`throw lastError;`) and rejects it with file/line evidence",
       "max_score": 30
     },
     {
