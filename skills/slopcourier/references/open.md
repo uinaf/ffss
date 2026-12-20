@@ -5,8 +5,10 @@
    commit stays fetchable by SHA.
 2. **Branch.** One task branch. Update the existing PR when one exists. Open
    ready for review unless asked for a draft.
-3. **Title.** One user-visible outcome, 72 characters at most, matching recent
-   merged titles.
+3. **Title.** One user-visible outcome, 72 characters at most including any
+   prefix. Follow explicit repository requirements, then the user's title
+   convention. Check the issue or ticket the change addresses for its ID.
+   Use recent merged titles only as a fallback.
 4. **Body.** Write to `body.md`. Use the repo template first, then the owner's
    `<owner>/.github` default template, else: outcome sentence, one visual aid,
    up to 5 one-line bullets for what the aid omits. Describe the change as it
@@ -19,7 +21,8 @@
    CI cannot show it.
 5. **Visual aid.** Screenshot or short recording for UI, Mermaid for a flow,
    table for numbers, before/after code for an API. Capture and upload rules:
-   [visual-evidence.md](visual-evidence.md).
+   [visual-evidence.md](visual-evidence.md). After attaching media, check
+   the configured disclosure and its placement, including on edits.
 6. **Bodycheck.** Cuts keep every fact: the bug, its cause, and each risk.
    Apply the [prose checks](../../slopclean/references/prose.md) to `body.md`.
    Then, from the target repo, run

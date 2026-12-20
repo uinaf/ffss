@@ -13,7 +13,7 @@ Three lanes. Start where the request starts, stop where it stops:
 | review or CI feedback on an open PR | [Babysit](references/babysit.md) |
 | a merged PR, direct push, or dispatched workflow | [After merge](#after-merge) |
 
-Every PR or MR create or edit runs [Open](references/open.md) steps 4 to 7,
+Every PR or MR create or edit runs [Open](references/open.md) steps 3 to 7,
 even when another skill or harness asked for the PR. Visual aids follow
 [visual-evidence.md](references/visual-evidence.md).
 
@@ -28,7 +28,10 @@ An open, update or babysit request alone does not authorize merging.
 
 Merge only when `ready` on the latest head and the user, repository guide, or
 task authorizes merging (using the repo's merge method, e.g.
-`gh pr merge --match-head-commit <sha>`). A merge queue only queues the PR:
+`gh pr merge --match-head-commit <sha>`). For squash merges, check the
+proposed commit subject against the commit rules. Set it explicitly if the
+forge would copy a PR-only prefix or append a suffix that breaks the format.
+A merge queue only queues the PR:
 wait until it shows merged, and treat a dropped PR as `checks-failed`. Then
 continue to [After merge](#after-merge). Otherwise stop at `ready`.
 
