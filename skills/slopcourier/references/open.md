@@ -5,10 +5,9 @@
    commit stays fetchable by SHA.
 2. **Branch.** One task branch. Update the existing PR when one exists. Open
    ready for review unless asked for a draft.
-3. **Title.** One user-visible outcome, 72 characters at most including any
-   prefix. Follow explicit repository requirements, then the user's title
-   convention. Check the issue or ticket the change addresses for its ID.
-   Use recent merged titles only as a fallback.
+3. **Title.** One user-visible outcome, 72 characters at most. Follow explicit
+   repository requirements, then the user's title convention. Use recent
+   merged titles only as a fallback.
 4. **Body.** Write to `body.md`. Use the repo template first, then the owner's
    `<owner>/.github` default template, else: outcome sentence, one visual aid,
    up to 5 one-line bullets for what the aid omits. Describe the change as it

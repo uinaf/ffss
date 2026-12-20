@@ -31,7 +31,7 @@ Merge only when `ready` on the latest head and the user, repository guide, or
 task authorizes merging (using the repo's merge method, e.g.
 `gh pr merge --match-head-commit <sha>`). For squash merges, check the
 proposed commit subject against the commit rules. Set it explicitly if the
-forge would copy a PR-only prefix or append a suffix that breaks the format.
+forge default breaks the format.
 A merge queue only queues the PR:
 wait until it shows merged, and treat a dropped PR as `checks-failed`. Then
 continue to [After merge](#after-merge). Otherwise stop at `ready`.
