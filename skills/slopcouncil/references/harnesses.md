@@ -28,13 +28,17 @@ roster:
   when `model` or `effort` is unset) and an optional `models` discovery command.
 - Save `model` and optional `effort`. A provider-qualified model pins the
   provider. Use `preferred_harness` to try a route first, or `harness` to
-  require it. When the named harness is the current host, use its native
-  subagents; otherwise use its CLI. A required harness never falls back to
-  another one. A seat with `harness` and no `model` uses that harness's
-  default model. A direct user instruction overrides saved routing for this
-  run. Preserve unrelated settings on save.
+  require it. When the named harness is the [current app](#native-subagents),
+  use its native subagents, never its CLI. Otherwise use its CLI. If that
+  route is unavailable, report the seat as missing. A seat with `harness`
+  and no `model` uses that harness's default model. A direct user instruction
+  overrides saved routing for this run. Preserve unrelated settings on save.
 
 ## Native subagents
+
+Identify the current app by its live subagent tool and model catalog. A
+system prompt can name a different harness: Claude models in OpenCode may be
+told they are Claude Code, but the current app is still OpenCode.
 
 Check capabilities at runtime, including in OpenCode or T3 Code. A model
 picker for the parent session alone is insufficient. Verify that each child
