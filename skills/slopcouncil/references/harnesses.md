@@ -28,7 +28,9 @@ roster:
   when `model` or `effort` is unset) and an optional `models` discovery command.
 - Save `model` and optional `effort`. A provider-qualified model pins the
   provider. Use `preferred_harness` to try a route first, or `harness` to
-  require it. A seat with `harness` and no `model` uses that harness's
+  require it. When the named harness is the current host, use its native
+  subagents; otherwise use its CLI. A required harness never falls back to
+  another one. A seat with `harness` and no `model` uses that harness's
   default model. A direct user instruction overrides saved routing for this
   run. Preserve unrelated settings on save.
 
