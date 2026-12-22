@@ -71,8 +71,10 @@ write outside that workspace.
    - scope change: repo or project added or archived in the workspace list;
    - new source on the machine the skill omits;
    - a sweep that reads independent sources in sequence;
+   - multi-call reads the lead runs itself instead of in subagents;
    - duplicated prompts, changed ownership or a missing audit boundary.
-3. Fix mechanical drift in place (renames, scope changes, sweep order) while
+3. Fix mechanical drift in place (renames, scope changes, sweep order,
+   delegation) while
    keeping the user's own edits. Route shared routines to one implementation.
    Ask before changing schedules, source permissions or cleanup authority.
    Take a dead or new source to the user as one

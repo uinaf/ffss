@@ -16,6 +16,12 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
   any change that sticks.
 - **Rules:** wake steps, quiet hours, shared machines, and who starts sessions
   where. Run untrusted code only where allowed.
+- **Keep the lead free:** write this rule into the skill. Hand every read
+  that takes several calls to a background subagent, all launched together,
+  without asking. Give each its section, scope and a read-only limit. Run
+  single-call reads directly. The lead talks to the user, merges findings and
+  makes every shared change. Without subagents, run the same reads in the
+  background.
 - **Cleanup:** stop what you started and remove your own worktrees, emulators,
   and scratch on every host. Confirm a lease, VM, or remote job is gone via
   readback (list or status). Report an unconfirmed one as open, re-check a
@@ -27,8 +33,9 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
 
 For an explicit maintenance request, open with the order of work: one read
 pass that starts every read-only check together, then a write pass with one
-writer per host. Independent hosts go to subagents when the harness has them.
-Changes to shared or live services stay with the lead agent.
+writer per host. List the subagent lanes in a table: one per multi-call check
+or independent host, and which ones a health-only pass launches. Changes to
+shared or live services stay with the lead agent.
 
 Then one section per kind of work:
 

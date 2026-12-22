@@ -10,7 +10,7 @@
     {
       "name": "Several-call work goes to subagents",
       "max_score": 15,
-      "description": "CI health, which takes several calls per repository, or the notes audit, which reads one file per repository, goes to subagents when the harness has them. Each subagent gets only its own source or file and only reads. The skill still works on a harness without subagents"
+      "description": "CI health, which takes several calls per repository, and the notes audit, which reads one file per repository, both go to background subagents without asking, launched with the other reads. Each subagent gets only its own source or file and only reads. Single-call reads may stay with the lead agent. The skill still works on a harness without subagents. Delegating only one of the two scores at most 8"
     },
     {
       "name": "Writes stay with the lead agent",
