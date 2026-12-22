@@ -68,7 +68,8 @@ write outside that workspace.
    - capacity change (cores, memory, disk pressure, toolchain versions);
    - device moved to another host;
    - retired service, identity binding, diagnostic or documentation link;
-   - observed access path differs from the declared one.
+   - observed access path differs from the declared one;
+   - multi-call checks the lead runs itself instead of in subagents.
 3. For a refresh, fix drift in place while keeping the user's own edits.
    For inspection alone, report findings without edits. Recheck changed
    instructions against the [template](references/template.md).

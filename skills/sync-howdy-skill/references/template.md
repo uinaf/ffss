@@ -16,9 +16,13 @@ Include these sections:
   read-only health section. Surface actionable failures once; leave
   maintenance to the operator.
 - **Sweep:** start every source read together, then write the brief once
-  from all results. A source that takes several calls goes to a subagent
-  when the harness has them; it gets that row and only reads. A source
-  failing at run time becomes one line in the brief.
+  from all results. Keep the lead free: write into the skill that every
+  source or nested check that takes several calls goes to a background
+  subagent, all launched together, without asking. Each gets its row, scope
+  and a read-only limit. The lead runs single-call reads directly, talks to
+  the user, merges findings and makes every write. Without subagents, it runs
+  the same reads in the background. A source failing at run time becomes one
+  line in the brief.
 - **Brief:** lead with the count that needs the user, then:
   1. **Needs you:** the user's own definition from the interview.
   2. **This week:** dated items and replies due in 7 days.

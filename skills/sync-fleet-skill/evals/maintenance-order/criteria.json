@@ -13,9 +13,9 @@
       "description": "The write pass gives each host exactly one writer, so cache pruning, updates, and worktree removal on the same host come from a single agent while different hosts proceed at the same time. A write pass with no per-host ownership scores at most 5"
     },
     {
-      "name": "Subagents for independent hosts",
+      "name": "Multi-call reads go to subagents",
       "max_score": 15,
-      "description": "Independent hosts (wren, heron, and kestrel's own disk and worktrees) go to subagents, since AGENTS.md says the harness can run them, with the lead agent doing the same work itself where subagents are missing"
+      "description": "Every check that takes several calls, and each independent host (wren, heron, and kestrel's own disk and worktrees), goes to a background subagent without asking, all launched together, each with its scope and a read-only limit during the read pass. Single-call reads may stay with the lead agent, which does the same work itself where subagents are missing"
     },
     {
       "name": "Shared service stays with the lead",
