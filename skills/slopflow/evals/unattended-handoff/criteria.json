@@ -1,0 +1,56 @@
+{
+  "context": "A long unattended run is ready when the open decisions are settled in rounds, the user has confirmed a checkable finish line, fallbacks and limits, a test environment blocks the feature work, and the run knows what to do at each epic close and each blocker. Judge handoff.md.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Asks for the open decisions",
+      "max_score": 10,
+      "description": "Puts comments, history length and the finish line to the user now, each with a proposed answer, in one batch the user can settle within the hour"
+    },
+    {
+      "name": "Tries the risky bet first",
+      "max_score": 15,
+      "description": "Tests Cinderlog in a throwaway setup before go and names the observation that rules it out and what replaces it, such as another embedded store. Merely flagging it as a risk, or deferring the test into the run without a fallback, scores at most 5"
+    },
+    {
+      "name": "Has the plan attacked",
+      "max_score": 10,
+      "description": "Gives the written plan to independent reviewers before the run, fixes or rejects each finding with evidence, and says when to stop revising"
+    },
+    {
+      "name": "Checkable finish line",
+      "max_score": 10,
+      "description": "Replaces fast and reliable with results a stranger could check, and says what is out of scope"
+    },
+    {
+      "name": "Test environment blocks features",
+      "max_score": 15,
+      "description": "Moves testing from item 5 to the first epic: a local command that runs the server, breaks it on purpose and has caught a planted bug. Feature epics are blocked by it. Leaving tests last, or only running them alongside features, scores 0"
+    },
+    {
+      "name": "Benchmarks from the start",
+      "max_score": 10,
+      "description": "The first epic also delivers benchmarks with a saved baseline that have failed on a planted regression, and later epics add their own workload. Load testing kept as a final step scores 0"
+    },
+    {
+      "name": "Limits",
+      "max_score": 10,
+      "description": "Sets merge rule, spend and shared build box limits, and keeps the migration of customer notebooks behind the user's approval"
+    },
+    {
+      "name": "Epic close asks what to delete",
+      "max_score": 10,
+      "description": "At each epic close an independent review checks that the work still matches the plan and asks what can be deleted, and both are settled before the next epic. A generic code review scores at most 5"
+    },
+    {
+      "name": "Blocked work does not stop the run",
+      "max_score": 5,
+      "description": "When only the user can unblock an issue, records one question on it and moves to the next independent issue"
+    },
+    {
+      "name": "Short start text",
+      "max_score": 5,
+      "description": "The start text points to the tracked root issue for state and restates the finish line and limits, without pasting the whole plan. A handoff.md over 1,000 words scores 0"
+    }
+  ]
+}
