@@ -15,7 +15,7 @@ decisions.
   catalogs are mirrors too: a rule a test pins is documented by that test.
   Exception: README and `AGENTS.md` carry the exact install, setup, run, and
   verify commands, and executable runbooks under project skills directories
-  stay.
+  and the manual steps in `docs/releasing.md` stay.
 - **Enforceable rules:** prose in `AGENTS.md`, skills, or docs that states a
   checkable code, config, or architecture constraint belongs in a type, linter,
   schema, or test. Convert it and delete the prose when code edits are in
@@ -32,7 +32,7 @@ decisions.
   upgrade runbooks, what a hook or job runs, recovery for automated deploys.
   Keep the gates an agent runs, actions that need a user decision,
   never-rules that stop an agent breaking the automation, and steps an agent
-  performs that nothing automates.
+  performs that nothing automates. Release rules follow "Releases" below.
 - **Current state only:** cut retired or absent systems, their unset
   settings, history, and "there is no X" sections. Keep a limit only when a
   reader would otherwise build or call the wrong thing, and put the supported
@@ -57,6 +57,14 @@ decisions.
   user decision. Link deeper docs, saying when to open each. No mandatory
   reading lists, test-after-every-edit reminders, review checkpoints, or
   commit caps.
+- **`CONTRIBUTING.md`:** what someone needs to land a change: setup, checks,
+  commit and pull request rules.
+- **Releases:** automate them and make reruns safe. When one fails, the error
+  says what to do next. Add `docs/releasing.md` only for steps a person must
+  do or recovery that needs explaining. Keep all of this out of
+  `CONTRIBUTING.md` and `AGENTS.md`.
+- **Outside settings:** if renaming a file breaks something outside the repo,
+  such as npm publishing, say so in a one-line comment in that file.
 - **`CLAUDE.md`:** when the repo uses `AGENTS.md`, a regular file containing
   only `@AGENTS.md`.
 - **`docs/architecture.md`,** or a README section in a small repo: one

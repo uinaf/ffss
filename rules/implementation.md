@@ -7,7 +7,7 @@
 - Validate external input at the boundary; prefer validated types over casts, ignores, and non-null assertions.
 - Model lifecycles with meaningful named states (resume, stop, retry, inspect) as explicit state machines with isolated side effects.
 - Preserve error causes and partial failures; keep retries bounded, cancellable, and limited to idempotent transient work.
-- Write no code comments (commits own the why); keep only tool directives, license headers, published API docs, lint-required comments, and `SAFETY:` invariants.
+- Write no code comments (commits own the why); keep only tool directives, license headers, published API docs, lint-required comments, `SAFETY:` invariants, and one line in a file whose name or path an outside setting depends on.
 - Corrections overwrite: code, tests, copy, and docs show current behavior only.
 - Enforce recurring mechanical rules in the closest check. In agent instructions, link the check and keep the decisions it cannot make. Change a product repo's `AGENTS.md` opening scope only on the user's yes.
 - Docs state only what readers must do or not break; link owning code/CI/config and delete mirrors.
