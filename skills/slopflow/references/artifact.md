@@ -68,9 +68,8 @@ each diagram in Mermaid in the Markdown handoff.
 ## Make it portable
 
 As the plan takes shape, connect decisions to the work they imply, its
-order, dependencies and how to verify the outcome. Keep tracking within
-the artifact where it helps the user. Once work is filed, take its state from the
-[tracker](formats.md#board).
+order, dependencies and how to verify the outcome. Once work is filed, link
+to it; its state lives in the [tracker](formats.md#board).
 
 The artifact opens from a double-click, with no server, network or
 build step. Check the handoff from a fresh reader's perspective. Can

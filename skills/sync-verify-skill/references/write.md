@@ -24,16 +24,20 @@ Follow [Rules](../SKILL.md#rules) throughout.
    (env, dependencies, seed data) and report any product-code fault. When it
    still cannot run here, write the skill as a **draft**: mark it unverified,
    leave `synced-at` unset, and list the owed proof steps.
-5. **Write** the generated skill below. For the model kind, load everystate's
-   `formal-verification` skill to write and run the spec first, and store spec
-   files under `model/` unless the repo has a place for them.
+5. **Write** the generated skill below. For the model kind, write and run the
+   check first:
+   - **Tear:** follow `tear skill`. Keep the test beside the project's tests.
+   - **everystate:** load its `formal-verification` skill. Store spec files
+     under `model/` unless the repo has a place for them.
 6. **Prove it.** Follow the generated skill once, as the next agent would. A
    draft skips this step.
    - **App:** confirm a scratch break turns the check red, revert the scratch
      edit, confirm green or record findings, then run cleanup and confirm
      evidence survives.
-   - **Model:** confirm the broken config exits with its property's violation
-     code, and the real config passes or yields findings to report.
+   - **Model (Tear):** plant a bug in scratch and confirm the test fails on the
+     promised invariant. Replay its token, revert, and confirm it passes.
+   - **Model (everystate):** confirm the broken config exits with its property's
+     violation code, and the real config passes or yields findings to report.
 7. **Report:** path, kind, what is proven, bounds, findings, the red-first
    proof, and what stays unverified. A draft says so first, with its owed
    steps.
@@ -78,8 +82,9 @@ the area, the kind, and the changes that trigger it.
 ### Model kind adds
 
 - **Promise:** the property and the harm, one plain sentence each.
-- **Files:** spec, config, and broken config.
-- **Exit codes:** everystate exits `0` on pass, `12` on a violated invariant,
+- **Files:** for Tear, the test, the planted bug as a recorded patch, and the
+  replay command. For everystate, the spec, config, and broken config.
+- **Exit codes** (everystate): it exits `0` on pass, `12` on a violated invariant,
   and `13` on a violated liveness property. Red means the code for the
   property under test; any other code is a broken run.
 - **Conform** (optional): trace log location and the `everystate conform`

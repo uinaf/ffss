@@ -6,7 +6,7 @@ something the reader can do, check, or look up.
 - **Copied config:** replace prose tables of options, defaults, inventories,
   or commands with a link to the owning file and its key or symbol. Read the
   source first; if you can't, flag the suspected copy. Keep rationale,
-  constraints, recovery steps, and examples the source can't hold.
+  constraints, recovery a person must do, and examples the source can't hold.
 - **Vague attribution:** "studies show", "experts agree", and similar unnamed
   authority. Name the source only if the materials do; if the claim is the
   author's own, say so; otherwise flag it. Keep uncertainty the evidence

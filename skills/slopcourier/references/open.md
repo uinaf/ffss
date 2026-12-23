@@ -12,7 +12,8 @@
    `<owner>/.github` default template, else: outcome sentence, one visual aid,
    up to 5 one-line bullets for what the aid omits. Describe the change as it
    stands. Put a closing keyword (`fix:`, `fixes`, `closes`, `resolves`) only
-   before an issue this change resolves; use `Related:` for other links. With
+   before an issue this change resolves; use `Related:` for other links and
+   when live proof is still owed, because merging closes the issue. With
    semantic-release, the `BREAKING CHANGE:` footer holds the complete caller
    migration list.
    Omit file lists, test counts, command logs, review history, finding counts,

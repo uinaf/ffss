@@ -60,8 +60,8 @@ go run <this skill's dir>/scripts/pr-watch/main.go [-R owner/repo] [-since <sinc
   or passed earlier on this commit; a repeated failure is real.
 - **Behind or conflicted:** merge base in, rerun gates, and push. Before
   updating an old PR, verify its problem is still live (intent, callers), then
-  update, rework, or recommend closure. Rebase only when asked: read
-  `git range-diff` and push with
+  update, rework, or recommend closure. Rebase only when the user asks or the
+  repository requires it: read `git range-diff` and push with
   `--force-with-lease=<branch>:<observed head>`.
 
 Apply configured disclosures to thread replies. Post replies and re-requests

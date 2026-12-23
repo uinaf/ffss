@@ -18,10 +18,12 @@ reading it cold, mid-change.
 | Question | Kind |
 | --- | --- |
 | does the feature work for a user? | **app**: launch, drive, capture evidence |
-| can events happen in an order that breaks a promise? | **model**: a TLA+ model checked with [everystate](https://github.com/mattzcarey/everystate/blob/main/skills/formal-verification/SKILL.md) |
+| can events happen in an order that breaks a promise? | **model**: a [Tear](https://github.com/anomalyco/tear) test over the real code, or a TLA+ model checked with [everystate](https://github.com/mattzcarey/everystate/blob/main/skills/formal-verification/SKILL.md) |
 
 An area is one app surface or one promise. When both apply, pair the journey
-with the model. Check the handoff between them.
+with the model. Check the handoff between them. For the model kind, use Tear
+when a test can run the real code through those orders. Use everystate to check
+every order of a design, or one that spans systems no single test can run.
 
 ## Rules
 
