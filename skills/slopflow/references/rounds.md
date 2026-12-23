@@ -59,8 +59,8 @@ line, fallbacks and limits there, link the spec, then paste these rules:
 >   continue with the others. If none answers, ask a fresh session.
 > - **Fallback:** when a listed observation appears, take its fallback and
 >   record the evidence on the issue.
-> - **Failed assumption without a fallback:** stop the epics that depend on it.
->   Record the assumption and the evidence on each one and label it
->   `needs-user`. Continue with the other epics.
-> - **Blocked on the user:** label the issue `needs-user` with one question and
->   take the next independent issue. Stop when none is left.
+> - **Failed assumption without a fallback:** record the evidence on each epic
+>   that depends on it and treat that epic as blocked on the user.
+> - **Blocked on the user:** label the issue or epic `needs-user`, ask one
+>   question in a comment and take the next independent issue. Stop when none
+>   is left.
