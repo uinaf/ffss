@@ -11,8 +11,8 @@ disable-model-invocation: true
 Start from an idea, existing artifact or backlog. For planning, build a
 [project artifact](references/artifact.md) early and revise it with the
 user. Choose the form that makes the project's open questions easiest
-to explore. As decisions settle, connect them to execution and tracking
-in the same artifact.
+to explore. As decisions settle, link each one to the work it implies.
+Once work is filed, the tracker holds progress and the artifact links to it.
 
 When the work spans several epics or will run unattended, plan it in
 [rounds](references/rounds.md): grill, write, attack, repeat. File nothing
@@ -49,8 +49,8 @@ issues' state and proposes structural changes on its epic.
 
 ## Coordinate
 
-- Refresh the artifact from the tracker after decisions, resets and status
-  changes. Keep the agreed design and handoff current.
+- Keep the artifact's agreed design and handoff current after decisions and
+  resets. Read progress from the tracker.
 - Relay a cross-lane dependency with the merge SHA the waiting lane needs.
 - "What needs me": render every lane on one [Board](references/formats.md#board),
   then [Interview](references/formats.md#interview) the user on open

@@ -43,11 +43,14 @@ continue to [After merge](#after-merge). Otherwise stop at `ready`.
   `runs-passed`, `no-runs`, `runs-failed`, or `timeout`.
 - **Direct push or dispatched workflow:** run `pr-watch` with
   `-commit <full sha>`.
-- **On failure:** report the run link, likely cause from the failed job's log,
-  and the revert command for the user: `gh pr revert <number>` (GitLab: a
-  revert branch and `glab mr create`), or `git revert <sha>` where the default
-  branch takes direct pushes (`-m 1` for a merge commit).
+- **On failure:** read the failed job's log. If this change caused it and you
+  were authorized to ship it, fix it in a follow-up PR. If production is
+  broken or other people are blocked, offer the revert immediately:
+  `gh pr revert <number>` (GitLab: a revert branch and `glab mr create`), or
+  `git revert <sha>` where the default branch takes direct pushes (`-m 1` for
+  a merge commit). Otherwise report the run link and likely cause.
 - **Cleanup:** on `runs-passed` or `no-runs`, `pr-watch` prints a `cleanup:`
   line per leftover in this checkout (local branch, worktrees, remote branch,
-  stale `body.md`). Remove them and stop your background watches.
+  stale `body.md`). Remove those your task created, after checking they hold
+  no uncommitted or unpushed work. Stop your background watches.
 - **Report** one line: `cleanup: removed …; kept … because …`.

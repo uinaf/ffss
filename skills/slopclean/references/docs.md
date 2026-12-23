@@ -6,7 +6,8 @@ decisions.
 ## What stays
 
 - **Keep:** owners, non-obvious prerequisites, boundaries, repo conventions,
-  verification scope, recovery paths.
+  verification scope, and recovery that a person must do and that needs
+  explaining.
 - **Cut:** generic advice, directory tours, and duplicates.
 - **No mirrors:** a mirror restates what code, CI, or config already says:
   how a release, deploy, workflow, or tool works, which keys or tasks exist,
@@ -19,7 +20,8 @@ decisions.
 - **Enforceable rules:** prose in `AGENTS.md`, skills, or docs that states a
   checkable code, config, or architecture constraint belongs in a type, linter,
   schema, or test. Convert it and delete the prose when code edits are in
-  scope; otherwise keep the rule and report it as a follow-up.
+  scope; otherwise keep the rule and report it as a follow-up. When phasing
+  in a check, list existing violations one by one and fail on new ones.
 - **Diagrams over walls of text:** a doc that grows with every feature change
   is a mirror. Cut it to what changes only with the architecture: module
   boundaries, main flows, lifecycles, and state machines. Draw each as
@@ -42,7 +44,8 @@ decisions.
   internal URLs, and one-off observations stay out unless the owner adopts
   them. Describe what you left out by category, without the values, and note
   that promoting it needs the maintainer. Public repositories stay
-  self-contained: never move their docs to a private wiki or link one.
+  self-contained: never move their docs to a private wiki or link one,
+  unless the repo states that exception.
 - **Shipped plans go:** delete research, plan, spec, and benchmark docs once
   their subject ships. Don't move them elsewhere.
 - **One mode per doc:** tutorial, how-to, reference, or explanation
@@ -63,8 +66,9 @@ decisions.
   says what to do next. Add `docs/releasing.md` only for steps a person must
   do or recovery that needs explaining. Keep all of this out of
   `CONTRIBUTING.md` and `AGENTS.md`.
-- **Outside settings:** if renaming a file breaks something outside the repo,
-  such as npm publishing, say so in a one-line comment in that file.
+- **Hidden constraints:** if an edit can break something the file doesn't
+  show, such as npm publishing tied to a file name or a job that must never
+  run repository code, say so in one short comment there.
 - **`CLAUDE.md`:** when the repo uses `AGENTS.md`, a regular file containing
   only `@AGENTS.md`.
 - **`docs/architecture.md`,** or a README section in a small repo: one

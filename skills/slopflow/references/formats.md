@@ -9,8 +9,8 @@ user can review:
 
 `WIP 2/3 · landed, not live: #14 40m · oldest in flight 2h · last proven 35m ago`
 
-For an [artifact](artifact.md), refresh progress and open questions from
-the same tracker snapshot. Preserve links between the plan and filed work.
+An [artifact](artifact.md) links to filed work and the board. It keeps no
+status of its own.
 To export a GitHub snapshot:
 
 ```bash
