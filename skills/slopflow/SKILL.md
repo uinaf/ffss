@@ -20,7 +20,8 @@ until the user confirms the finish line, fallbacks and limits.
 
 A plan or handoff is a complete outcome. Settle the design without
 assuming permission to file issues, dispatch lanes or build the product.
-Leave execution questions such as merge policy until execution is requested.
+Outside rounds, leave execution questions such as merge policy until
+execution is requested.
 
 ## Execute
 

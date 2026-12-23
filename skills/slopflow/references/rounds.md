@@ -26,7 +26,8 @@ The user confirms these in one reply:
 - **Finish line:** results a stranger could check, and what is out of scope.
 - **Fallback:** for each risky bet, the observation that ends it and what
   replaces it.
-- **Limits:** merge rule, spend, hosts, and what only the user may do.
+- **Limits:** merge rule, spend, hosts, council seats, and what only the user
+  may do.
 
 The first epic is the lab, and it blocks every feature epic. One local command
 runs the product, and at least one harness of each kind uses it:
@@ -39,7 +40,8 @@ runs the product, and at least one harness of each kind uses it:
 The spec lists the further harnesses the risks call for and the epic that
 adds each one. Each feature epic names the check and the workload it adds.
 
-Then [Groom](setup.md#groom) the epics and [Kick off](setup.md#kickoff).
+Then [Groom](setup.md#groom) the epics, mark each feature epic as blocked by
+the lab in the tracker, and [Kick off](setup.md#kickoff).
 
 ## Unattended run
 
@@ -47,13 +49,17 @@ Start it when the user says so. The goal text links the root issue and
 restates the finish line and limits. State lives in the issue tree, so a
 fresh session can resume from the link.
 
-Copy these rules into the root issue. The run follows what it can read there:
+Paste these rules into the root issue. The run follows what it can read there:
 
-- **A fallback's observation appears:** take the fallback and record the
-  evidence on the issue. For a failed assumption nobody planned for, follow
-  [Design reset](../SKILL.md#hold).
-- **An epic is ready to close:** give the council its diff and the spec. Ask
-  whether the work still matches the plan and what can be deleted. Settle both
-  answers before the next epic starts.
-- **Only the user can unblock an issue:** label it `needs-user` with one
-  question and take the next independent issue. Stop when none is left.
+> - **Order:** the lab epic closes before any feature epic starts.
+> - **Epic close:** give the council seats the epic's diff and the spec. Ask
+>   two questions: does the work still match the plan, and what can we delete?
+>   Settle both answers before the next epic starts. Record a missing seat and
+>   continue with the others. If none answers, ask a fresh session.
+> - **Fallback:** when a listed observation appears, take its fallback and
+>   record the evidence on the issue.
+> - **Failed assumption without a fallback:** stop the epics that depend on it.
+>   Record the assumption and the evidence, and label the root issue
+>   `needs-user`. Continue with the other epics.
+> - **Blocked on the user:** label the issue `needs-user` with one question and
+>   take the next independent issue. Stop when none is left.
