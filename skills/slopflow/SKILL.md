@@ -14,6 +14,10 @@ user. Choose the form that makes the project's open questions easiest
 to explore. As decisions settle, connect them to execution and tracking
 in the same artifact.
 
+When the work spans several epics or will run unattended, plan it in
+[rounds](references/rounds.md): grill, write, attack, repeat. File nothing
+until the user confirms the finish line, fallbacks and limits.
+
 A plan or handoff is a complete outcome. Settle the design without
 assuming permission to file issues, dispatch lanes or build the product.
 Leave execution questions such as merge policy until execution is requested.
