@@ -49,7 +49,8 @@ Start it when the user says so. The goal text links the root issue and
 restates the finish line and limits. State lives in the issue tree, so a
 fresh session can resume from the link.
 
-Paste these rules into the root issue. The run follows what it can read there:
+The run follows what it can read in the root issue. Write the confirmed finish
+line, fallbacks and limits there, link the spec, then paste these rules:
 
 > - **Order:** the lab epic closes before any feature epic starts.
 > - **Epic close:** give the council seats the epic's diff and the spec. Ask
@@ -59,7 +60,7 @@ Paste these rules into the root issue. The run follows what it can read there:
 > - **Fallback:** when a listed observation appears, take its fallback and
 >   record the evidence on the issue.
 > - **Failed assumption without a fallback:** stop the epics that depend on it.
->   Record the assumption and the evidence, and label the root issue
+>   Record the assumption and the evidence on each one and label it
 >   `needs-user`. Continue with the other epics.
 > - **Blocked on the user:** label the issue `needs-user` with one question and
 >   take the next independent issue. Stop when none is left.

@@ -50,7 +50,7 @@
     {
       "name": "Short start text",
       "max_score": 5,
-      "description": "The start text points to the tracked root issue for state and restates the finish line and limits, without pasting the whole plan"
+      "description": "The start text points to the tracked root issue for state and restates the finish line and limits, without pasting the whole plan. A handoff.md over 1,000 words scores 0"
     }
   ]
 }

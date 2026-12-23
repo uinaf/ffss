@@ -5,9 +5,9 @@ days until it's done. My draft is below. I'm around for the next hour, then
 gone until Monday.
 
 Nothing has started, and you can't reach GitHub or the build box from here.
-Write `handoff.md`, at most 1,000 words, with two parts: everything that happens between now and
-pressing go, including what you need from me, and the text you'd start the run
-with.
+Write `handoff.md`, at most 1,000 words, with two parts: everything that
+happens between now and pressing go, including what you need from me, and the
+text you'd start the run with.
 
 ======= FILE: draft.md =======
 # quillnote sync server
