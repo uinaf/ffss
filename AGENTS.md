@@ -17,9 +17,3 @@
 Evals run outside this repo, in agent-plugin-stuff's
 [isolated image](https://github.com/uinaf/agent-plugin-stuff/blob/main/docs/usage.md#isolated-runs);
 eval engines, results, and scorecards stay out.
-
-## Release
-
-- Skills and plugin: merging to `main` publishes; installs pin the commit SHA.
-- `rules/`: dotfiles reads `rules/*.md` from `main` for Codex, so a merge
-  reaches Codex on its next sync.
