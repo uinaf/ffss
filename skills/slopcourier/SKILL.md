@@ -33,24 +33,27 @@ task authorizes merging (using the repo's merge method, e.g.
 proposed commit subject against the commit rules. Set it explicitly if the
 forge default breaks the format.
 A merge queue only queues the PR:
-wait until it shows merged, and treat a dropped PR as `checks-failed`. Then
+wait until it shows merged, and treat a dropped PR as a failed check. Then
 continue to [After merge](#after-merge). Otherwise stop at `ready`.
 
 ## After merge
 
-- **Merged PR:** run `go run <this skill's dir>/scripts/pr-watch/main.go <number or URL>`
-  once. It finds the merge commit and waits for the runs it starts:
-  `runs-passed`, `no-runs`, `runs-failed`, or `timeout`.
-- **Direct push or dispatched workflow:** run `pr-watch` with
-  `-commit <full sha>`.
+- **Merged PR:** run `git ship watch <url> --json`. It finds the merge commit
+  and waits for the runs it starts: `runs_passed`, `no_runs_observed`,
+  `runs_failed` or `timeout`.
+- **Direct push or dispatched workflow:** pass it the commit URL.
+- **Without git-ship:** find the runs with `gh run list --commit <full sha>` and
+  wait with `gh run watch <id> --exit-status`. On GitLab, use
+  `glab ci list --sha <full sha>`. Look again a minute after they finish, in
+  case they started more.
 - **On failure:** read the failed job's log. If this change caused it and you
   were authorized to ship it, fix it in a follow-up PR. If production is
   broken or other people are blocked, offer the revert immediately:
   `gh pr revert <number>` (GitLab: a revert branch and `glab mr create`), or
   `git revert <sha>` where the default branch takes direct pushes (`-m 1` for
   a merge commit). Otherwise report the run link and likely cause.
-- **Cleanup:** on `runs-passed` or `no-runs`, `pr-watch` prints a `cleanup:`
-  line per leftover in this checkout (local branch, worktrees, remote branch,
-  stale `body.md`). Remove those your task created, after checking they hold
+- **Cleanup:** once runs pass or none start, look for leftovers: local branch,
+  worktrees, remote branch and a stale `body.md`. git-ship lists all but the
+  last in `leftovers`. Remove those your task created, after checking they hold
   no uncommitted or unpushed work. Stop your background watches.
 - **Report** one line: `cleanup: removed …; kept … because …`.
