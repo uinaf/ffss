@@ -24,7 +24,7 @@ jobs:
       skills: ${{ startsWith(github.ref, 'refs/heads/sync/mattpocock-') || contains(fromJSON(steps.changes.outputs.changes), 'skills') }}
     steps:
       - id: changes
-        uses: uinaf/.github/.github/actions/changes@a115c434586b7293d382aa660db51f2fc5d9c889 # v4.2.1
+        uses: uinaf/.github/.github/actions/changes@5f3901bedcc798f8c00bbbd6775e56f5e4a5c99f # v4.3.1
         with:
           filters: |
             skills:
@@ -102,4 +102,4 @@ jobs:
 
       - name: Scan
         if: ${{ !cancelled() }}
-        uses: uinaf/.github/.github/actions/scan@a115c434586b7293d382aa660db51f2fc5d9c889 # v4.2.1
+        uses: uinaf/.github/.github/actions/scan@5f3901bedcc798f8c00bbbd6775e56f5e4a5c99f # v4.3.1
