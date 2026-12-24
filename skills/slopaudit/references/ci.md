@@ -53,7 +53,10 @@ Smallest that removes the cause:
 3. The repo's existing change filter. Lanes run unless every changed path is
    excluded, so an unlisted path wastes a run instead of skipping one, and a
    test fails when a tracked path reaches a heavy lane unclassified.
-4. New code, last, with a test and the minutes it saves.
+4. A skip for default-branch jobs whose tree already passed on the merged PR.
+   Use [`actions/passed`](https://github.com/uinaf/.github#skip-jobs-that-already-passed)
+   or borrow its idea. Keep the jobs that save caches, release, or deploy.
+5. New code, last, with a test and the minutes it saves.
 
 A paid service or a hosted server needs a saving that dwarfs its upkeep.
 State what each fix keeps: the default-branch result, cache writes, required
