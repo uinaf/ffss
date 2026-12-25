@@ -29,7 +29,6 @@ jobs:
           filters: |
             skills:
               - 'skills/**'
-              - 'evals/**'
               - 'README.md'
               - 'licenses/**'
               - '.github/workflows/skills.yml'
