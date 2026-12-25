@@ -8,7 +8,7 @@
 - Model lifecycles with meaningful named states (resume, stop, retry, inspect) as explicit state machines with isolated side effects.
 - Preserve error causes and partial failures; keep retries bounded, cancellable, and limited to idempotent transient work.
 - Before adding complexity for an unlikely race or edge case, explain the failure, its likelihood and the cost, then get agreement.
-- Write no code comments by default; commits own the why. One short line may state a constraint the code can't show, such as a security boundary or a file name an outside service depends on. Tool directives, license headers, published API docs, lint-required comments and `SAFETY:` invariants stay.
+- Follow the repository's comment style. Comment only what the code can't show, such as a security boundary or a file name an outside service depends on. Tool directives, license headers, published API docs, lint-required comments and `SAFETY:` invariants stay.
 - Corrections overwrite: code, tests, copy, and docs show current behavior only.
 - Enforce recurring mechanical rules in the closest check. In agent instructions, link the check and keep the decisions it cannot make. Change a product repo's `AGENTS.md` opening scope only on the user's yes.
 - Docs state only what readers must do or not break; link owning code/CI/config and delete mirrors.
