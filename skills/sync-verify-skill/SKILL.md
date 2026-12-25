@@ -43,6 +43,9 @@ spans systems no single test can run.
 
 Every check you write or update follows these:
 
+- **Small first.** Start with one journey: the main thing a user does, up to its
+  saved result. Unit tests keep the single rules, such as limits and duplicates.
+  A bug that happened, or the change in front of you, earns the next case.
 - **Red first.** A check is proof only after you saw it fail on a broken
   variant: a removed guard, two steps reordered, or a feature switched off.
   Keep the broken variant as a second config or recorded command, and revert

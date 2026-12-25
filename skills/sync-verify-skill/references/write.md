@@ -10,13 +10,12 @@ Follow [Rules](../SKILL.md#rules) throughout.
 2. **Pick the kind** from [SKILL.md](../SKILL.md). Pair both when the
    end state depends on event order.
 3. **Read the repo.** Answer from code and docs before asking the user:
-   - **App:** the user-facing surface; local start command, ports, env, seed
-     data, and auth; existing drivers (Playwright, simulators, CLI harnesses,
-     HTTP); capturable evidence; whether two instances can run side by side.
-    - **Integration:** trace the shipped entrypoint, identity, configuration,
-      runtime boundaries, external protocol, persistence and recovery. Compare
-      each with the harness. Include existing data and independent cold starts.
-    - **Model:** the promise where a break harms users and tests rarely reach
+   - **App:** the main journey; local start command, ports, env, seed data, and
+     auth; existing drivers (Playwright, simulators, CLI harnesses, HTTP).
+   - **App that calls another service:** also trace identity, configuration, the
+     external protocol, persistence and recovery, and compare each with the
+     harness.
+   - **Model:** the promise where a break harms users and tests rarely reach
      the case, the code keeping it, and the events that interleave.
    Ask only what the repo cannot show, one question at a time with a
    recommendation.
@@ -45,6 +44,19 @@ Follow [Rules](../SKILL.md#rules) throughout.
    proof, and what stays unverified. A draft says so first, with its owed
    steps.
 
+## Size
+
+The first version proves one journey and stops there.
+
+- One script of at most 150 lines, and a `SKILL.md` that fits one screen, about
+  60 lines.
+- Use the driver the repo has. Without one, use what the platform ships, and ask
+  before adding a dependency.
+- When the journey needs more, cut cases first. Name what you left out under
+  **Scope**.
+
+Later cases come from incidents and changes, in [Update](update.md) mode.
+
 ## Generated skill
 
 `SKILL.md` with frontmatter `name: verify-<area>` and a `description` naming
@@ -55,32 +67,27 @@ the area, the kind, and the changes that trigger it.
 - **Run:** one command with a pinned tool version and the pass result.
 - **Red:** broken variant command and the expected red result.
 - **Covers:** files, functions, and `synced-at` commit.
-- **Scope:** bounds, assumptions, and exclusions.
-- **Evidence by environment:** revision, command, expected and observed result,
-  boundaries crossed, substitutions, gaps and redacted artifact paths. Give
-  each untested critical boundary a runnable check or an explicit blocker.
+- **Scope:** what a pass covers, what is substituted, and one line for each
+  critical boundary left untested.
 
 ### App kind adds
 
-- **Launch:** command reaching a usable state from empty data, ports and
-  side-by-side isolation, and the ready signal.
-- **Doctor:** one read-only check confirming the build under test and its seed
-  data.
+The script does all four, and the skill gives each one line:
+
+- **Launch:** start the real app on a free port with its own empty data, and
+  wait for its ready signal.
 - **Drive:** real selectors, commands, and routes from this repo.
-- **Evidence:** what to capture and where, covering each user-visible result
-  and side effect (requests, stored data, sent messages).
+- **Evidence:** the visible result and its side effect, such as stored data.
 - **Cleanup:** stop what the run started; keep evidence.
-- **Features:** `features/<feature>.md`, one file per user-facing feature,
-  with how a user reaches it, how to drive it, and the proving end state.
-- **Integration:** drive the assembled app with realistic responses, delays,
-  cancellation and missing acknowledgements. Assert durable effects and their
-  count, reload or restart, then check the next action. Record which live
-  differences each negative control catches.
-- **After deployment:** for critical integrations, verify the deployed revision
-  through an authenticated journey with a dedicated identity, bounded cost
-  and allowed effects. Use a fresh marker. Check completion, persistence,
-  settlement and continued use. Stop on ambiguity; never replay a paid action.
-  Keep this separate from health probes and deterministic local checks.
+
+Add a part below only when the repo meets its condition:
+
+| Part | When |
+| --- | --- |
+| **Doctor:** one read-only check of the build under test and its seed data | a run can hit a wrong build or stale data |
+| **Features:** `features/<feature>.md` with how to reach it, drive it, and its proving end state | the skill covers more than three journeys |
+| **Integration:** realistic responses, delays, cancellation and missing acknowledgements; durable effects and their count after a restart | the app calls another service, or an incident happened at such a boundary |
+| **After deployment:** an authenticated journey on the deployed revision, with a dedicated identity, bounded cost, a fresh marker, and a stop on ambiguity; a paid action runs once | a critical integration is deployed |
 
 ### Model kind adds
 
