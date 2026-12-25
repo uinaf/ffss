@@ -43,9 +43,9 @@ Per agent-written PR in the window (sample if many):
 
 Cluster by mistake. Count each cluster, link two or three
 examples, and check whether an existing skill, rule, or check already claims
-to prevent it. A mistake that a maintainer of someone else's project had to
-correct ranks first, whatever its count. A written lesson that keeps recurring means the text doesn't
-work.
+to prevent it. A written lesson that keeps recurring means the text doesn't
+work. A mistake that a maintainer of someone else's project had to correct
+ranks first, whatever its count.
 
 Cost per merged PR: commits after opening, review rounds, CI runs and reruns,
 time from first commit to merge and deploy. Name the costliest and any still
