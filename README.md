@@ -14,14 +14,14 @@ Choose your client.
 
 ```text
 /plugin marketplace add uinaf/ffss
-/plugin install ffss@ffss
+/plugin install ffss@uinaf
 ```
 
 **Codex CLI**
 
 ```sh
 codex plugin marketplace add uinaf/ffss
-codex plugin add ffss@ffss
+codex plugin add ffss@uinaf
 ```
 
 **Grok CLI**
