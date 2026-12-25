@@ -29,6 +29,7 @@ Follow [Rules](../SKILL.md#rules) throughout.
    - **Tear:** follow `tear skill`. Keep the test beside the project's tests.
    - **everystate:** load its `formal-verification` skill. Store spec files
      under `model/` unless the repo has a place for them.
+   - **Another tool:** follow the project's setup and the tool's own guide.
 6. **Prove it.** Follow the generated skill once, as the next agent would. A
    draft skips this step.
    - **App:** confirm a scratch break turns the check red, revert the scratch
@@ -38,6 +39,8 @@ Follow [Rules](../SKILL.md#rules) throughout.
      promised invariant. Replay its token, revert, and confirm it passes.
    - **Model (everystate):** confirm the broken config exits with its property's
      violation code, and the real config passes or yields findings to report.
+   - **Model (another tool):** plant a bug in the code or the model, confirm the
+     tool reports the promised property, revert, and confirm it passes.
 7. **Report:** path, kind, what is proven, bounds, findings, the red-first
    proof, and what stays unverified. A draft says so first, with its owed
    steps.
@@ -83,10 +86,12 @@ the area, the kind, and the changes that trigger it.
 
 - **Promise:** the property and the harm, one plain sentence each.
 - **Files:** for Tear, the test, the planted bug as a recorded patch, and the
-  replay command. For everystate, the spec, config, and broken config.
-- **Exit codes** (everystate): it exits `0` on pass, `12` on a violated invariant,
-  and `13` on a violated liveness property. Red means the code for the
-  property under test; any other code is a broken run.
+  replay command. For everystate, the spec, config, and broken config. For
+  another tool, the check, its broken variant and how to rerun a failure.
+- **Results:** how the tool reports a pass, each kind of violation and a broken
+  run. Red means the violation of the property under test. everystate exits `0`
+  on pass, `12` on a violated invariant and `13` on a violated liveness
+  property; any other code is a broken run.
 - **Conform** (optional): trace log location and the `everystate conform`
   command.
 - **Bridge to code:** name the concrete test or journey for each critical
