@@ -14,14 +14,14 @@ Choose your client.
 
 ```text
 /plugin marketplace add uinaf/ffss
-/plugin install ffss@ffss
+/plugin install ffss@uinaf
 ```
 
 **Codex CLI**
 
 ```sh
 codex plugin marketplace add uinaf/ffss
-codex plugin add ffss@ffss
+codex plugin add ffss@uinaf
 ```
 
 **Grok CLI**
@@ -29,6 +29,8 @@ codex plugin add ffss@ffss
 ```sh
 grok plugin install uinaf/ffss --trust
 ```
+
+Installed as `ffss@ffss`? Follow [the steps to switch](https://github.com/uinaf/ffss/pull/398).
 
 ## Skills
 
