@@ -1,6 +1,6 @@
 ---
 name: slopcourier
-description: "Open, update, and babysit a PR or MR until ready, then watch post-merge, direct-push, or dispatched runs. Use before any `gh pr create`, `gh pr edit`, `glab mr create`, `glab mr update`, or PR/MR title or body edit, and to ship a PR."
+description: "Everything about a pull request (PR, MR): open it, write or tighten its title or description, answer review or CI feedback, merge it, and watch runs after a merge, push or dispatch. Load before the first step, even for \"just merge it\" or when you only write the commands."
 ---
 
 # Slopcourier

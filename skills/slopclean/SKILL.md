@@ -1,6 +1,6 @@
 ---
 name: slopclean
-description: "Remove AI tells, prune redundant tests and repair stale docs or agent guides."
+description: "Remove AI tells, prune redundant tests, repair stale docs, and write or clean agent guides, rules, skills and prompts."
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,9 @@ public API; house style wins.
 
 Read the matching reference (source-and-test diffs need both):
 [prose](references/prose.md), [code](references/code.md),
-[tests](references/tests.md), [docs and agent guides](references/docs.md).
+[tests](references/tests.md), [docs](references/docs.md),
+[agent files](references/agent-files.md): guides, rules, skills and prompts, new
+ones too. An agent guide needs docs and agent files.
 
 Every contract keeps at least one automated proof the gate runs, which fails
 when the contract breaks: a test at its strongest boundary, or a type,
