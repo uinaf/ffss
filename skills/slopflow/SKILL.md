@@ -13,9 +13,12 @@ Start from an idea, existing artifact or backlog. For planning, start a
 user. As decisions settle, link each one to the work it implies.
 Once work is filed, the tracker holds progress and the artifact links to it.
 
-When the work spans several epics or will run unattended, plan it in
+When new work spans several epics or will run unattended, plan it in
 [rounds](references/rounds.md): grill, write, attack, repeat. File nothing
 until the user confirms the finish line, fallbacks and limits.
+
+A backlog to sort needs no rounds, lab epic or merge rule: go straight to
+[Groom](references/setup.md#groom).
 
 A plan or handoff is a complete outcome. Settle the design without
 assuming permission to file issues, dispatch lanes or build the product.
