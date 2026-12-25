@@ -3,15 +3,17 @@
 1. **Gates.** The repo's required checks pass on this revision. Commit no
    media the project does not own, such as other people's avatars: a pushed
    commit stays fetchable by SHA.
-2. **Branch.** One task branch. Update the existing PR when one exists. Open
-   ready for review unless asked for a draft.
+2. **Branch.** One task branch. Run `gh pr list --head <branch>`
+   (`glab mr list --source-branch <branch>`). If it shows a PR, update that one.
+   Open ready for review unless asked for a draft.
 3. **Title.** One user-visible outcome, 72 characters at most. Follow explicit
    repository requirements, then the user's title convention. Use recent
    merged titles only as a fallback.
-4. **Body.** Write to `body.md`. Use the repo template first, then the owner's
-   `<owner>/.github` default template, else: outcome sentence, one visual aid,
-   up to 5 one-line bullets for what the aid omits. Describe the change as it
-   stands. Put a closing keyword (`fix:`, `fixes`, `closes`, `resolves`) only
+4. **Body.** Write to `body.md`. Use the repo's template. If it has none, look
+   for the owner's default: `gh api repos/<owner>/.github/contents/.github`, or
+   the root or `docs/` there. If that has none too: outcome sentence, one visual
+   aid, up to 5 one-line bullets for what the aid omits. Describe the change as
+   it stands. Put a closing keyword (`fix:`, `fixes`, `closes`, `resolves`) only
    before an issue this change resolves; use `Related:` for other links and
    when live proof is still owed, because merging closes the issue. With
    semantic-release, the `BREAKING CHANGE:` footer holds the complete caller
