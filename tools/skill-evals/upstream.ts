@@ -8,12 +8,7 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const source = "https://github.com/mattpocock/skills.git";
 export const pin = "tools/skill-evals/mattpocock.rev";
 export const license = "licenses/mattpocock.txt";
-const skills = [
-  "engineering/codebase-design",
-  "engineering/diagnosing-bugs",
-  "productivity/grilling",
-  "productivity/writing-for-agents",
-];
+const skills = ["productivity/grilling"];
 export const packages = skills.map(skill => skill.split("/")[1]);
 
 function snapshot(repo: string, ref: string) {

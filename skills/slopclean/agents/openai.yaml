@@ -1,6 +1,6 @@
 interface:
   display_name: "slopclean"
-  short_description: "Strip AI tells, prune a test suite, or fix drifted docs"
+  short_description: "Strip AI tells, prune tests, fix docs, or write agent files"
   default_prompt: "Use $slopclean to clean the requested artifact in place. Preserve voice, behavior, public API, and meaningful test coverage; in docs and agent guides, correct claims their owning source contradicts. Simplify only what adds no value and report defects separately."
 
 policy:

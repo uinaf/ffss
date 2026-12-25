@@ -1,4 +1,4 @@
-# Docs and agent guides
+# Docs
 
 Check every claim against its owning source. Keep what changes a reader's
 decisions.

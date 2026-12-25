@@ -15,7 +15,7 @@ test("the plugin ships no symlinks", () => {
 });
 
 test("sync accepts content updates but stops for new files, missing files and licensing changes", () => {
-  const paths = [...globSync(`skills/{${packages.join(",")}}/**/*.*`, { cwd: root }), license, pin];
+  const paths = [...packages.flatMap(name => globSync(`skills/${name}/**/*.*`, { cwd: root })), license, pin];
   const files = new Map(paths.map(path => [path, readFileSync(resolve(root, path), "utf8")]));
   const skill = "skills/grilling/SKILL.md";
   assert.equal(changes(files).size, 0);
