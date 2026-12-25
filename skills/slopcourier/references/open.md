@@ -34,8 +34,8 @@
    No Go: say `bodycheck` did not run.
 7. **Submit the checked file.** `gh pr create --body-file body.md` or
    `gh pr edit --body-file body.md`; on GitLab,
-   `glab mr create --description "$(cat body.md)"` or
-   `glab mr update --description "$(cat body.md)"`. Remove `body.md` once
+   `glab mr create --description-file body.md` or
+   `glab mr update --description-file body.md`. Remove `body.md` once
    submitted so later commits never stage it.
 
 Report the PR URL and head commit, then continue to [Babysit](babysit.md).

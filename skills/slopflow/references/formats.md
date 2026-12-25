@@ -17,7 +17,8 @@ To export a GitHub snapshot:
 go run <this skill's dir>/scripts/board/main.go github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <snapshot.json>
 ```
 
-For other trackers, use the [board contract](../scripts/board/main.go).
+For other trackers, run `go doc` in this skill's `scripts/board/` to print the
+JSON contract.
 For a standalone static snapshot, use `render <board.json> <out.html>`.
 For text-only reports, use a Markdown table with one row per issue
 (lane, issue, status, change request, head, proof, unverified).

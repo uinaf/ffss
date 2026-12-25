@@ -42,8 +42,9 @@ A brief carries, in order:
 2. **Authority:** branches, change requests, and merges in the repository
    under the merge rule from [Kickoff](#kickoff).
 3. **Hosts:** where builds run and the [Host limits](#host-limits).
-4. **Proof:** what done means for each issue. The lane fixes its own findings
-   and leftovers in place and deletes its scratch before reporting.
+4. **Proof:** the check that shows each issue done, run on real input. The
+   lane keeps its regression test in the change, fixes its own findings,
+   deletes its scratch, and lists what it did not check.
 5. **Delivery:** `slopcourier` for every change request. Before merge, fix
    each AI review bot finding on the final head or reject it with evidence on
    its thread.

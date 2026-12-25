@@ -80,8 +80,8 @@ nothing.
 
 ## Close out
 
-An epic closes only when each planned issue is proven or waived. Failed or
-abandoned work survives as a branch or patch linked from its issue. Findings
+An epic closes only when each planned issue is proven or waived, and the
+coordinator has opened the evidence. Failed or abandoned work survives as a branch or patch linked from its issue. Findings
 outside an issue become sub-issues of the epic.
 
 A lane is done when its epic checklist is current, its follow-ups are filed,

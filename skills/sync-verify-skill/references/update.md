@@ -45,4 +45,6 @@ checkout.
    - **in sync:** no change needed, rerun passed;
    - **updated:** check changed and passes;
    - **bug:** code breaks the promise;
-   - **blocked:** check cannot run here, with owed steps.
+   - **blocked:** check cannot run here, with owed steps. Write them in the
+     same two passes: first all as-is runs, where only runs that share a port
+     or data take turns, then edits and red runs, one check at a time.

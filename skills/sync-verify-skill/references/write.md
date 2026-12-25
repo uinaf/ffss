@@ -101,9 +101,11 @@ Add a part below only when the repo meets its condition:
   replay command. For everystate, the spec, config, and broken config. For
   another tool, the check, its broken variant and how to rerun a failure.
 - **Results:** how the tool reports a pass, each kind of violation and a broken
-  run. Red means the violation of the property under test. everystate exits `0`
-  on pass, `12` on a violated invariant and `13` on a violated liveness
-  property; any other code is a broken run.
+  run. Red means the violation of the property under test. everystate exits
+  `12` on a violated invariant and `13` on a violated liveness property. Exit
+  `0` is a pass only with the expected number of distinct states, so record
+  that number: a config without `INIT` and `NEXT` checks 0 states and exits
+  `0`. Any other code is a broken run.
 - **Conform** (optional): trace log location and the `everystate conform`
   command.
 - **Bridge to code:** name the concrete test or journey for each critical

@@ -21,8 +21,8 @@ PR's own forge.
 ## GitHub
 
 `gh` 2.99+ takes a repeatable `--attach` on `pr create`, `pr edit`,
-`pr comment`, and the `issue` equivalents. `gh pr review` doesn't; use
-`gh pr comment` for review media.
+`pr comment`, and the `issue` equivalents. `gh pr review` takes it from 2.107;
+before that, use `gh pr comment` for review media.
 
 - Video embeds as a bare URL on its own line. No `![]()`, no alt text.
 - `--attach` doesn't work with `--web` or `--dry-run`. Retry a failed upload
