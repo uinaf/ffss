@@ -27,9 +27,10 @@ checkout.
      update the property or journey and cite the evidence;
    - **promise may be broken** (no evidence of intent): keep the check as is
      and let the rerun decide.
-4. **Update from the code** before rerunning: apply step 3 edits, add coverage
-   for missing journeys and boundaries using [the generated skill requirements](write.md#generated-skill),
-   and remove steps, features, and checks whose code is
+4. **Update from the code** before rerunning: apply step 3 edits, add a case
+   for each incident and changed promise without one, and use the
+   [parts](write.md#generated-skill) of a new skill. The [size](write.md#size)
+   limits a first version only. Also remove steps, features, and checks whose code is
    gone. Keep bounds unless the change invalidates them.
 5. **Rerun and judge.** A pass gets a fresh red-first proof, then `synced-at`
    moves. Judge any failure against the real code:
