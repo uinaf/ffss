@@ -7,7 +7,8 @@
    one-line reason each. Of an overlap, keep the clearest issue.
 3. Map every remaining issue to one epic. Group by feature or root cause so
    one lane builds and proves every surface of a fix. An epic holds issues
-   from its own repository; an issue fixed elsewhere links to the issue there.
+   from its own repository. An issue whose fix is in another repository stays
+   in an epic here, blocked by the issue there.
 4. Show the epic map as a [Board](formats.md#board), settle closes and open
    questions by [Interview](formats.md#interview), and apply them on the
    user's OK: one root issue, each epic its sub-issue, each issue a sub-issue
@@ -17,7 +18,8 @@
 
 Before dispatch, reuse the artifact to agree on the system's behavior
 and how its parts fit together. Without an artifact, show the design
-directly. Show the main flow, module boundaries and owning lanes.
+directly. Show the main flow, each module with its owning lane, and the
+functions and types that cross between lanes.
 Include a state diagram for each lifecycle the epics touch.
 
 Use the simplest form that makes the design clear. A short walkthrough

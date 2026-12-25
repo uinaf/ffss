@@ -26,13 +26,16 @@ Beside an HTML board, list each lane's head, proof, and what stays unverified.
 
 ## Interview
 
-In conversation, ask one decision at a time with options and a
-recommendation. Keep all open choices visible in the artifact.
+Every question has options and a recommendation. Count the open decisions; an
+OK on what you propose, such as an epic map, isn't one.
 
-For four or more decisions, group them in the artifact. Without an
-artifact, use the board script's `decide` command for one script-free
-page. Include each question, options, recommendation and a copyable reply.
-Ask for one reply and record each answer in the plan or on its issue.
+- **Up to three:** ask only the most important one and name what comes next.
+  Keep all open choices visible in the artifact.
+- **Four or more:** group them in the artifact, with a copyable reply. Without
+  an artifact, use the board script's `decide` command for one script-free
+  page. Ask for one reply.
+
+Record each answer in the plan or on its issue.
 
 ## Ledger
 
