@@ -30,8 +30,10 @@ checkout.
 4. **Update from the code** before rerunning: apply step 3 edits, add a case
    for each incident and changed promise without one, and use the
    [parts](write.md#generated-skill) of a new skill. The [size](write.md#size)
-   limits a first version only. Also remove steps, features, and checks whose code is
-   gone. Keep bounds unless the change invalidates them.
+   limits a first version only. Make the same change in the test files that
+   the check runs; when this copy lacks one, owe that edit by file and line.
+   Also remove steps, features, and checks whose code is gone. Keep bounds
+   unless the change invalidates them.
 5. **Rerun and judge.** A pass gets a fresh red-first proof, then `synced-at`
    moves. Judge any failure against the real code:
    - **Model:** replay the counterexample step by step. A step the code cannot
@@ -45,6 +47,11 @@ checkout.
    - **in sync:** no change needed, rerun passed;
    - **updated:** check changed and passes;
    - **bug:** code breaks the promise;
-   - **blocked:** check cannot run here, with owed steps. Write them in the
-     same two passes: first all as-is runs, where only runs that share a port
-     or data take turns, then edits and red runs, one check at a time.
+   - **blocked:** check cannot run here. It keeps its old `synced-at` and gets
+     owed steps.
+
+Write the owed steps of all blocked checks as one plan in two passes:
+
+1. **As-is runs of every check.** Name which ones take turns because they share
+   a port or data, and which can start at once.
+2. **One check at a time:** remaining edits, red-first proof, then `synced-at`.
