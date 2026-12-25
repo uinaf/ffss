@@ -40,7 +40,9 @@ Follow [Rules](../SKILL.md#rules) throughout.
      violation code, and the real config passes or yields findings to report.
    - **Model (another tool):** plant a bug in the code or the model, confirm the
      tool reports the promised property, revert, and confirm it passes.
-7. **Report:** path, kind, what is proven, bounds, findings, the red-first
+7. **Point to it.** When the repo's agent guide says how to prove a change, name
+   the new skill there.
+8. **Report:** path, kind, what is proven, bounds, findings, the red-first
    proof, and what stays unverified. A draft says so first, with its owed
    steps.
 
@@ -74,10 +76,12 @@ the area, the kind, and the changes that trigger it.
 
 The script does all four, and the skill gives each one line:
 
-- **Launch:** start the real app on a free port with its own empty data, and
-  wait for its ready signal.
-- **Drive:** real selectors, commands, and routes from this repo.
-- **Evidence:** the visible result and its side effect, such as stored data.
+- **Launch:** the repo's own start and seed commands, with data of its own. Pick
+  another port only when the app reads one. Wait for the ready signal.
+- **Drive:** the repo's driver as installed, with its real selectors, commands,
+  and routes.
+- **Evidence:** the visible result and its side effect, such as stored data,
+  kept out of Git.
 - **Cleanup:** stop what the run started; keep evidence.
 
 Add a part below only when the repo meets its condition:
