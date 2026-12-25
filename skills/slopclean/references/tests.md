@@ -38,7 +38,7 @@ when a contract breaks and survives refactors
 2. **Baseline** at a pinned revision: counts, test and support lines,
    coverage from the repo's command, per-file results, and suite CPU time
    (`user` plus `sys`; elapsed time hides work on many cores). Report failing
-   tests as defect candidates.
+   tests as defect candidates and keep them as they are, still failing.
 3. **Read by owner.** Split along production owners; read each test with its
    owner.
 4. **Mark each test:** R (retain: the contract and the bug it catches), F (fix

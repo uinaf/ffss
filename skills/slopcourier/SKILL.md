@@ -58,4 +58,5 @@ continue to [After merge](#after-merge). Otherwise stop at `ready`.
   worktrees, remote branch and a stale `body.md`. git-ship lists all but the
   last in `leftovers`. Remove those your task created, after checking they hold
   no uncommitted or unpushed work. Stop your background watches.
-- **Report** one line: `cleanup: removed …; kept … because …`.
+- **Report** the merge commit, how its runs ended, and one line for everything
+  you removed or stopped: `cleanup: removed …; kept … because …`.
