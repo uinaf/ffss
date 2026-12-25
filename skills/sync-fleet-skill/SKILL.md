@@ -19,8 +19,10 @@ write outside that workspace.
 
 1. **Locate.** Find the workspace and its skills directory from its agent
    guide, else the harness's project skills directory. Target
-   `<skills>/fleet/`. If the workspace is pushed anywhere public, use a path
-   `git check-ignore` confirms or one outside the repository, and say which.
+   `<skills>/fleet/`. If the workspace is pushed anywhere public, add
+   `<skills>/fleet/` to its `.gitignore` and confirm with `git check-ignore`, or
+   use a path outside the repository. Say which. Dependency and build folders
+   are ignored too, but a reinstall deletes them.
 2. **Inventory.** Read what this machine shows before asking: OS, cores, and
    memory; SSH config hosts; tailnet peers; remote-build or lease CLIs on
    `PATH`; host and agent diagnostics in setup guides and task runners;

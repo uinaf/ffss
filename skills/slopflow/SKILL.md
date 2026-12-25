@@ -13,9 +13,12 @@ Start from an idea, existing artifact or backlog. For planning, start a
 user. As decisions settle, link each one to the work it implies.
 Once work is filed, the tracker holds progress and the artifact links to it.
 
-When the work spans several epics or will run unattended, plan it in
+When new work spans several epics or will run unattended, plan it in
 [rounds](references/rounds.md): grill, write, attack, repeat. File nothing
 until the user confirms the finish line, fallbacks and limits.
+
+A backlog to sort needs no rounds, lab epic or merge rule: go straight to
+[Groom](references/setup.md#groom).
 
 A plan or handoff is a complete outcome. Settle the design without
 assuming permission to file issues, dispatch lanes or build the product.
@@ -80,9 +83,10 @@ nothing.
 
 ## Close out
 
-An epic closes only when each planned issue is proven or waived. Failed or
-abandoned work survives as a branch or patch linked from its issue. Findings
-outside an issue become sub-issues of the epic.
+An epic closes only when each planned issue is proven or waived, and the
+coordinator has opened the evidence. Failed or abandoned work survives as a
+branch or patch linked from its issue. Findings outside an issue become
+sub-issues of the epic.
 
 A lane is done when its epic checklist is current, its follow-ups are filed,
 and it has removed its worktrees, branches, devices, scratch, and locks on

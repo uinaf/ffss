@@ -20,9 +20,10 @@ write outside that workspace.
 
 1. **Locate.** Find the workspace and its skills directory from its agent
    guide, else the harness's project skills directory. Target
-   `<skills>/howdy/SKILL.md`. If the workspace is pushed anywhere public, use
-   a path `git check-ignore` confirms or one outside the repository, and say
-   which.
+   `<skills>/howdy/SKILL.md`. If the workspace is pushed anywhere public, add
+   `<skills>/howdy/` to its `.gitignore` and confirm with `git check-ignore`,
+   or use a path outside the repository. Say which. Dependency and build
+   folders are ignored too, but a reinstall deletes them.
 2. **Inventory.** Read what the machine and workspace show before asking:
    project or repo list, configured MCP servers (`.mcp.json`, harness MCP
    list), and CLIs on `PATH` (`gh`, `glab`, `jira`, `gog`, mail and calendar
@@ -68,18 +69,17 @@ write outside that workspace.
 2. Classify each difference as **drift**:
    - dead source: auth expired, MCP server or CLI gone;
    - renamed tool, flag, owner, or repo;
-   - scope change: repo or project added or archived in the workspace list;
-   - new source on the machine the skill omits;
+   - scope change: a repo or project that the workspace list gained or lost;
+   - new source: a service on the machine that the skill omits;
    - a sweep that reads independent sources in sequence;
    - multi-call reads the lead runs itself instead of in subagents;
    - duplicated prompts, changed ownership or a missing audit boundary.
-3. Fix mechanical drift in place (renames, scope changes, sweep order,
-   delegation) while
-   keeping the user's own edits. Route shared routines to one implementation.
+3. Fix mechanical drift in place (renames, sweep order, delegation) while
+   keeping the user's own edits. Add a gained repo to every row that names
+   repos, and drop a lost one. Route shared routines to one implementation.
    Ask before changing schedules, source permissions or cleanup authority.
-   Take a dead or new source to the user as one
-   [Interview](#write) question each; until answered, mark the row
-   unavailable.
+   Take a dead or new source to the user as one [Interview](#write) question
+   each, with your recommendation; until answered, mark the row unavailable.
 4. **Report** one line per drift: what changed and what you did. Done when
    every row in the source table has a fresh probe result or a pending
    question.

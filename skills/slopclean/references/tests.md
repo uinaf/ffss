@@ -38,7 +38,8 @@ when a contract breaks and survives refactors
 2. **Baseline** at a pinned revision: counts, test and support lines,
    coverage from the repo's command, per-file results, and suite CPU time
    (`user` plus `sys`; elapsed time hides work on many cores). Report failing
-   tests as defect candidates.
+   tests as defect candidates and keep them as they are, still failing. Only a
+   test whose contract changed on purpose is updated, with the change named.
 3. **Read by owner.** Split along production owners; read each test with its
    owner.
 4. **Mark each test:** R (retain: the contract and the bug it catches), F (fix
@@ -52,11 +53,12 @@ when a contract breaks and survives refactors
 5. **Remove dead seams:** test-only exports, flags, and support files a removed
    test kept alive; run the repo's dead-code check. Report published symbols
    instead.
-6. **Prove keepers:** break the owner once per moved contract, confirm the
-   keeper fails, restore. Then have a different model review deleted coverage
-   against keepers. A human reviews every cut that touches auth,
-   permissions, or credentials before merge.
+6. **Prove keepers:** in a scratch copy, break the owner once per moved
+   contract and confirm the keeper fails. Offer a second model's review of the
+   deleted tests; send code to another provider only on the user's yes. A human
+   reviews every cut that touches auth, permissions, or credentials before
+   merge.
 
 Report baseline and final counts, lines (production and test apart),
 coverage, and CPU time; what was removed; look-alikes kept and why; seams
-removed; mutations caught; defects found.
+removed; mutations caught; defects found; steps skipped and why.

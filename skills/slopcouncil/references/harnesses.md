@@ -13,9 +13,9 @@ harnesses:
     command: my-cli --read-only [--model {model}] [--effort {effort}] < {brief}
 
 roster:
-  - model: gpt-6.2-astra
+  - model: gpt-6.3-astra
     effort: high
-  - model: deepseek-v4-pro
+  - model: deepseek-v4.1-flash
     preferred_harness: opencode
   - model: opus
     harness: claude
@@ -90,7 +90,7 @@ to its own file under the same scratch directory.
 
 - **Models:** reads the default from `~/.codex/config.toml` (omit `-m`), or
   pass `-m <model>` when named by the user.
-- **Effort:** `-c model_reasoning_effort=<low|medium|high|xhigh>`.
+- **Effort:** `-c model_reasoning_effort=<low|medium|high|xhigh|max>`.
 - **Read-only headless command** (research, plans, ideas, or diffs):
 
   ```bash

@@ -50,7 +50,7 @@ until something needs action. Each time, read:
   alone starts no wait. Still resolve outstanding findings on any revision.
 - Wait at most 5 minutes for a pending bot, then move on. git-ship does this
   itself; lower `--bot-wait` to meet a user deadline. Name any skipped bot in
-  the report.
+  the report, so the user can read its late review.
 - Treat a usage-limit or quota notice as bot unavailable; say so and move on.
 
 ## Triage
@@ -81,10 +81,11 @@ until something needs action. Each time, read:
   repository requires it: read `git range-diff` and push with
   `--force-with-lease=<branch>:<observed head>`.
 
-Apply configured disclosures to thread replies. Post replies and re-requests
-on the forge, report status to the user, and update the title and body via
-[Open](open.md) steps 3 to 7 when rework
-changes what the PR does.
+On the forge, post only thread replies and re-review requests, with the
+configured disclosure on each reply. Answer a finding without a thread in that
+reviewer's nearest thread, or in one comment if they have none. Status goes to
+the user. When rework changes what the PR does, update the title and body via
+[Open](open.md) steps 3 to 7.
 
 ## Ready
 

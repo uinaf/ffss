@@ -32,12 +32,14 @@ Window: the last 14 days or 100 merges, whichever is larger.
    classified with the repo's own filter.
 4. **Rank causes by minutes.** Name the file or setting behind each: bot
    rebase and grouping policy, duplicate trigger, filter gap, a file that
-   mixes inputs of several lanes, merges before checks finish. Call a
-   replaced head a rebase only when its base moved and its change did not;
-   otherwise report the cause as unconfirmed.
+   mixes inputs of several lanes, merges before checks finish. A filter gap
+   overlaps the buckets, so rank it by the minutes that the larger fixes
+   leave. Call a replaced head a rebase only when its base moved and its
+   change did not; otherwise report the cause as unconfirmed.
 5. **Check the unsafe direction.** For each path a filter excludes, confirm
    no lane's entry script reads it, and that a test bound to one OS still
-   runs on that OS when edited alone.
+   runs on that OS when edited alone. The workflow file that defines a lane is
+   an input of that lane.
 
 **Baseline:** heavy-runner minutes per merge, the share of each bucket, and
 runs per merged PR.
@@ -46,8 +48,9 @@ runs per merged PR.
 
 Smallest that removes the cause:
 
-1. A config option of the tool that starts the runs, such as a dependency
-   bot rebasing only on conflict.
+1. A config option of the tool that starts the runs, such as
+   `"rebaseWhen": "conflicted"` for Renovate. Check the branch rules first:
+   where they require an up-to-date branch, automerge would then wait.
 2. A forge feature the repo already uses: concurrency cancel, job-level
    conditions, draft gating.
 3. The repo's existing change filter. Lanes run unless every changed path is

@@ -31,11 +31,16 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
 
 ## `references/maintain.md`
 
-For an explicit maintenance request, open with the order of work: one read
-pass that starts every read-only check together, then a write pass with one
-writer per host. List the subagent lanes in a table: one per multi-call check
-or independent host, and which ones a health-only pass launches. Changes to
-shared or live services stay with the lead agent.
+For an explicit maintenance request, open with the order of work:
+
+1. **Read pass:** start every read-only check together. List the subagent lanes
+   in a table: one per multi-call check or independent host, and which ones a
+   health-only pass launches.
+2. **Write pass:** only what needs no approval, with one writer per host and all
+   hosts at the same time.
+3. **Approved work:** the lead agent itself runs each approved reboot, OS
+   update, delete and change to a shared or live service, one at a time. Never
+   hand these to a subagent.
 
 Then one section per kind of work:
 
@@ -44,11 +49,12 @@ Then one section per kind of work:
   failures. A brief can read this section without waking hosts or applying fixes.
 - **Drift:** config and toolchains against what the user declared.
 - **Updates:** apply only what interrupts nobody; list the rest.
-- **Disk:** hosts past a threshold; delete only stale, regenerable caches.
+- **Disk:** hosts past a threshold; delete only what the user allowed.
 - **Checkouts:** stale worktrees and clones with no uncommitted work, no
   unpushed branch, and no active process.
-- **Needs the user:** reboots, OS upgrades, deletes beyond caches, waking
-  shared machines.
+- **Needs the user:** the approval limits in the user's own words, never
+  widened. Without any: reboots, OS upgrades, every delete, and waking shared
+  machines.
 
 Report one row per host; done when every red cell has a fix, an issue, or a
 pending item for the user.

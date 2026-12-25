@@ -41,7 +41,9 @@ something the reader can do, check, or look up.
   nobody asked about ("this does A; B goes there") becomes what this does.
   Instructions for agents or people keep each stop, limit and named wrong
   choice.
-- **One name per thing:** pick one term for each concept and repeat it.
+- **One name per thing:** when a text calls one thing the worker, the daemon and
+  the runner, pick one term, the real file or command name if it has one, and
+  repeat it. A list of synonyms becomes that one name.
 - **Hedges:** "could potentially possibly" becomes the single hedge the
   evidence supports. Cut a hedge that only signals unease about a claim; keep
   one where the writer is genuinely unsure. Don't strip every "I think", or

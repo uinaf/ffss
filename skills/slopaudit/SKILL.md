@@ -44,7 +44,7 @@ Lead with a one- or two-sentence diagnosis, then ranked findings: evidence,
 smallest fix, owner. Keep each owner's private repos in that owner's section.
 End with the user's decisions as a short numbered list.
 
-**Owner ladder** for a rule or lesson, strongest that fits:
+**Owner ladder.** Each rule or lesson gets one owner, the strongest that fits:
 
 1. Remove the wrong way to do it.
 2. A check that fails on that exact mistake (type, lint rule, schema, test,

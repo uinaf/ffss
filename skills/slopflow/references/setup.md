@@ -7,7 +7,8 @@
    one-line reason each. Of an overlap, keep the clearest issue.
 3. Map every remaining issue to one epic. Group by feature or root cause so
    one lane builds and proves every surface of a fix. An epic holds issues
-   from its own repository; an issue fixed elsewhere links to the issue there.
+   from its own repository. An issue whose fix is in another repository stays
+   in an epic here, blocked by the issue there.
 4. Show the epic map as a [Board](formats.md#board), settle closes and open
    questions by [Interview](formats.md#interview), and apply them on the
    user's OK: one root issue, each epic its sub-issue, each issue a sub-issue
@@ -17,7 +18,8 @@
 
 Before dispatch, reuse the artifact to agree on the system's behavior
 and how its parts fit together. Without an artifact, show the design
-directly. Show the main flow, module boundaries and owning lanes.
+directly. Show the main flow, each module with its owning lane, and the
+functions and types that cross between lanes.
 Include a state diagram for each lifecycle the epics touch.
 
 Use the simplest form that makes the design clear. A short walkthrough
@@ -42,8 +44,9 @@ A brief carries, in order:
 2. **Authority:** branches, change requests, and merges in the repository
    under the merge rule from [Kickoff](#kickoff).
 3. **Hosts:** where builds run and the [Host limits](#host-limits).
-4. **Proof:** what done means for each issue. The lane fixes its own findings
-   and leftovers in place and deletes its scratch before reporting.
+4. **Proof:** the check that shows each issue done, run on real input. The
+   lane keeps its regression test in the change, fixes its own findings,
+   deletes its scratch, and lists what it did not check.
 5. **Delivery:** `slopcourier` for every change request. Before merge, fix
    each AI review bot finding on the final head or reject it with evidence on
    its thread.
