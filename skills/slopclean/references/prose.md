@@ -39,6 +39,8 @@ something the reader can do, check, or look up.
   A contrast becomes its positive half: "not just X", "Y, not X", "do Y, not
   X", "Y instead of X", "it isn't X; it's Y" become plain Y. A boundary
   nobody asked about ("this does A; B goes there") becomes what this does.
+  Instructions for agents or people keep each stop, limit and named wrong
+  choice.
 - **One name per thing:** pick one term for each concept and repeat it.
 - **Hedges:** "could potentially possibly" becomes the single hedge the
   evidence supports. Cut a hedge that only signals unease about a claim; keep

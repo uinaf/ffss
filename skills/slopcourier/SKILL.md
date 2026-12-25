@@ -5,6 +5,12 @@ description: "Open, update, and babysit a PR or MR until ready, then watch post-
 
 # Slopcourier
 
+First find the host: from the PR link you got, else from
+`git remote get-url origin`. GitHub, Enterprise included, uses `gh`. GitLab uses
+`glab`. On any other host, stop: report that host as unsupported, leave the
+branch as it is, and give no commands for another CLI or API. Then check auth
+with `gh auth status --hostname <host>` or `glab auth status --hostname <host>`.
+
 Three lanes. Start where the request starts, stop where it stops:
 
 | Request | Lanes |
@@ -17,10 +23,6 @@ Every PR or MR create or edit runs [Open](references/open.md) steps 3 to 7,
 even when another skill or harness asked for the PR. Visual aids follow
 [visual-evidence.md](references/visual-evidence.md), including when posting
 media in issue and review comments. Verify the published embeds after upload.
-
-`git remote get-url origin` picks the forge: github.com uses `gh`, GitLab uses
-`glab`. Name any other host to the user. Check auth for that host
-(`GH_HOST=github.com gh auth status`, `glab auth status --hostname <host>`).
 
 ## Merge
 
