@@ -20,9 +20,10 @@ write outside that workspace.
 
 1. **Locate.** Find the workspace and its skills directory from its agent
    guide, else the harness's project skills directory. Target
-   `<skills>/howdy/SKILL.md`. If the workspace is pushed anywhere public, use
-   a path `git check-ignore` confirms or one outside the repository, and say
-   which.
+   `<skills>/howdy/SKILL.md`. If the workspace is pushed anywhere public, add
+   `<skills>/howdy/` to its `.gitignore` and confirm with `git check-ignore`,
+   or use a path outside the repository. Say which. Dependency and build
+   folders are ignored too, but a reinstall deletes them.
 2. **Inventory.** Read what the machine and workspace show before asking:
    project or repo list, configured MCP servers (`.mcp.json`, harness MCP
    list), and CLIs on `PATH` (`gh`, `glab`, `jira`, `gog`, mail and calendar
