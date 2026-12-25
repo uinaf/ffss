@@ -13,8 +13,9 @@
 4. **Body.** Write to `body.md`. Use the repo's template. If it has none, look
    for the owner's default: `gh api repos/<owner>/.github/contents/.github`, or
    the root or `docs/` there. If that has none too, use no headings: outcome
-   sentence, one visual aid, up to 5 one-line bullets for what the aid omits. Describe the change as
-   it stands. Put a closing keyword (`fix:`, `fixes`, `closes`, `resolves`) only
+   sentence, one visual aid, up to 5 one-line bullets for what the aid omits.
+   Describe the change as it stands.
+   Put a closing keyword (`fix:`, `fixes`, `closes`, `resolves`) only
    before an issue this change resolves; use `Related:` for other links and
    when live proof is still owed, because merging closes the issue. With
    semantic-release, the `BREAKING CHANGE:` footer holds the complete caller
