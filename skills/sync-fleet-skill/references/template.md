@@ -31,11 +31,16 @@ Write `SKILL.md` and `references/maintain.md` inside `<skills>/fleet/`.
 
 ## `references/maintain.md`
 
-For an explicit maintenance request, open with the order of work: one read
-pass that starts every read-only check together, then a write pass with one
-writer per host, all hosts at the same time. List the subagent lanes in a table: one per multi-call check
-or independent host, and which ones a health-only pass launches. Changes to
-shared or live services stay with the lead agent.
+For an explicit maintenance request, open with the order of work:
+
+1. **Read pass:** start every read-only check together. List the subagent lanes
+   in a table: one per multi-call check or independent host, and which ones a
+   health-only pass launches.
+2. **Write pass:** only what needs no approval, with one writer per host and all
+   hosts at the same time.
+3. **Approved work:** the lead agent itself runs each approved reboot, OS
+   update, delete and change to a shared or live service, one at a time. Never
+   hand these to a subagent.
 
 Then one section per kind of work:
 
