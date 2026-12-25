@@ -1,6 +1,6 @@
 ---
 name: slopflow
-description: "Plan a project in a portable interactive artifact, prototype choices, or coordinate execution across parallel lanes."
+description: "Plan a project, prototype choices, or coordinate execution across parallel lanes."
 disable-model-invocation: true
 ---
 
@@ -8,10 +8,9 @@ disable-model-invocation: true
 
 ## Plan
 
-Start from an idea, existing artifact or backlog. For planning, build a
+Start from an idea, existing artifact or backlog. For planning, start a
 [project artifact](references/artifact.md) early and revise it with the
-user. Choose the form that makes the project's open questions easiest
-to explore. As decisions settle, link each one to the work it implies.
+user. As decisions settle, link each one to the work it implies.
 Once work is filed, the tracker holds progress and the artifact links to it.
 
 When the work spans several epics or will run unattended, plan it in

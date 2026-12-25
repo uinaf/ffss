@@ -1,8 +1,7 @@
 # Plan in rounds
 
 For work that spans several epics or will run unattended. Keep the spec in
-the project [artifact](artifact.md), or in the design home the project
-already uses.
+the project [artifact](artifact.md).
 
 ## A round
 

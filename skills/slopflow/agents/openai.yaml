@@ -1,7 +1,7 @@
 interface:
   display_name: "slopflow"
-  short_description: "Plan with interactive artifacts and coordinate execution"
-  default_prompt: "Use $slopflow to plan this project in an artifact we can explore, revise and hand off. Coordinate execution when requested."
+  short_description: "Plan projects, prototype choices and coordinate execution"
+  default_prompt: "Use $slopflow to plan this project with me. Coordinate execution when requested."
 
 policy:
   allow_implicit_invocation: false
