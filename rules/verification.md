@@ -5,7 +5,7 @@ The repo guide owns proof. Without one, run the cheapest check on the real surfa
 - Run focused checks while iterating and the full gate once, when preparing the PR. Keep gates and hooks enabled; fix change-caused failures without asking.
 - A check, gate, or model proves a claim only after failing on a negative control (reverted fix, bad input in scratch, removed guard); otherwise report it as an observation.
 - Derive expected values from specs, fixtures, real I/O, or properties; mock only at process, network, clock, or randomness boundaries.
-- When event order can break a user guarantee, run the real code through generated orders with Tear (`tear skill`). Use a TLA+ model for a design that no test can run.
+- When event order can break a user guarantee, run the real code through generated event orders. Use a formal model for a design that no test can run.
 - In async tests, wait for the expected event with a deadline. Control the clock when elapsed time drives behavior.
 - When a shared field changes, trace it through each consumer and verify the visible result.
 - Save a redacted reproduction of a production incident before fixing it. Add the regression test at the boundary that missed it. Keep suspected causes separate from observations.
