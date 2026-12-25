@@ -36,15 +36,15 @@ Other people's projects: acceptance rate, time to merge, why PRs closed.
 Per agent-written PR in the window (sample if many):
 
 - bot findings and whether each was fixed, rejected, or left open;
-- human comments and requested changes, weighting maintainers of projects the
-  user doesn't own highest;
+- human comments and requested changes;
 - commits others pushed onto the branch, and maintainer edits between the
   last agent commit and the merge;
 - follow-up fixes and reverts after merge.
 
 Cluster by mistake. Count each cluster, link two or three
 examples, and check whether an existing skill, rule, or check already claims
-to prevent it. A written lesson that keeps recurring means the text doesn't
+to prevent it. A mistake that a maintainer of someone else's project had to
+correct ranks first, whatever its count. A written lesson that keeps recurring means the text doesn't
 work.
 
 Cost per merged PR: commits after opening, review rounds, CI runs and reruns,
