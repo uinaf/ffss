@@ -5,10 +5,11 @@ description: "Open, update, and babysit a PR or MR until ready, then watch post-
 
 # Slopcourier
 
-First run `git remote get-url origin`. github.com uses `gh`, GitLab uses
+First find the host: from the PR link you got, else from
+`git remote get-url origin`. GitHub, Enterprise included, uses `gh`. GitLab uses
 `glab`. On any other host, stop: report that host as unsupported, leave the
 branch as it is, and give no commands for another CLI or API. Then check auth
-(`GH_HOST=github.com gh auth status`, `glab auth status --hostname <host>`).
+with `gh auth status --hostname <host>` or `glab auth status --hostname <host>`.
 
 Three lanes. Start where the request starts, stop where it stops:
 
