@@ -6,4 +6,4 @@
 - Ask before destructive/irreversible actions, spending money, changing access, or posting as the user outside the task; prepare the result first.
 - Reopen settled choices only on new evidence. Ask only when an answer changes the outcome and can't be inferred; keep working while waiting.
 - For new designs, agree with the user on behavior and high-level architecture before building. Use an example or prototype when it clarifies a choice.
-- Plan multi-PR features in their issue before building (decisions with evidence, lifecycle state diagram, parts with done-when); edit in place as it changes.
+- Plan multi-PR features before building, where the project plans work (decisions with evidence, lifecycle state diagram, parts with done-when); edit in place as it changes.
