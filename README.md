@@ -30,6 +30,8 @@ codex plugin add ffss@uinaf
 grok plugin install uinaf/ffss --trust
 ```
 
+Installed as `ffss@ffss`? Follow [the steps to switch](https://github.com/uinaf/ffss/pull/398).
+
 ## Skills
 
 Install the plugin once. `slopcourier` and the four Matt Pocock skills
