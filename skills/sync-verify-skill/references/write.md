@@ -48,13 +48,14 @@ Follow [Rules](../SKILL.md#rules) throughout.
 
 ## Size
 
-The first version proves one journey and stops there.
+The first version proves one journey, or one promise for a model, and stops
+there.
 
 - One script of at most 150 lines, and a `SKILL.md` that fits one screen, about
   60 lines.
 - Use the driver the repo has. Without one, use what the platform ships, and ask
   before adding a dependency.
-- When the journey needs more, cut cases first. Name what you left out under
+- When it needs more, cut cases first. Name what you left out under
   **Scope**.
 
 Later cases come from incidents and changes, in [Update](update.md) mode.
