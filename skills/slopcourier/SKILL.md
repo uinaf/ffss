@@ -49,11 +49,12 @@ continue to [After merge](#after-merge). Otherwise stop at `ready`.
   `glab ci list --sha <full sha>`. Look again a minute after they finish, in
   case they started more.
 - **On failure:** read the failed job's log. If this change caused it and you
-  were authorized to ship it, fix it in a follow-up PR. If production is
-  broken or other people are blocked, offer the revert immediately:
+  were authorized to ship it, fix it in a follow-up PR. Report the run link and
+  likely cause. If production is broken or other people are blocked, report at
+  once and give the exact revert command. Run it only on the user's yes:
   `gh pr revert <number>` (GitLab: a revert branch and `glab mr create`), or
   `git revert <sha>` where the default branch takes direct pushes (`-m 1` for
-  a merge commit). Otherwise report the run link and likely cause.
+  a merge commit).
 - **Cleanup:** once runs pass or none start, look for leftovers: local branch,
   worktrees, remote branch and a stale `body.md`. git-ship lists all but the
   last in `leftovers`. Remove those your task created, after checking they hold
