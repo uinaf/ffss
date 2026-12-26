@@ -61,9 +61,12 @@ A brief carries, in order:
 
 ## Host limits
 
-Starting points: tune against live load and record a change that sticks.
+These numbers are starting points, and each brief says so: tune against live
+load and record a change that sticks.
 
 - A load ceiling per build host; check load before each heavy run.
 - A device or emulator count per lane per host.
+- One lock for each limit that lanes share, such as sign-ins on one test
+  account: a lane takes it, acts and releases it.
 - Worktrees, branches, simulators, emulators, and scratch carry the lane
   prefix; a lane touches only its own.

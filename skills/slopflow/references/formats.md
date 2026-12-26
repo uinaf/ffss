@@ -35,7 +35,8 @@ OK on what you propose, such as an epic map, isn't one.
   an artifact, use the board script's `decide` command for one script-free
   page. Ask for one reply.
 
-Record each answer in the plan or on its issue.
+Below the questions, say where each answer goes: on its issue, and to the lane
+that owns it. Without an issue, it goes in the plan. Record it there.
 
 ## Ledger
 
